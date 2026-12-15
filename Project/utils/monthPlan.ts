@@ -31,8 +31,20 @@ export interface MonthPlan {
   billsWithoutEstimate: number
   /** Everything this month: paid + still to pay. */
   expectedCents: number
-  budgetCents: number | null
-  /** Budget - spent - coming. Negative when the plan is over budget. null without a budget. */
+  /** The expected monthly income the user set (the estimate), or null. */
+  estimateCents: number | null
+  /**
+   * The money to work with this month:
+   * - 'income': what really came in (it reached the estimate, or there is no estimate, or the month is over)
+   * - 'estimate': nothing came in yet, so the expected income is used
+   * - 'partial': some money came in; the rest of the estimate is still expected
+   * null when there is neither income nor an estimate.
+   */
+  baseCents: number | null
+  baseKind: 'income' | 'estimate' | 'partial' | null
+  /** Part of the base that has not arrived yet (estimate - income), 0 when it all arrived. */
+  stillExpectedCents: number
+  /** Money in - money out - still to pay. Negative when more goes out than comes in. null without a base. */
   freeCents: number | null
   level: BudgetLevel | null
   /** What can be spent per day / per week (up to 7 days) and still stay in budget. 0 when nothing is left. */
@@ -64,6 +76,7 @@ export interface PlanInput {
   /** The month to show, "YYYY-MM". Defaults to the month of `today`. */
   month?: string
   income?: { date: string; amountCents: number }[]
+  /** Expected monthly income (an estimate until the real income arrives). */
   budgetCents: number | null
   expenses: Expense[]
   bills: (Bill & { id: string })[]
@@ -119,8 +132,23 @@ export function buildMonthPlan({ today, month: wanted, income = [], budgetCents,
   const comingCents = comingBillsCents + comingSubscriptionsCents
   const expectedCents = spentCents + comingCents
 
-  const hasBudget = budgetCents !== null && budgetCents > 0
-  const freeCents = hasBudget ? budgetCents! - expectedCents : null
+  // Money in is what really counts. The estimate only stands in for income that has not arrived yet,
+  // so it never lowers what really came in, and a finished month uses the real income only.
+  const estimate = budgetCents !== null && budgetCents > 0 ? budgetCents : null
+  let baseCents: number | null
+  let baseKind: MonthPlan['baseKind']
+  if (period === 'past') {
+    baseCents = incomeCents > 0 ? incomeCents : estimate
+    baseKind = incomeCents > 0 ? 'income' : estimate ? 'estimate' : null
+  } else if (estimate === null) {
+    baseCents = incomeCents > 0 ? incomeCents : null
+    baseKind = incomeCents > 0 ? 'income' : null
+  } else {
+    baseCents = Math.max(incomeCents, estimate)
+    baseKind = incomeCents >= estimate ? 'income' : incomeCents > 0 ? 'partial' : 'estimate'
+  }
+  const stillExpectedCents = baseCents === null ? 0 : Math.max(0, baseCents - incomeCents)
+  const freeCents = baseCents === null ? null : baseCents - expectedCents
   const spendable = Math.max(0, freeCents ?? 0)
   const dailyCents = daysLeft > 0 ? Math.floor(spendable / daysLeft) : 0
 
@@ -128,20 +156,21 @@ export function buildMonthPlan({ today, month: wanted, income = [], budgetCents,
     month, period, incomeCents, daysLeft, spentCents, spentBySource,
     comingBillsCents, comingSubscriptionsCents, comingCents, comingItems: items, billsWithoutEstimate,
     expectedCents,
-    budgetCents: hasBudget ? budgetCents : null,
+    estimateCents: estimate,
+    baseCents, baseKind, stillExpectedCents,
     freeCents,
-    level: hasBudget ? budgetProgress(expectedCents, budgetCents!).level : null,
+    level: baseCents ? budgetProgress(expectedCents, baseCents).level : baseCents === 0 && expectedCents > 0 ? 'over' : null,
     dailyCents,
     weeklyCents: dailyCents * Math.min(7, daysLeft),
     monthElapsedPercent: Math.round((day / total) * 100),
   }
 }
 
-/** Share of the budget taken by bills and subscriptions (paid + coming), for the insight line. */
+/** Share of the month's money taken by bills and subscriptions (paid + coming), for the insight line. */
 export function fixedCostShare(plan: MonthPlan): number | null {
-  if (!plan.budgetCents) return null
+  if (!plan.baseCents) return null
   const fixed = plan.spentBySource.bill + plan.spentBySource.subscription + plan.comingCents
-  return Math.round((fixed / plan.budgetCents) * 100)
+  return Math.round((fixed / plan.baseCents) * 100)
 }
 
 /** Money that came in minus everything that went out (paid) in the month. */

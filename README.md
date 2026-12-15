@@ -77,7 +77,7 @@ Internal developer documentation. App is a web app that shows recurring payments
 - [ ] 🔴 **Bills pages (new):** list, add and edit form with validation (amount is an optional estimate), delete confirmation, **"Mark as paid" dialog asking for the amount paid (pre-filled with the estimate) and the payment date**, logo and receipt upload with preview, cancelled status
 - [ ] Profile and settings page (reminder settings)
 - [x] 🔴 Switch the dashboard from mock data to the real composables (`useSubscriptions()` and `useBills()`, each in its own box)
-- [ ] Dashboard banner for detected subscriptions waiting for review, linking to the Smart Import review screen (G6)
+- [x] Dashboard banner for detected subscriptions waiting for review, linking to the Smart Import review screen (G6)
 - [ ] 🔴 Test UC-1.1 to UC-1.4 UI flows (**UC-1.2 on both Subscriptions and Bills screens, UC-1.3 for the manual bill payment and the automatic subscription payment**) and UC-3.1 to UC-3.4
 
 ---
@@ -105,14 +105,14 @@ Internal developer documentation. App is a web app that shows recurring payments
 
 ### G3. Smart Import
 - [ ] Merchant catalog: JSON file of about 50 services (names, aliases, logos, categories, cancel links) and a seed script that loads it into the `catalog` collection
-- [ ] 🔴 `detectSubscriptions(transactions)` as a pure function: normalize merchants, match against the catalog, check regularity (about 7, 30 or 365 days with tolerance; at least 3 charges for weekly and monthly, 2 for yearly), score confidence, calculate next due date (**always rolled forward to today or later**), with unit tests
-- [ ] Common transaction shape (date, amount in cents, raw merchant) shared by all adapters
-- [ ] CSV adapter and `importTransactions(source)`: invalid rows reported, duplicates prevented with `externalId`
-- [ ] 🔴 `detectedService`: save results as pending, `confirm` creates a subscription with `source = detected` (**it becomes a normal automatically paid subscription**), `dismiss` is remembered and not proposed again, `confirmAll`, `merge` when already tracked
-- [ ] Bank sandbox adapter
+- [x] 🔴 `detectSubscriptions(transactions)` as a pure function: normalize merchants, match against the catalog, check regularity (about 7, 30 or 365 days with tolerance; at least 3 charges for weekly and monthly, 2 for yearly), score confidence, calculate next due date (**always rolled forward to today or later**), with unit tests
+- [x] Common transaction shape (date, amount in cents, raw merchant) shared by all adapters
+- [x] CSV adapter and `importTransactions(source)`: invalid rows reported, duplicates prevented with `externalId`
+- [x] 🔴 `detectedService`: save results as pending, `confirm` creates a subscription with `source = detected` (**it becomes a normal automatically paid subscription**), `dismiss` is remembered and not proposed again, `confirmAll`, `merge` when already tracked
+- [x] Bank sandbox adapter
 - [ ] Real bank account (Enable Banking) through a Cloud Function in `functions/src/smart-import/`, run and tested in the emulator only (deployment is covered in the Deployment section); tokens only in Cloud Functions secrets, never in the browser or Firestore
-- [ ] Consent handling, disconnect and delete-imported-transactions functions
-- [ ] Sample bank statement CSV for testing
+- [x] Consent handling, disconnect and delete-imported-transactions functions
+- [x] Sample bank statement CSV for testing
 - [ ] Stretch: Gmail receipt scan as one more adapter
 
 ### G4. Cloud Functions and notifications
@@ -139,9 +139,9 @@ Internal developer documentation. App is a web app that shows recurring payments
 - [x] 🔴 **The expenses list shows the source of each expense (manual, bill or subscription)**
 - [x] Budgets: monthly limit per category and spent-against-limit calculation, `useBudgets(month)` composable
 - [x] Budget progress screen with progress bars (green below 80%, yellow from 80%, red at 100%)
-- [ ] `useDetectedSubscriptions()` composable wrapping Geo's `detectedService`
+- [x] `useDetectedSubscriptions()` composable wrapping Geo's `detectedService`
 - [ ] Smart Import screen: CSV upload, bank sandbox and real bank source, consent text, disconnect button, delete-imported-transactions button, list of invalid rows
-- [ ] Review screen: detected items with confidence label, edit, confirm or dismiss one or all, merge when already tracked (🔴 confirmed items are always subscriptions, never bills)
+- [x] Review screen: detected items with confidence label, edit, confirm or dismiss one or all, merge when already tracked (🔴 confirmed items are always subscriptions, never bills)
 - [ ] Empty states, loading states and error handling on every screen
 - [ ] Fix bugs and validation edge cases
 - [ ] 🔴 Test UC-1.5, UC-1.6 and UC-2.1 to UC-2.4 UI flows (**UC-2.1: expenses created by bill payments and automatic subscription payments appear in the list**)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cashflowTrend, spendingByCategory, upcomingBills, upcomingSubscriptions, daysUntil, monthOf, activeSubscriptionCost, shiftMonth } from '~~/utils/dashboard'
+import { cashflowTrend, spendingByCategory, upcomingBills, upcomingSubscriptions, daysUntil, monthOf, activeSubscriptionCost, shiftMonth, browsableMonths, clampMonth } from '~~/utils/dashboard'
 import { buildMonthPlan, fixedCostShare, netCents } from '~~/utils/monthPlan'
 import { budgetProgress } from '~~/utils/budget'
 import { formatMoney } from '~~/utils/money'
@@ -22,11 +22,16 @@ const currentMonth = monthOf(today)
 // The month on screen. Kept in the URL (?month=2026-10) so the browser back button and refresh keep it.
 const route = useRoute()
 const router = useRouter()
+// History starts at the oldest expense or income; next month is the last one (it shows what is scheduled)
+const range = computed(() => browsableMonths([...expenses.value, ...income.value].map((x) => x.date), currentMonth, shiftMonth(currentMonth, 1)))
+const activeMonths = computed(() => [...new Set([...expenses.value, ...income.value].map((x) => monthOf(x.date)))])
 const month = computed({
-  get: () => (typeof route.query.month === 'string' && /^\d{4}-\d{2}$/.test(route.query.month) ? route.query.month : currentMonth),
-  set: (m: string) => router.replace({ query: m === currentMonth ? {} : { month: m } }),
+  get: () => {
+    const q = typeof route.query.month === 'string' && /^\d{4}-\d{2}$/.test(route.query.month) ? route.query.month : currentMonth
+    return clampMonth(q, range.value.min, range.value.max)
+  },
+  set: (m: string) => { router.replace({ query: m === currentMonth ? {} : { month: m } }) },
 })
-const maxMonth = shiftMonth(currentMonth, 1) // next month shows what is scheduled
 const monthLabel = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })
 const firstName = computed(() => (user.value?.displayName || user.value?.email || '').split(/[ @]/)[0])
 
@@ -49,7 +54,8 @@ const next7 = computed(() => {
 const upBills = computed(() => upcomingBills(bills.value, today))
 const upSubs = computed(() => upcomingSubscriptions(subscriptions.value))
 
-const hasAnyData = computed(() => expenses.value.length || income.value.length || subscriptions.value.length || bills.value.length)
+// A budget on its own is enough: the dashboard then shows the full budget with nothing spent yet
+const hasAnyData = computed(() => !!(monthlyBudgetCents.value || expenses.value.length || income.value.length || subscriptions.value.length || bills.value.length))
 // Jump to the latest month with activity when the current one is empty (for example right after importing an old statement)
 const latestActivity = computed(() => [...expenses.value, ...income.value].map((x) => monthOf(x.date)).sort().at(-1))
 const monthIsEmpty = computed(() => !plan.value.spentCents && !plan.value.incomeCents && !plan.value.comingCents)
@@ -126,7 +132,7 @@ async function confirmPaid(cents: number, date: string, currency: string) {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="space-y-1">
           <h1 class="text-2xl font-semibold">Hi, {{ firstName }}</h1>
-          <MonthSwitcher v-model="month" :current="currentMonth" :max="maxMonth" />
+          <MonthSwitcher v-model="month" :current="currentMonth" :min="range.min" :max="range.max" :active-months="activeMonths" />
         </div>
         <div class="flex gap-2">
           <NuxtLink to="/income" class="rounded-lg border border-white/20 px-4 py-2.5 font-medium">+ Income</NuxtLink>
@@ -150,10 +156,11 @@ async function confirmPaid(cents: number, date: string, currency: string) {
 
         <div v-if="!hasAnyData" class="space-y-3 rounded-2xl border border-dashed border-white/20 p-8 text-center">
           <p class="text-lg font-semibold">Let's get your money in one place</p>
-          <p class="text-sm text-white/70">The fastest start is to import a bank statement: your spending and income for the last months appear here in seconds.</p>
+          <p class="text-sm text-white/70">Import a bank statement to see your spending and income for the last months, or add your income and expenses by hand.</p>
           <div class="flex flex-wrap justify-center gap-2">
             <NuxtLink to="/import" class="rounded bg-blue-600 px-4 py-2 font-medium">Import a statement</NuxtLink>
-            <NuxtLink to="/budget" class="rounded border border-white/20 px-4 py-2">Set a budget</NuxtLink>
+            <NuxtLink to="/income" class="rounded border border-white/20 px-4 py-2">Add income</NuxtLink>
+            <NuxtLink to="/budget" class="rounded border border-white/20 px-4 py-2">Set expected income</NuxtLink>
           </div>
         </div>
 
@@ -182,8 +189,8 @@ async function confirmPaid(cents: number, date: string, currency: string) {
             </div>
           </section>
 
-          <div v-if="plan.budgetCents !== null" class="space-y-1 text-sm text-white/70">
-            <p v-if="fixedShare !== null && (isCurrent || fixedShare > 0)">Bills and subscriptions take <strong class="text-white">{{ fixedShare }}%</strong> of your budget{{ isCurrent ? ' this month' : '' }}.</p>
+          <div v-if="plan.baseCents !== null" class="space-y-1 text-sm text-white/70">
+            <p v-if="fixedShare !== null && (isCurrent || fixedShare > 0)">Bills and subscriptions take <strong class="text-white">{{ fixedShare }}%</strong> of your money{{ isCurrent ? ' this month' : '' }}.</p>
             <p v-if="plan.billsWithoutEstimate">
               {{ plan.billsWithoutEstimate }} bill{{ plan.billsWithoutEstimate === 1 ? ' has' : 's have' }} no estimated amount, so
               {{ plan.billsWithoutEstimate === 1 ? 'it is' : 'they are' }} not counted yet. <NuxtLink to="/bills" class="underline">Add an estimate</NuxtLink>.
@@ -302,7 +309,7 @@ async function confirmPaid(cents: number, date: string, currency: string) {
                 </p>
               </div>
               <div class="flex h-40 items-end gap-2">
-                <button v-for="t in trend" :key="t.month" class="flex h-full flex-1 flex-col items-center justify-end gap-1 rounded hover:bg-white/5"
+                <button v-for="t in trend" :key="t.month" :disabled="t.month < range.min" class="flex h-full flex-1 flex-col items-center justify-end gap-1 rounded hover:bg-white/5 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
                   :aria-label="`${monthLabel(t.month)}: ${money(t.inCents)} in, ${money(t.outCents)} out. Show this month.`" @click="month = t.month">
                   <div class="flex h-full w-full items-end justify-center gap-0.5">
                     <div class="w-1/3 rounded-t bg-green-500" :style="{ height: `${(t.inCents / trendMax) * 100}%`, minHeight: t.inCents ? '3px' : '0' }" />

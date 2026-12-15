@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { monthOf } from '~~/utils/dashboard'
+import { browsableMonths, monthOf } from '~~/utils/dashboard'
 import { formatMoney } from '~~/utils/money'
 import type { IncomeInput, IncomeWithId } from '~~/services/incomeService'
 
 const { income, loading, error, create, update, remove } = useIncome()
 const current = monthOf(new Date().toISOString().slice(0, 10))
 const month = ref(current)
+const range = computed(() => browsableMonths(income.value.map((i) => i.date), current, current))
+const activeMonths = computed(() => [...new Set(income.value.map((i) => monthOf(i.date)))])
 const money = formatMoney
 
 const inMonth = computed(() => income.value.filter((i) => monthOf(i.date) === month.value))
@@ -42,7 +44,7 @@ async function confirmDelete() {
         <button class="rounded bg-blue-600 px-4 py-2 font-medium" @click="editing = null; showForm = true">Add income</button>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <MonthSwitcher v-model="month" :current="current" :max="current" />
+        <MonthSwitcher v-model="month" :current="current" :min="range.min" :max="range.max" :active-months="activeMonths" />
         <p class="text-sm">Total: <strong class="text-green-400">{{ money(total) }}</strong></p>
       </div>
 

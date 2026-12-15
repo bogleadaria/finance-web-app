@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   spendingInMonth, spendingByCategory, lastMonths, monthlyTrend, activeSubscriptionCost,
-  billsSummary, upcomingBills, upcomingSubscriptions, daysUntil, spendingBySource, monthRange, shiftMonth, cashflowTrend,
+  billsSummary, upcomingBills, upcomingSubscriptions, daysUntil, spendingBySource, monthRange, shiftMonth, cashflowTrend, browsableMonths, clampMonth,
 } from './dashboard'
 import type { Bill, Expense, Subscription } from '../app/types'
 
@@ -87,5 +87,22 @@ describe('month helpers', () => {
   it('cashflowTrend sums in and out per month', () => {
     expect(cashflowTrend([exp({ amountCents: 100 }), exp({ date: '2026-10-02', amountCents: 50 })], [{ date: '2026-11-01', amountCents: 900 }], '2026-11', 2))
       .toEqual([{ month: '2026-10', inCents: 0, outCents: 50 }, { month: '2026-11', inCents: 900, outCents: 100 }])
+  })
+})
+
+describe('browsableMonths', () => {
+  it('starts at the oldest expense or income month', () => {
+    expect(browsableMonths(['2026-11-03', '2025-08-14', '2026-01-01'], '2026-11', '2026-12')).toEqual({ min: '2025-08', max: '2026-12' })
+  })
+  it('starts at the current month when there is no history', () => {
+    expect(browsableMonths([], '2026-11', '2026-12')).toEqual({ min: '2026-11', max: '2026-12' })
+  })
+  it('ignores future dates for the start', () => {
+    expect(browsableMonths(['2027-03-01'], '2026-11', '2026-12').min).toBe('2026-11')
+  })
+  it('clampMonth keeps a month inside the range', () => {
+    expect(clampMonth('2020-01', '2025-08', '2026-12')).toBe('2025-08')
+    expect(clampMonth('2030-01', '2025-08', '2026-12')).toBe('2026-12')
+    expect(clampMonth('2026-02', '2025-08', '2026-12')).toBe('2026-02')
   })
 })

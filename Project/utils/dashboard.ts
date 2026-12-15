@@ -110,3 +110,15 @@ export function cashflowTrend(
     outCents: expenses.filter((e) => monthOf(e.date) === m).reduce((s, e) => s + e.amountCents, 0),
   }))
 }
+
+/**
+ * The months that make sense to browse: from the month of the oldest recorded expense or income
+ * up to `max`. With no history yet, it starts at the current month, so there is no empty past to scroll through.
+ */
+export function browsableMonths(dates: string[], current: string, max: string): { min: string; max: string } {
+  let oldest = current
+  for (const d of dates) if (d && monthOf(d) < oldest) oldest = monthOf(d)
+  return { min: oldest, max: max < oldest ? oldest : max }
+}
+
+export const clampMonth = (month: string, min: string, max: string): string => (month < min ? min : month > max ? max : month)

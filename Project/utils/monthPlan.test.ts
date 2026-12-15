@@ -107,6 +107,7 @@ describe('buildMonthPlan', () => {
     const p = buildMonthPlan(base({ budgetCents: null, expenses: [exp({})], subscriptions: [sub({})] }))
     expect(p.freeCents).toBeNull()
     expect(p.level).toBeNull()
+    expect(p.baseKind).toBeNull()
     expect(p.expectedCents).toBe(6000)
   })
 
@@ -140,7 +141,8 @@ describe('buildMonthPlan for other months', () => {
     expect(p.spentCents).toBe(25000)
     expect(p.incomeCents).toBe(450000)
     expect(p.comingCents).toBe(0)
-    expect(p.freeCents).toBe(300000 - 25000)
+    expect(p.baseKind).toBe('income') // a finished month uses what really came in, not the estimate
+    expect(p.freeCents).toBe(450000 - 25000)
     expect(p.dailyCents).toBe(0)
     expect(p.daysLeft).toBe(0)
     expect(p.monthElapsedPercent).toBe(100)
@@ -164,5 +166,47 @@ describe('buildMonthPlan for other months', () => {
   it('netCents is income minus what was paid', () => {
     const p = buildMonthPlan(base({ expenses: [exp({ amountCents: 30000 })], income: [{ date: '2026-11-02', amountCents: 100000 }] }))
     expect(netCents(p)).toBe(70000)
+  })
+})
+
+describe('money in is what counts, the budget is only an estimate', () => {
+  it('2,000 in and 2,000 out leaves 0, not minus the budget (the reported bug)', () => {
+    const p = buildMonthPlan(base({
+      today: '2026-11-10', month: '2026-10', budgetCents: 100000,
+      income: [{ date: '2026-10-03', amountCents: 200000 }], expenses: [exp({ date: '2026-10-04', amountCents: 200000 })],
+    }))
+    expect(p.freeCents).toBe(0)
+    expect(p.baseCents).toBe(200000)
+  })
+
+  it('before the salary arrives, the estimate stands in for it', () => {
+    const p = buildMonthPlan(base({ budgetCents: 300000, expenses: [exp({ amountCents: 50000 })] }))
+    expect(p).toMatchObject({ baseKind: 'estimate', baseCents: 300000, stillExpectedCents: 300000, freeCents: 250000 })
+  })
+
+  it('when part has arrived, the rest of the estimate is still expected', () => {
+    const p = buildMonthPlan(base({ budgetCents: 300000, income: [{ date: '2026-11-02', amountCents: 3000 }] }))
+    expect(p).toMatchObject({ baseKind: 'partial', baseCents: 300000, stillExpectedCents: 297000, freeCents: 300000 })
+  })
+
+  it('once the real income reaches the estimate, the real amount is used', () => {
+    const p = buildMonthPlan(base({ budgetCents: 300000, income: [{ date: '2026-11-02', amountCents: 450000 }], expenses: [exp({ amountCents: 100000 })] }))
+    expect(p).toMatchObject({ baseKind: 'income', baseCents: 450000, stillExpectedCents: 0, freeCents: 350000 })
+  })
+
+  it('without an estimate, the real income is used', () => {
+    const p = buildMonthPlan(base({ budgetCents: null, income: [{ date: '2026-11-02', amountCents: 120000 }], subscriptions: [sub({ amountCents: 20000 })] }))
+    expect(p).toMatchObject({ baseKind: 'income', baseCents: 120000, freeCents: 100000 })
+  })
+
+  it('a past month with no income recorded falls back to the estimate', () => {
+    const p = buildMonthPlan(base({ month: '2026-10', budgetCents: 100000, expenses: [exp({ date: '2026-10-04', amountCents: 30000 })] }))
+    expect(p).toMatchObject({ baseKind: 'estimate', freeCents: 70000 })
+  })
+
+  it('spending more than came in is negative and red', () => {
+    const p = buildMonthPlan(base({ budgetCents: null, income: [{ date: '2026-11-02', amountCents: 100000 }], expenses: [exp({ amountCents: 130000 })] }))
+    expect(p.freeCents).toBe(-30000)
+    expect(p.level).toBe('over')
   })
 })
