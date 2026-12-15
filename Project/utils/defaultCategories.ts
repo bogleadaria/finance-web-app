@@ -8,6 +8,7 @@ export const DEFAULT_CATEGORIES = [
   { id: 'health', name: 'Health', color: '#ec4899', icon: 'heart' },
   { id: 'insurance', name: 'Insurance', color: '#64748b', icon: 'shield' },
   { id: 'education', name: 'Education', color: '#14b8a6', icon: 'book' },
+  { id: 'shopping', name: 'Shopping', color: '#f97316', icon: 'bag' },
   { id: 'other', name: 'Other', color: '#a3a3a3', icon: 'tag' },
 ] as const
 

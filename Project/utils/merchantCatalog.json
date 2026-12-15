@@ -1,0 +1,508 @@
+[
+ {
+  "id": "netflix",
+  "name": "Netflix",
+  "aliases": [
+   "NETFLIX"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.netflix.com/cancelplan"
+ },
+ {
+  "id": "spotify",
+  "name": "Spotify",
+  "aliases": [
+   "SPOTIFY"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.spotify.com/account/subscription/"
+ },
+ {
+  "id": "youtube-premium",
+  "name": "YouTube Premium",
+  "aliases": [
+   "YOUTUBE PREMIUM",
+   "YOUTUBEPREMIUM",
+   "GOOGLE YOUTUBE"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.youtube.com/paid_memberships"
+ },
+ {
+  "id": "disney-plus",
+  "name": "Disney+",
+  "aliases": [
+   "DISNEY PLUS",
+   "DISNEYPLUS",
+   "DISNEY"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.disneyplus.com/account"
+ },
+ {
+  "id": "hbo-max",
+  "name": "HBO Max",
+  "aliases": [
+   "HBO MAX",
+   "HBOMAX",
+   "MAX COM"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.max.com/account"
+ },
+ {
+  "id": "amazon-prime",
+  "name": "Amazon Prime",
+  "aliases": [
+   "AMAZON PRIME",
+   "PRIME VIDEO",
+   "AMZN PRIME",
+   "AMAZON PRIME VIDEO"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.amazon.com/mc"
+ },
+ {
+  "id": "apple",
+  "name": "Apple (iCloud, Music, TV+)",
+  "aliases": [
+   "APPLE COM BILL",
+   "APPLE BILL",
+   "ITUNES",
+   "ICLOUD",
+   "APPLE MUSIC",
+   "APPLE SERVICES"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://support.apple.com/billing"
+ },
+ {
+  "id": "google-one",
+  "name": "Google One",
+  "aliases": [
+   "GOOGLE ONE",
+   "GOOGLE STORAGE",
+   "GOOGLE CLOUD STORAGE"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://one.google.com/settings"
+ },
+ {
+  "id": "microsoft-365",
+  "name": "Microsoft 365",
+  "aliases": [
+   "MICROSOFT 365",
+   "MICROSOFT OFFICE",
+   "OFFICE 365",
+   "MSFT"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "yearly",
+  "cancelUrl": "https://account.microsoft.com/services"
+ },
+ {
+  "id": "adobe",
+  "name": "Adobe Creative Cloud",
+  "aliases": [
+   "ADOBE",
+   "CREATIVE CLOUD"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://account.adobe.com/plans"
+ },
+ {
+  "id": "dropbox",
+  "name": "Dropbox",
+  "aliases": [
+   "DROPBOX"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.dropbox.com/account/plan"
+ },
+ {
+  "id": "openai",
+  "name": "ChatGPT (OpenAI)",
+  "aliases": [
+   "OPENAI",
+   "CHATGPT"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://chat.openai.com/#settings"
+ },
+ {
+  "id": "notion",
+  "name": "Notion",
+  "aliases": [
+   "NOTION"
+  ],
+  "defaultCategoryId": "education",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.notion.so/my-account"
+ },
+ {
+  "id": "github",
+  "name": "GitHub",
+  "aliases": [
+   "GITHUB"
+  ],
+  "defaultCategoryId": "education",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://github.com/settings/billing"
+ },
+ {
+  "id": "canva",
+  "name": "Canva",
+  "aliases": [
+   "CANVA"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.canva.com/settings/billing-and-teams"
+ },
+ {
+  "id": "duolingo",
+  "name": "Duolingo",
+  "aliases": [
+   "DUOLINGO"
+  ],
+  "defaultCategoryId": "education",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.duolingo.com/settings/subscription"
+ },
+ {
+  "id": "audible",
+  "name": "Audible",
+  "aliases": [
+   "AUDIBLE"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.audible.com/account/overview"
+ },
+ {
+  "id": "deezer",
+  "name": "Deezer",
+  "aliases": [
+   "DEEZER"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.deezer.com/account/subscription"
+ },
+ {
+  "id": "tidal",
+  "name": "Tidal",
+  "aliases": [
+   "TIDAL"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://account.tidal.com/subscription"
+ },
+ {
+  "id": "twitch",
+  "name": "Twitch",
+  "aliases": [
+   "TWITCH"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.twitch.tv/subscriptions"
+ },
+ {
+  "id": "xbox",
+  "name": "Xbox Game Pass",
+  "aliases": [
+   "XBOX GAME PASS",
+   "XBOX",
+   "GAMEPASS"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://account.microsoft.com/services"
+ },
+ {
+  "id": "playstation",
+  "name": "PlayStation Plus",
+  "aliases": [
+   "PLAYSTATION",
+   "PS PLUS",
+   "SONY INTERACTIVE"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.playstation.com/account"
+ },
+ {
+  "id": "nintendo",
+  "name": "Nintendo Switch Online",
+  "aliases": [
+   "NINTENDO"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "yearly",
+  "cancelUrl": "https://accounts.nintendo.com/shop"
+ },
+ {
+  "id": "patreon",
+  "name": "Patreon",
+  "aliases": [
+   "PATREON"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.patreon.com/settings/memberships"
+ },
+ {
+  "id": "nordvpn",
+  "name": "NordVPN",
+  "aliases": [
+   "NORDVPN",
+   "NORD VPN"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "yearly",
+  "cancelUrl": "https://my.nordaccount.com/"
+ },
+ {
+  "id": "expressvpn",
+  "name": "ExpressVPN",
+  "aliases": [
+   "EXPRESSVPN",
+   "EXPRESS VPN"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "yearly",
+  "cancelUrl": "https://www.expressvpn.com/subscriptions"
+ },
+ {
+  "id": "1password",
+  "name": "1Password",
+  "aliases": [
+   "1PASSWORD",
+   "AGILEBITS"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "yearly",
+  "cancelUrl": "https://my.1password.com/"
+ },
+ {
+  "id": "linkedin",
+  "name": "LinkedIn Premium",
+  "aliases": [
+   "LINKEDIN"
+  ],
+  "defaultCategoryId": "education",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.linkedin.com/premium/manage"
+ },
+ {
+  "id": "coursera",
+  "name": "Coursera",
+  "aliases": [
+   "COURSERA"
+  ],
+  "defaultCategoryId": "education",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.coursera.org/account-settings"
+ },
+ {
+  "id": "udemy",
+  "name": "Udemy",
+  "aliases": [
+   "UDEMY"
+  ],
+  "defaultCategoryId": "education",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.udemy.com/user/edit-account/"
+ },
+ {
+  "id": "medium",
+  "name": "Medium",
+  "aliases": [
+   "MEDIUM COM",
+   "MEDIUM MEMBERSHIP"
+  ],
+  "defaultCategoryId": "education",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://medium.com/me/settings/membership"
+ },
+ {
+  "id": "nytimes",
+  "name": "The New York Times",
+  "aliases": [
+   "NYTIMES",
+   "NEW YORK TIMES"
+  ],
+  "defaultCategoryId": "education",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.nytimes.com/subscription"
+ },
+ {
+  "id": "strava",
+  "name": "Strava",
+  "aliases": [
+   "STRAVA"
+  ],
+  "defaultCategoryId": "health",
+  "typicalCycle": "yearly",
+  "cancelUrl": "https://www.strava.com/settings/subscription"
+ },
+ {
+  "id": "calm",
+  "name": "Calm",
+  "aliases": [
+   "CALM COM",
+   "CALM SUBSCRIPTION"
+  ],
+  "defaultCategoryId": "health",
+  "typicalCycle": "yearly",
+  "cancelUrl": "https://www.calm.com/account"
+ },
+ {
+  "id": "headspace",
+  "name": "Headspace",
+  "aliases": [
+   "HEADSPACE"
+  ],
+  "defaultCategoryId": "health",
+  "typicalCycle": "yearly",
+  "cancelUrl": "https://www.headspace.com/settings"
+ },
+ {
+  "id": "revolut",
+  "name": "Revolut plan",
+  "aliases": [
+   "REVOLUT PREMIUM",
+   "REVOLUT PLUS",
+   "REVOLUT METAL",
+   "REVOLUT PLAN"
+  ],
+  "defaultCategoryId": "other",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.revolut.com/"
+ },
+ {
+  "id": "world-class",
+  "name": "World Class (gym)",
+  "aliases": [
+   "WORLD CLASS",
+   "WORLDCLASS"
+  ],
+  "defaultCategoryId": "health",
+  "typicalCycle": "monthly"
+ },
+ {
+  "id": "stay-fit",
+  "name": "Stay Fit Gym",
+  "aliases": [
+   "STAY FIT",
+   "STAYFIT"
+  ],
+  "defaultCategoryId": "health",
+  "typicalCycle": "monthly"
+ },
+ {
+  "id": "digi",
+  "name": "Digi (internet, mobile, TV)",
+  "aliases": [
+   "DIGI",
+   "RCS RDS",
+   "RCS & RDS"
+  ],
+  "defaultCategoryId": "utilities",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.digi.ro/"
+ },
+ {
+  "id": "orange",
+  "name": "Orange",
+  "aliases": [
+   "ORANGE ROMANIA",
+   "ORANGE"
+  ],
+  "defaultCategoryId": "utilities",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.orange.ro/"
+ },
+ {
+  "id": "vodafone",
+  "name": "Vodafone",
+  "aliases": [
+   "VODAFONE"
+  ],
+  "defaultCategoryId": "utilities",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.vodafone.ro/"
+ },
+ {
+  "id": "telekom",
+  "name": "Telekom",
+  "aliases": [
+   "TELEKOM"
+  ],
+  "defaultCategoryId": "utilities",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.telekom.ro/"
+ },
+ {
+  "id": "voyo",
+  "name": "Voyo",
+  "aliases": [
+   "VOYO"
+  ],
+  "defaultCategoryId": "entertainment",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://voyo.ro/"
+ },
+ {
+  "id": "bolt",
+  "name": "Bolt (subscription)",
+  "aliases": [
+   "BOLT PLUS",
+   "BOLT FOOD PLUS"
+  ],
+  "defaultCategoryId": "transport",
+  "typicalCycle": "monthly"
+ },
+ {
+  "id": "uber-one",
+  "name": "Uber One",
+  "aliases": [
+   "UBER ONE"
+  ],
+  "defaultCategoryId": "transport",
+  "typicalCycle": "monthly",
+  "cancelUrl": "https://www.uber.com/"
+ },
+ {
+  "id": "glovo",
+  "name": "Glovo Prime",
+  "aliases": [
+   "GLOVO PRIME"
+  ],
+  "defaultCategoryId": "food",
+  "typicalCycle": "monthly"
+ },
+ {
+  "id": "wolt",
+  "name": "Wolt+",
+  "aliases": [
+   "WOLT PLUS",
+   "WOLT"
+  ],
+  "defaultCategoryId": "food",
+  "typicalCycle": "monthly"
+ }
+]

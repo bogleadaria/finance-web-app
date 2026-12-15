@@ -25,10 +25,18 @@ const filter = computed<ExpenseFilter>(() => ({
 const filtered = computed(() => filterExpenses(expenses.value, filter.value))
 const total = computed(() => filtered.value.reduce((s, e) => s + e.amountCents, 0))
 const hasFilter = computed(() => Object.values(f).some((v) => v !== ''))
-function clearFilters() { Object.assign(f, { from: '', to: '', categoryId: '', min: '', max: '', text: '', source: '' }) }
+// Quick month filter: sets the date range to one month
+const monthPick = ref('')
+watch(monthPick, (m) => {
+  if (!m) return
+  const [y, mo] = m.split('-').map(Number) as [number, number]
+  f.from = `${m}-01`
+  f.to = `${m}-${String(new Date(Date.UTC(y, mo, 0)).getUTCDate()).padStart(2, '0')}`
+})
+function clearFilters() { monthPick.value = ''; Object.assign(f, { from: '', to: '', categoryId: '', min: '', max: '', text: '', source: '' }) }
 
 const money = formatMoney
-const SOURCE_LABEL = { manual: 'Manual', bill: 'Bill', subscription: 'Subscription' } as const
+const SOURCE_LABEL = { manual: 'Manual', bill: 'Bill', subscription: 'Subscription', imported: 'Bank import' } as const
 
 function openAdd() { editing.value = null; showForm.value = true }
 function openEdit(e: ExpenseWithId) { editing.value = e; showForm.value = true }
@@ -61,7 +69,8 @@ async function confirmDelete() {
         <button class="rounded bg-blue-600 px-4 py-2 font-medium" @click="openAdd">Add expense</button>
       </div>
 
-      <section class="grid grid-cols-2 gap-3 rounded-lg border border-white/10 bg-white/5 p-4 text-sm md:grid-cols-4" aria-label="Filters">
+      <section class="grid grid-cols-2 gap-3 rounded-lg border border-white/10 bg-white/5 p-4 text-sm md:grid-cols-5" aria-label="Filters">
+        <label>Month <input v-model="monthPick" type="month" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
         <label>From <input v-model="f.from" type="date" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
         <label>To <input v-model="f.to" type="date" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
         <label>Category
@@ -76,6 +85,7 @@ async function confirmDelete() {
             <option value="manual">Manual</option>
             <option value="bill">Bill</option>
             <option value="subscription">Subscription</option>
+            <option value="imported">Bank import</option>
           </select>
         </label>
         <label>Min amount (RON) <input v-model="f.min" type="number" step="0.01" min="0" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>

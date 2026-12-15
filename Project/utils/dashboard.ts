@@ -75,7 +75,38 @@ export function daysUntil(date: string, today: string): number {
 
 /** This month's spending (RON) split by where it came from. */
 export function spendingBySource(expenses: Expense[], month: string): Record<Expense['source'], number> {
-  const out = { manual: 0, bill: 0, subscription: 0 }
+  const out = { manual: 0, bill: 0, subscription: 0, imported: 0 }
   for (const e of expenses) if (inMonth(e, month)) out[e.source] += e.amountCents
   return out
+}
+
+/** Months from `from` to `to` inclusive, oldest first. */
+export function monthRange(from: string, to: string): string[] {
+  const out: string[] = []
+  let [y, m] = from.split('-').map(Number) as [number, number]
+  for (let i = 0; i < 600; i++) {
+    const key = `${y}-${String(m).padStart(2, '0')}`
+    if (key > to) break
+    out.push(key)
+    m++
+    if (m > 12) { m = 1; y++ }
+  }
+  return out
+}
+
+export const shiftMonth = (month: string, by: number): string => {
+  const [y, m] = month.split('-').map(Number) as [number, number]
+  const t = y * 12 + (m - 1) + by
+  return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, '0')}`
+}
+
+/** Income and spending per month for the last `count` months ending at `month`. */
+export function cashflowTrend(
+  expenses: { date: string; amountCents: number }[], income: { date: string; amountCents: number }[], month: string, count = 6,
+): { month: string; inCents: number; outCents: number }[] {
+  return lastMonths(month, count).map((m) => ({
+    month: m,
+    inCents: income.filter((i) => monthOf(i.date) === m).reduce((s, i) => s + i.amountCents, 0),
+    outCents: expenses.filter((e) => monthOf(e.date) === m).reduce((s, e) => s + e.amountCents, 0),
+  }))
 }

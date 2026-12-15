@@ -15,6 +15,10 @@ export interface ComingItem {
 
 export interface MonthPlan {
   month: string
+  /** 'current' plans ahead; 'past' is a review of a finished month; 'future' is only what is scheduled. */
+  period: 'past' | 'current' | 'future'
+  /** Income this month (RON). */
+  incomeCents: number
   daysLeft: number // including today
   /** Already paid this month, in RON. Includes bills and subscriptions that were paid. */
   spentCents: number
@@ -57,6 +61,9 @@ const daysInMonth = (month: string) => {
 
 export interface PlanInput {
   today: string // "YYYY-MM-DD"
+  /** The month to show, "YYYY-MM". Defaults to the month of `today`. */
+  month?: string
+  income?: { date: string; amountCents: number }[]
   budgetCents: number | null
   expenses: Expense[]
   bills: (Bill & { id: string })[]
@@ -71,19 +78,27 @@ export interface PlanInput {
  * - Bills: every unpaid due date up to the end of the month counts, overdue ones included (they will be paid now).
  * - Subscriptions: every charge dated in this month that has not happened yet (a weekly one can happen several times).
  */
-export function buildMonthPlan({ today, budgetCents, expenses, bills, subscriptions, toRon }: PlanInput): MonthPlan {
-  const month = monthOf(today)
+export function buildMonthPlan({ today, month: wanted, income = [], budgetCents, expenses, bills, subscriptions, toRon }: PlanInput): MonthPlan {
+  const current = monthOf(today)
+  const month = wanted ?? current
+  const period = month < current ? 'past' : month > current ? 'future' : 'current'
   const total = daysInMonth(month)
-  const day = Number(today.slice(8, 10))
-  const daysLeft = total - day + 1
+  // For a past month every day has passed; for a future month none has
+  const day = period === 'current' ? Number(today.slice(8, 10)) : period === 'past' ? total : 0
+  const daysLeft = period === 'current' ? total - day + 1 : period === 'future' ? total : 0
 
   const spentBySource = spendingBySource(expenses, month)
-  const spentCents = spentBySource.manual + spentBySource.bill + spentBySource.subscription
+  const spentCents = spentBySource.manual + spentBySource.bill + spentBySource.subscription + spentBySource.imported
+  const incomeCents = income.filter((i) => monthOf(i.date) === month).reduce((s, i) => s + i.amountCents, 0)
 
   const items: ComingItem[] = []
   let billsWithoutEstimate = 0
-  for (const b of bills.filter((x) => x.status === 'active')) {
-    const dates = occurrences(b.nextDueDate, b.cycle, month, true)
+  // A finished month has nothing left to pay: what happened is in the expenses
+  const activeBills = period === 'past' ? [] : bills.filter((x) => x.status === 'active')
+  const activeSubs = period === 'past' ? [] : subscriptions.filter((x) => x.status === 'active')
+  for (const b of activeBills) {
+    // overdue bills from earlier months belong to the current month (they will be paid now), not to a future one
+    const dates = occurrences(b.nextDueDate, b.cycle, month, period === 'current')
     if (b.expectedAmountCents === undefined && dates.length) billsWithoutEstimate++
     for (const date of dates) {
       items.push({
@@ -92,7 +107,7 @@ export function buildMonthPlan({ today, budgetCents, expenses, bills, subscripti
       })
     }
   }
-  for (const s of subscriptions.filter((x) => x.status === 'active')) {
+  for (const s of activeSubs) {
     for (const date of occurrences(s.nextDueDate, s.cycle, month, false)) {
       items.push({ kind: 'subscription', id: s.id, name: s.name, date, overdue: false, cents: toRon(s.amountCents, s.currency) })
     }
@@ -107,10 +122,10 @@ export function buildMonthPlan({ today, budgetCents, expenses, bills, subscripti
   const hasBudget = budgetCents !== null && budgetCents > 0
   const freeCents = hasBudget ? budgetCents! - expectedCents : null
   const spendable = Math.max(0, freeCents ?? 0)
-  const dailyCents = Math.floor(spendable / daysLeft)
+  const dailyCents = daysLeft > 0 ? Math.floor(spendable / daysLeft) : 0
 
   return {
-    month, daysLeft, spentCents, spentBySource,
+    month, period, incomeCents, daysLeft, spentCents, spentBySource,
     comingBillsCents, comingSubscriptionsCents, comingCents, comingItems: items, billsWithoutEstimate,
     expectedCents,
     budgetCents: hasBudget ? budgetCents : null,
@@ -128,3 +143,6 @@ export function fixedCostShare(plan: MonthPlan): number | null {
   const fixed = plan.spentBySource.bill + plan.spentBySource.subscription + plan.comingCents
   return Math.round((fixed / plan.budgetCents) * 100)
 }
+
+/** Money that came in minus everything that went out (paid) in the month. */
+export const netCents = (plan: MonthPlan): number => plan.incomeCents - plan.spentCents

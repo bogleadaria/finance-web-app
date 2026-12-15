@@ -1,6 +1,6 @@
 import type { Cents, DocId, IsoDate, IsoDateTime } from './common'
 
-export type ExpenseSource = 'manual' | 'bill' | 'subscription'
+export type ExpenseSource = 'manual' | 'bill' | 'subscription' | 'imported'
 
 /** users/{uid}/expenses/{id} */
 export interface Expense {
@@ -20,5 +20,7 @@ export interface Expense {
   source: ExpenseSource
   billId?: DocId // set when source = 'bill'
   subscriptionId?: DocId // set when source = 'subscription'
+  importSourceId?: DocId // set when source = 'imported': which import created it
+  transactionId?: DocId // set when source = 'imported': the bank transaction
   createdAt: IsoDateTime
 }

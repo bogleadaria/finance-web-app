@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { buildMonthPlan, fixedCostShare, type PlanInput } from './monthPlan'
+import { buildMonthPlan, fixedCostShare, netCents, type PlanInput } from './monthPlan'
 import type { Bill, Expense, Subscription } from '../app/types'
 
 const exp = (o: Partial<Expense>): Expense => ({ amountCents: 1000, date: '2026-11-03', categoryId: 'food', source: 'manual', createdAt: '', ...o })
@@ -125,4 +125,44 @@ describe('fixedCostShare', () => {
     expect(fixedCostShare(p)).toBe(30)
   })
   it('is null without a budget', () => expect(fixedCostShare(buildMonthPlan(base({ budgetCents: null })))).toBeNull())
+})
+
+describe('buildMonthPlan for other months', () => {
+  it('a past month is a review: what was spent, the income, nothing still to pay, no allowance', () => {
+    const p = buildMonthPlan(base({
+      today: '2026-11-10', month: '2026-10',
+      expenses: [exp({ date: '2026-10-05', amountCents: 20000 }), exp({ date: '2026-10-20', source: 'imported', amountCents: 5000 }), exp({ amountCents: 999 })],
+      income: [{ date: '2026-10-10', amountCents: 450000 }, { date: '2026-11-10', amountCents: 1 }],
+      bills: [bill({ nextDueDate: '2026-10-05', expectedAmountCents: 40000 })],
+      subscriptions: [sub({ nextDueDate: '2026-10-25' })],
+    }))
+    expect(p.period).toBe('past')
+    expect(p.spentCents).toBe(25000)
+    expect(p.incomeCents).toBe(450000)
+    expect(p.comingCents).toBe(0)
+    expect(p.freeCents).toBe(300000 - 25000)
+    expect(p.dailyCents).toBe(0)
+    expect(p.daysLeft).toBe(0)
+    expect(p.monthElapsedPercent).toBe(100)
+  })
+  it('imported expenses count as spending', () => {
+    const p = buildMonthPlan(base({ expenses: [exp({ source: 'imported', amountCents: 884 }), exp({ source: 'imported', amountCents: 2100 })] }))
+    expect(p.spentCents).toBe(2984)
+    expect(p.spentBySource.imported).toBe(2984)
+  })
+  it('a future month shows what is scheduled, without overdue bills from today', () => {
+    const p = buildMonthPlan(base({
+      today: '2026-11-10', month: '2026-12',
+      bills: [bill({ nextDueDate: '2026-11-01', expectedAmountCents: 100000 })],
+      subscriptions: [sub({ nextDueDate: '2026-11-25', amountCents: 4000 })],
+    }))
+    expect(p.period).toBe('future')
+    expect(p.comingItems.map((i) => [i.kind, i.date])).toEqual([['bill', '2026-12-01'], ['subscription', '2026-12-25']])
+    expect(p.daysLeft).toBe(31)
+    expect(p.monthElapsedPercent).toBe(0)
+  })
+  it('netCents is income minus what was paid', () => {
+    const p = buildMonthPlan(base({ expenses: [exp({ amountCents: 30000 })], income: [{ date: '2026-11-02', amountCents: 100000 }] }))
+    expect(netCents(p)).toBe(70000)
+  })
 })

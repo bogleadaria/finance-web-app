@@ -82,7 +82,7 @@ const addLimit = () => attempt(async () => { await setLimit(newCategory.value, t
           <div class="border-t border-white/10 pt-3 text-sm">
             <p class="mb-1 text-white/60">Where it went this month</p>
             <ul class="grid grid-cols-3 gap-3">
-              <li>Your expenses <strong class="block">{{ money(bySource.manual) }}</strong></li>
+              <li>Your expenses <strong class="block">{{ money(bySource.manual + bySource.imported) }}</strong></li>
               <li>Bills paid <strong class="block">{{ money(bySource.bill) }}</strong></li>
               <li>Subscriptions <strong class="block">{{ money(bySource.subscription) }}</strong></li>
             </ul>

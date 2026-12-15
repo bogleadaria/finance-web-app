@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   spendingInMonth, spendingByCategory, lastMonths, monthlyTrend, activeSubscriptionCost,
-  billsSummary, upcomingBills, upcomingSubscriptions, daysUntil, spendingBySource,
+  billsSummary, upcomingBills, upcomingSubscriptions, daysUntil, spendingBySource, monthRange, shiftMonth, cashflowTrend,
 } from './dashboard'
 import type { Bill, Expense, Subscription } from '../app/types'
 
@@ -74,6 +74,18 @@ describe('foreign currencies on the dashboard', () => {
 describe('spendingBySource', () => {
   it('splits the month by source', () => {
     const r = spendingBySource([exp({ amountCents: 100 }), exp({ source: 'bill', amountCents: 200 }), exp({ source: 'subscription', amountCents: 400 }), exp({ amountCents: 900, date: '2026-10-01' })], '2026-11')
-    expect(r).toEqual({ manual: 100, bill: 200, subscription: 400 })
+    expect(r).toEqual({ manual: 100, bill: 200, subscription: 400, imported: 0 })
+  })
+})
+
+describe('month helpers', () => {
+  it('monthRange spans years', () => expect(monthRange('2025-11', '2026-02')).toEqual(['2025-11', '2025-12', '2026-01', '2026-02']))
+  it('shiftMonth moves across years both ways', () => {
+    expect(shiftMonth('2026-01', -1)).toBe('2025-12')
+    expect(shiftMonth('2026-12', 1)).toBe('2027-01')
+  })
+  it('cashflowTrend sums in and out per month', () => {
+    expect(cashflowTrend([exp({ amountCents: 100 }), exp({ date: '2026-10-02', amountCents: 50 })], [{ date: '2026-11-01', amountCents: 900 }], '2026-11', 2))
+      .toEqual([{ month: '2026-10', inCents: 0, outCents: 50 }, { month: '2026-11', inCents: 900, outCents: 100 }])
   })
 })

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SubscriptionInput, SubscriptionWithId } from '~~/services/subscriptionService'
 
-const props = defineProps<{ subscription?: SubscriptionWithId | null }>()
+const props = defineProps<{ subscription?: SubscriptionWithId | null; title?: string; saveLabel?: string }>()
 const emit = defineEmits<{ save: [SubscriptionInput]; close: [] }>()
 const { validate } = useSubscriptions()
 const { categories } = useCategories()
@@ -35,7 +35,7 @@ function submit() {
 <template>
   <div class="fixed inset-0 z-10 flex items-center justify-center bg-black/60 p-4" @click.self="emit('close')">
     <form class="w-full max-w-md space-y-3 rounded-xl bg-neutral-900 border border-white/10 p-6" @submit.prevent="submit">
-      <h2 class="text-xl font-semibold">{{ subscription ? 'Edit subscription' : 'Add subscription' }}</h2>
+      <h2 class="text-xl font-semibold">{{ title ?? (subscription ? 'Edit subscription' : 'Add subscription') }}</h2>
       <label class="block text-sm">Name
         <input v-model="name" required maxlength="80" class="mt-1 w-full rounded bg-white/10 px-3 py-2" />
       </label>
@@ -77,7 +77,7 @@ function submit() {
       </ul>
       <div class="flex justify-end gap-2">
         <button type="button" class="rounded border border-white/20 px-4 py-2" @click="emit('close')">Cancel</button>
-        <button class="rounded bg-blue-600 px-4 py-2 font-medium">Save</button>
+        <button class="rounded bg-blue-600 px-4 py-2 font-medium">{{ saveLabel ?? 'Save' }}</button>
       </div>
     </form>
   </div>

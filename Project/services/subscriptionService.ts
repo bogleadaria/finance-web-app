@@ -57,11 +57,16 @@ function assertValid(input: SubscriptionInput) {
   if (errors.length) throw new Error(errors.join(' '))
 }
 
-export async function createSubscription(db: Firestore, uid: string, input: SubscriptionInput): Promise<string> {
+/** The document to store for a new subscription. Throws when the input is invalid. */
+export function newSubscriptionData(input: SubscriptionInput, source: Subscription['source'] = 'manual') {
   assertValid(input)
-  const ref = await addDoc(col(db, uid), {
-    ...clean(input), status: 'active', source: 'manual', createdAt: new Date().toISOString(),
-  })
+  return { ...clean(input), status: 'active', source, createdAt: new Date().toISOString() }
+}
+
+export const subscriptionsCollection = col
+
+export async function createSubscription(db: Firestore, uid: string, input: SubscriptionInput): Promise<string> {
+  const ref = await addDoc(col(db, uid), newSubscriptionData(input))
   return ref.id
 }
 
