@@ -47,8 +47,8 @@ async function onReactivate(s: SubscriptionWithId) {
 async function runAutoPay() {
   autoPayMsg.value = 'Running...'
   try {
-    const r = await $fetch<{ paymentsCreated: number }>('http://127.0.0.1:5001/demo-finance/us-central1/runAutoPay')
-    autoPayMsg.value = `${r.paymentsCreated} payment(s) created.`
+    const r = await $fetch<{ autoPay: { paymentsCreated: number } }>('http://127.0.0.1:5001/demo-finance/us-central1/runDailyJobsNow')
+    autoPayMsg.value = `${r.autoPay.paymentsCreated} payment(s) created. Reminders were sent too (see Settings).`
   } catch {
     autoPayMsg.value = 'Could not reach the functions emulator.'
   }

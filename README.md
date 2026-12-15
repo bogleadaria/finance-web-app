@@ -75,7 +75,7 @@ Internal developer documentation. App is a web app that shows recurring payments
 - [x] 🔴 `useBills()` composable wrapping `billService`
 - [ ] 🔴 Subscription pages: list, add and edit form with validation (**next due date must be today or later**), delete confirmation, logo and receipt upload with preview, cancelled status. **No "mark as paid" button: show a "paid automatically" status and the date of the last automatic payment**
 - [ ] 🔴 **Bills pages (new):** list, add and edit form with validation (amount is an optional estimate), delete confirmation, **"Mark as paid" dialog asking for the amount paid (pre-filled with the estimate) and the payment date**, logo and receipt upload with preview, cancelled status
-- [ ] Profile and settings page (reminder settings)
+- [x] Profile and settings page (reminder settings)
 - [x] 🔴 Switch the dashboard from mock data to the real composables (`useSubscriptions()` and `useBills()`, each in its own box)
 - [x] Dashboard banner for detected subscriptions waiting for review, linking to the Smart Import review screen (G6)
 - [ ] 🔴 Test UC-1.1 to UC-1.4 UI flows (**UC-1.2 on both Subscriptions and Bills screens, UC-1.3 for the manual bill payment and the automatic subscription payment**) and UC-3.1 to UC-3.4
@@ -116,12 +116,12 @@ Internal developer documentation. App is a web app that shows recurring payments
 - [ ] Stretch: Gmail receipt scan as one more adapter
 
 ### G4. Cloud Functions and notifications
-- [ ] Set up Cloud Functions in the emulator and the email provider (Resend or SendGrid, free tier, API key kept in a local env file)
-- [ ] `onUserCreate` Cloud Function that sends the welcome email
-- [ ] 🔴 Daily scheduled Cloud Function that emails reminders **for bills and subscriptions** (for a subscription the email says it will be charged automatically) and logs each one in `notifications` to prevent duplicates, triggered manually in the emulator
+- [x] Set up Cloud Functions in the emulator and the email provider (Resend or SendGrid, free tier, API key kept in a local env file)
+- [x] `onUserCreate` Cloud Function that sends the welcome email
+- [x] 🔴 Daily scheduled Cloud Function that emails reminders **for bills and subscriptions** (for a subscription the email says it will be charged automatically) and logs each one in `notifications` to prevent duplicates, triggered manually in the emulator
 - [x] 🔴 **In the same daily run, call `processDueSubscriptions(now)`** so due subscriptions are paid automatically
 - [ ] Stretch: budget alert email at 100%
-- [ ] 🔴 End-to-end test of the welcome and reminder emails **and of the automatic subscription payment**
+- [x] 🔴 End-to-end test of the welcome and reminder emails **and of the automatic subscription payment**
 - [ ] Firestore indexes and performance check
 
 ### G5. Security rules and testing

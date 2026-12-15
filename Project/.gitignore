@@ -1,1 +1,4 @@
 functions/lib
+functions/.env.local
+functions/.env
+functions/.secret.local

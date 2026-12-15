@@ -2,12 +2,24 @@ import { initializeApp } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
 import { onSchedule } from 'firebase-functions/v2/scheduler'
 import { onRequest, onCall, HttpsError } from 'firebase-functions/v2/https'
+import { onDocumentCreated } from 'firebase-functions/v2/firestore'
 import { processDueSubscriptions } from '../../utils/autoPay'
 import { getRateForDate, refreshToday } from '../../utils/fxRates'
 import { firestoreFxStore, fetchTextFromBnr } from '../../utils/fxStoreAdmin'
 import { isSupportedCurrency } from '../../utils/currencies'
+import { mailerFromEnv } from '../../utils/mailer'
+import { sendDueReminders, sendWelcomeEmail } from '../../utils/notifyJobs'
 
 initializeApp()
+
+/**
+ * Email settings come from functions/.env.local (not committed):
+ *   RESEND_API_KEY=re_...                 without it, emails only go to the in-app outbox (Settings page)
+ *   MAIL_FROM=BillBuddy <you@yourdomain>  Resend's test sender works without a domain, but only to your own address
+ *   APP_URL=http://localhost:3000         used for the links in emails
+ */
+const mailer = () => mailerFromEnv(process.env)
+const appUrl = () => process.env.APP_URL?.trim() || 'http://localhost:3000'
 
 const rateProvider = () => {
   const store = firestoreFxStore(getFirestore())
@@ -17,9 +29,23 @@ const rateProvider = () => {
   }
 }
 
-/** Production: runs every day at 00:05 UTC and pays every due subscription. */
-export const dailyAutoPay = onSchedule({ schedule: '5 0 * * *', timeZone: 'UTC' }, async () => {
-  await processDueSubscriptions(getFirestore(), new Date(), rateProvider())
+/** Pays due subscriptions first (so their dates move on), then sends the reminders. */
+async function runDailyJobs() {
+  const db = getFirestore()
+  const autoPay = await processDueSubscriptions(db, new Date(), rateProvider())
+  const reminders = await sendDueReminders(db, mailer(), appUrl())
+  if (reminders.failures.length) console.error('Reminder failures', reminders.failures)
+  return { autoPay, reminders }
+}
+
+/** Every morning at 07:00 Bucharest time: automatic subscription payments and reminder emails. */
+export const dailyJobs = onSchedule({ schedule: '0 7 * * *', timeZone: 'Europe/Bucharest' }, async () => {
+  console.log('dailyJobs', JSON.stringify(await runDailyJobs()))
+})
+
+/** Welcome email when a profile is created (email/password or Google, both create users/{uid}). */
+export const welcomeEmail = onDocumentCreated('users/{uid}', async (event) => {
+  await sendWelcomeEmail(getFirestore(), event.params.uid, mailer(), appUrl())
 })
 
 /** BNR publishes around 13:00 Bucharest time on business days. Store the new rates right after. */
@@ -41,13 +67,13 @@ export const getRate = onCall(async (request) => {
 })
 
 /**
- * Local testing only: the emulator does not run schedules, so this runs the same job on demand.
+ * Local testing only: the emulator does not run schedules, so this runs the daily job on demand.
  * It refuses to run outside the emulator, so it can never be called on a deployed project.
  */
-export const runAutoPay = onRequest({ cors: true }, async (_req, res) => {
+export const runDailyJobsNow = onRequest({ cors: true }, async (_req, res) => {
   if (process.env.FUNCTIONS_EMULATOR !== 'true') {
     res.status(404).send('Not found')
     return
   }
-  res.json(await processDueSubscriptions(getFirestore(), new Date(), rateProvider()))
+  res.json(await runDailyJobs())
 })

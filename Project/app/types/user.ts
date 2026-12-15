@@ -9,4 +9,5 @@ export interface UserProfile {
   reminderDaysBefore: number // 0 = on the day
   emailReminders: boolean
   createdAt: IsoDateTime
+  welcomeEmailSentAt?: IsoDateTime // set by Cloud Functions, so the welcome email is sent once
 }
