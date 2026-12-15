@@ -1,0 +1,60 @@
+import { describe, it, expect } from 'vitest'
+import {
+  spendingInMonth, spendingByCategory, lastMonths, monthlyTrend, activeSubscriptionCost,
+  billsSummary, upcomingBills, upcomingSubscriptions, daysUntil,
+} from './dashboard'
+import type { Bill, Expense, Subscription } from '../app/types'
+
+const exp = (o: Partial<Expense>): Expense => ({
+  amountCents: 1000, date: '2026-11-10', categoryId: 'food', source: 'manual', createdAt: '', ...o,
+})
+const bill = (o: Partial<Bill>): Bill => ({ name: 'Rent', cycle: 'monthly', nextDueDate: '2026-11-20', categoryId: 'housing', status: 'active', createdAt: '', ...o })
+const sub = (o: Partial<Subscription>): Subscription => ({
+  name: 'Netflix', amountCents: 1200, cycle: 'monthly', nextDueDate: '2026-11-20', categoryId: 'entertainment', status: 'active', source: 'manual', createdAt: '', ...o,
+})
+
+describe('spending', () => {
+  const list = [exp({ amountCents: 500 }), exp({ amountCents: 700, categoryId: 'transport' }), exp({ amountCents: 300, date: '2026-10-31' }), exp({ amountCents: 200 })]
+  it('sums only the given month', () => expect(spendingInMonth(list, '2026-11')).toBe(1400))
+  it('groups by category, biggest first', () => {
+    expect(spendingByCategory(list, '2026-11').map((c) => c.cents)).toEqual([700, 700])
+  })
+  it('trend covers the last N months across a year boundary, with zeros', () => {
+    expect(lastMonths('2026-02', 4)).toEqual(['2025-11', '2025-12', '2026-01', '2026-02'])
+    expect(monthlyTrend(list, '2026-11', 2)).toEqual([{ month: '2026-10', cents: 300 }, { month: '2026-11', cents: 1400 }])
+  })
+})
+
+describe('subscriptions', () => {
+  it('cost ignores cancelled and normalizes cycles', () => {
+    const r = activeSubscriptionCost([sub({}), sub({ amountCents: 12000, cycle: 'yearly' }), sub({ status: 'cancelled' })])
+    expect(r).toEqual({ monthlyCents: 2200, yearlyCents: 26400, count: 2 })
+  })
+  it('upcoming list is sorted and skips cancelled', () => {
+    const r = upcomingSubscriptions([sub({ name: 'B', nextDueDate: '2026-12-01' }), sub({ name: 'A' }), sub({ name: 'X', status: 'cancelled' })])
+    expect(r.map((s) => s.name)).toEqual(['A', 'B'])
+  })
+})
+
+describe('bills', () => {
+  it('summarises paid and still due', () => {
+    const r = billsSummary(
+      [bill({ expectedAmountCents: 45000 }), bill({ nextDueDate: '2026-10-05', expectedAmountCents: 3000 }), bill({}), bill({ nextDueDate: '2026-12-01' }), bill({ status: 'cancelled' })],
+      [exp({ source: 'bill', amountCents: 8000 }), exp({ source: 'bill', amountCents: 100, date: '2026-10-02' }), exp({ source: 'manual' })],
+      '2026-11',
+    )
+    expect(r).toEqual({ paidCents: 8000, paidCount: 1, dueCents: 48000, dueCount: 3, dueWithoutEstimate: 1 })
+  })
+  it('flags overdue bills and sorts by date', () => {
+    const r = upcomingBills([bill({ name: 'Later' }), bill({ name: 'Old', nextDueDate: '2026-11-01' }), bill({ name: 'Today', nextDueDate: '2026-11-10' })], '2026-11-10')
+    expect(r.map((b) => [b.name, b.overdue])).toEqual([['Old', true], ['Today', false], ['Later', false]])
+  })
+})
+
+describe('daysUntil', () => {
+  it('counts days', () => {
+    expect(daysUntil('2026-11-12', '2026-11-10')).toBe(2)
+    expect(daysUntil('2026-11-10', '2026-11-10')).toBe(0)
+    expect(daysUntil('2026-11-08', '2026-11-10')).toBe(-2)
+  })
+})
