@@ -7,6 +7,8 @@ export type IsoDateTime = string
 /** Money is always integer cents. */
 export type Cents = number
 
+/** ISO 4217 code, e.g. "RON". Money fields are in the base currency (RON) unless a `currency` field says otherwise. */
+export type CurrencyCode = string
 export type Cycle = 'weekly' | 'monthly' | 'yearly'
 
 export type RecurringStatus = 'active' | 'cancelled'

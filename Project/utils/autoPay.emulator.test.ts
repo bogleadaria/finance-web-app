@@ -62,4 +62,48 @@ describe('processDueSubscriptions (emulator)', () => {
     expect((await db.collection(`users/${uid}/expenses`).get()).size).toBe(1)
     expect((await db.collection(`users/${uid}/subscriptions/s1/payments`).get()).size).toBe(1)
   })
+
+  describe('foreign currency', () => {
+    const rates: Record<string, number> = { '2026-08-10': 4.9, '2026-09-10': 4.95, '2026-10-10': 5.0, '2026-11-10': 5.1 }
+    const getRate = async (currency: string, date: string) => {
+      if (currency !== 'EUR') throw new Error('no rate')
+      return { rate: rates[date]!, rateDate: date }
+    }
+
+    it('charges a EUR subscription in RON at the rate of the due date, keeping the original amount', async () => {
+      await addSub(uid, 'eur', { currency: 'EUR', amountCents: 1599 })
+      const r = await processDueSubscriptions(db, NOW, getRate)
+      expect(r.paymentsCreated).toBe(1)
+      const exp = (await db.collection(`users/${uid}/expenses`).get()).docs[0]!.data()
+      expect(exp).toMatchObject({
+        amountCents: 8155, currency: 'EUR', originalAmountCents: 1599, fxRate: 5.1, fxDate: '2026-11-10', source: 'subscription',
+      }) // 15.99 EUR x 5.1 = 81.549 -> 81.55 RON
+      const pay = (await db.doc(`users/${uid}/subscriptions/eur/payments/2026-11-10`).get()).data()
+      expect(pay).toMatchObject({ amountCents: 8155, originalAmountCents: 1599, currency: 'EUR', fxRate: 5.1 })
+      // the subscription itself keeps its own currency and amount
+      expect((await db.doc(`users/${uid}/subscriptions/eur`).get()).data()).toMatchObject({ amountCents: 1599, currency: 'EUR' })
+    })
+
+    it('catch-up uses the rate of each missed due date, not today\'s', async () => {
+      await addSub(uid, 'eur', { currency: 'EUR', amountCents: 1000, nextDueDate: '2026-08-10' })
+      await processDueSubscriptions(db, NOW, getRate)
+      const exp = (await db.collection(`users/${uid}/expenses`).orderBy('date').get()).docs.map((d) => [d.data().date, d.data().amountCents])
+      expect(exp).toEqual([['2026-08-10', 4900], ['2026-09-10', 4950], ['2026-10-10', 5000], ['2026-11-10', 5100]])
+    })
+
+    it('skips (and later retries) a subscription whose rate is unavailable, without charging anything', async () => {
+      await addSub(uid, 'usd', { currency: 'USD' })
+      const r = await processDueSubscriptions(db, NOW, getRate)
+      expect(r).toMatchObject({ paymentsCreated: 0, skippedNoRate: 1 })
+      expect((await db.collection(`users/${uid}/expenses`).get()).size).toBe(0)
+      expect((await db.doc(`users/${uid}/subscriptions/usd`).get()).data()!.nextDueDate).toBe('2026-11-10') // untouched
+      const retry = await processDueSubscriptions(db, NOW, async () => ({ rate: 4.5, rateDate: '2026-11-10' }))
+      expect(retry.paymentsCreated).toBe(1)
+    })
+
+    it('RON subscriptions still work without a rate provider', async () => {
+      await addSub(uid, 'ron', { currency: 'RON', amountCents: 5000 })
+      expect((await processDueSubscriptions(db, NOW)).paymentsCreated).toBe(1)
+    })
+  })
 })

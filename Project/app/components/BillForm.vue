@@ -9,6 +9,7 @@ const { categories } = useCategories()
 const b = props.bill
 const name = ref(b?.name ?? '')
 const estimate = ref(b?.expectedAmountCents ? (b.expectedAmountCents / 100).toFixed(2) : '')
+const currency = ref(b?.currency ?? 'RON')
 const cycle = ref(b?.cycle ?? 'monthly')
 const nextDueDate = ref(b?.nextDueDate ?? new Date().toISOString().slice(0, 10))
 const categoryId = ref(b?.categoryId ?? 'housing')
@@ -19,6 +20,7 @@ function submit() {
   const input: BillInput = {
     name: name.value,
     expectedAmountCents: estimate.value === '' ? undefined : Math.round(Number(estimate.value) * 100),
+    currency: currency.value,
     cycle: cycle.value,
     nextDueDate: nextDueDate.value,
     categoryId: categoryId.value,
@@ -39,14 +41,17 @@ function submit() {
         <label class="block text-sm">Estimated amount (optional)
           <input v-model="estimate" type="number" step="0.01" min="0.01" class="mt-1 w-full rounded bg-white/10 px-3 py-2" />
         </label>
-        <label class="block text-sm">Cycle
-          <select v-model="cycle" class="mt-1 w-full rounded bg-white/10 px-3 py-2">
-            <option value="weekly">Weekly</option>
-            <option value="monthly">Monthly</option>
-            <option value="yearly">Yearly</option>
-          </select>
+        <label class="block text-sm">Currency
+          <CurrencySelect v-model="currency" class="mt-1" />
         </label>
       </div>
+      <label class="block text-sm">Cycle
+        <select v-model="cycle" class="mt-1 w-full rounded bg-white/10 px-3 py-2">
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+      </label>
       <div class="grid grid-cols-2 gap-3">
         <label class="block text-sm">Next due date
           <input v-model="nextDueDate" type="date" required class="mt-1 w-full rounded bg-white/10 px-3 py-2" />

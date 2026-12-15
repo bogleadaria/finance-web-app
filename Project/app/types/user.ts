@@ -4,7 +4,8 @@ import type { IsoDateTime } from './common'
 export interface UserProfile {
   email: string
   displayName?: string
-  currency: string // ISO 4217, e.g. "EUR"
+  currency: string // base currency, always "RON" for now
+  monthlyBudgetCents?: number // total monthly budget, in RON
   reminderDaysBefore: number // 0 = on the day
   emailReminders: boolean
   createdAt: IsoDateTime

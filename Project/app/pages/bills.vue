@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { formatMoney } from '~~/utils/money'
 import type { BillInput, BillWithId } from '~~/services/billService'
 
 const { bills, loading, error, create, update, cancel, reactivate, remove, markAsPaid } = useBills()
@@ -11,7 +12,7 @@ const actionError = ref('')
 const notice = ref('')
 
 const today = new Date().toISOString().slice(0, 10)
-const money = (cents: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(cents / 100)
+const money = formatMoney
 const { byId } = useCategories()
 const categoryName = (id: string) => byId(id)?.name ?? id
 const isOverdue = (b: BillWithId) => b.nextDueDate < today
@@ -33,11 +34,11 @@ async function save(input: BillInput) {
     showForm.value = false
   })
 }
-async function confirmPaid(cents: number, date: string) {
+async function confirmPaid(cents: number, date: string, currency: string) {
   const b = toPay.value
   toPay.value = null
   if (b) await attempt(async () => {
-    await markAsPaid(b.id, cents, date)
+    await markAsPaid(b.id, cents, date, currency)
     notice.value = `"${b.name}" marked as paid. An expense was added.`
   })
 }
@@ -76,7 +77,7 @@ async function confirmDelete() {
               <span v-if="isOverdue(b)" class="ml-2 rounded bg-red-600 px-2 py-0.5 text-xs">Overdue</span>
             </p>
             <p class="text-sm text-white/60">
-              <template v-if="b.expectedAmountCents">about {{ money(b.expectedAmountCents) }} · </template>{{ b.cycle }} · due {{ b.nextDueDate }}
+              <template v-if="b.expectedAmountCents">about {{ money(b.expectedAmountCents, b.currency) }} · </template>{{ b.cycle }} · due {{ b.nextDueDate }}
             </p>
           </div>
           <div class="flex gap-2 text-sm">

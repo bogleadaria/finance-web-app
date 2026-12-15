@@ -26,6 +26,7 @@ export function useBills() {
   )
   onScopeDispose(() => stop?.())
 
+  const { getRate } = useFx()
   const uid = () => { if (!user.value) throw new Error('Not logged in'); return user.value.uid }
   return {
     bills, loading, error,
@@ -34,7 +35,8 @@ export function useBills() {
     cancel: (id: string) => svc.cancelBill($db, uid(), id),
     reactivate: (id: string) => svc.reactivateBill($db, uid(), id),
     remove: (id: string) => svc.deleteBill($db, uid(), id),
-    markAsPaid: (id: string, cents: number, date: string) => svc.markBillAsPaid($db, uid(), id, cents, date),
+    markAsPaid: async (id: string, cents: number, date: string, currency = 'RON') =>
+      svc.markBillAsPaid($db, uid(), id, cents, date, currency, currency === 'RON' ? undefined : await getRate(currency, date)),
     validate: svc.validateBill,
   }
 }

@@ -1,6 +1,10 @@
 import type { Bill, Expense, Subscription } from '../app/types'
 import { normalizeToMonthly } from './recurrence'
 
+/** Converts cents in a currency to RON. The default leaves the amount as is (everything already in RON). */
+export type ToRon = (cents: number, currency: string | undefined) => number
+const identity: ToRon = (cents) => cents
+
 /** "2026-11-10" -> "2026-11" */
 export const monthOf = (date: string) => date.slice(0, 7)
 
@@ -30,9 +34,9 @@ export function monthlyTrend(expenses: Expense[], month: string, count = 6): { m
   return lastMonths(month, count).map((m) => ({ month: m, cents: spendingInMonth(expenses, m) }))
 }
 
-export function activeSubscriptionCost(subs: Subscription[]): { monthlyCents: number; yearlyCents: number; count: number } {
+export function activeSubscriptionCost(subs: Subscription[], toRon: ToRon = identity): { monthlyCents: number; yearlyCents: number; count: number } {
   const active = subs.filter((s) => s.status === 'active')
-  const monthlyCents = active.reduce((sum, s) => sum + normalizeToMonthly(s), 0)
+  const monthlyCents = active.reduce((sum, s) => sum + toRon(normalizeToMonthly(s), s.currency), 0)
   return { monthlyCents, yearlyCents: monthlyCents * 12, count: active.length }
 }
 
@@ -40,13 +44,13 @@ export function activeSubscriptionCost(subs: Subscription[]): { monthlyCents: nu
  * Bills paid so far this month (real amounts from bill expenses) and bills still due:
  * active bills due this month or overdue, valued at their estimate when they have one.
  */
-export function billsSummary(bills: Bill[], expenses: Expense[], month: string) {
+export function billsSummary(bills: Bill[], expenses: Expense[], month: string, toRon: ToRon = identity) {
   const paidCents = expenses.filter((e) => e.source === 'bill' && inMonth(e, month)).reduce((s, e) => s + e.amountCents, 0)
   const paidCount = expenses.filter((e) => e.source === 'bill' && inMonth(e, month)).length
   const due = bills.filter((b) => b.status === 'active' && monthOf(b.nextDueDate) <= month)
   return {
     paidCents, paidCount,
-    dueCents: due.reduce((s, b) => s + (b.expectedAmountCents ?? 0), 0),
+    dueCents: due.reduce((s, b) => s + toRon(b.expectedAmountCents ?? 0, b.currency), 0),
     dueCount: due.length,
     dueWithoutEstimate: due.filter((b) => b.expectedAmountCents === undefined).length,
   }
@@ -67,4 +71,11 @@ export function upcomingSubscriptions<T extends Subscription>(subs: T[]): T[] {
 /** Whole days from `today` to `date` (negative when in the past). */
 export function daysUntil(date: string, today: string): number {
   return Math.round((Date.parse(date) - Date.parse(today)) / 864e5)
+}
+
+/** This month's spending (RON) split by where it came from. */
+export function spendingBySource(expenses: Expense[], month: string): Record<Expense['source'], number> {
+  const out = { manual: 0, bill: 0, subscription: 0 }
+  for (const e of expenses) if (inMonth(e, month)) out[e.source] += e.amountCents
+  return out
 }

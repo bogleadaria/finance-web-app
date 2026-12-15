@@ -68,4 +68,26 @@ describe('expenseService (emulator)', () => {
     await newUser()
     await expect(getDocs(collection(db, 'users', a.uid, 'expenses'))).rejects.toMatchObject({ code: 'permission-denied' })
   })
+
+  it('stores a EUR expense in RON with the original amount and the rate used', async () => {
+    const u = await newUser()
+    const id = await createExpense(db, u.uid, { amountCents: 2000, currency: 'EUR', date: '2026-11-10', categoryId: 'food' }, { rate: 4.9765, rateDate: '2026-11-10' })
+    let latest: ExpenseWithId[] = []
+    const stop = subscribeToExpenses(db, u.uid, (l) => { latest = l })
+    await expect.poll(() => latest.length).toBe(1)
+    expect(latest[0]).toMatchObject({ amountCents: 9953, currency: 'EUR', originalAmountCents: 2000, fxRate: 4.9765, fxDate: '2026-11-10' })
+
+    // editing to RON removes the conversion details
+    await updateExpense(db, u.uid, id, { amountCents: 5000, date: '2026-11-10', categoryId: 'food' })
+    await expect.poll(() => latest[0]?.amountCents).toBe(5000)
+    expect(latest[0]?.currency).toBeUndefined()
+    expect(latest[0]?.originalAmountCents).toBeUndefined()
+    stop()
+  })
+
+  it('refuses a foreign-currency expense without a rate, and writes nothing', async () => {
+    const u = await newUser()
+    await expect(createExpense(db, u.uid, { amountCents: 2000, currency: 'USD', date: '2026-11-10', categoryId: 'food' })).rejects.toThrow(/Exchange rate/)
+    expect((await getDocs(collection(db, 'users', u.uid, 'expenses'))).size).toBe(0)
+  })
 })

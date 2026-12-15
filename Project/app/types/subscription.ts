@@ -3,7 +3,8 @@ import type { Cents, Cycle, DocId, IsoDate, IsoDateTime, RecurringStatus } from 
 /** users/{uid}/subscriptions/{id} */
 export interface Subscription {
   name: string
-  amountCents: Cents // fixed
+  amountCents: Cents // fixed, in `currency`
+  currency?: string // defaults to RON
   cycle: Cycle
   nextDueDate: IsoDate // must be today or later on create/edit
   categoryId: DocId
@@ -25,4 +26,9 @@ export interface SubscriptionPayment {
   amountCents: Cents
   expenseId: DocId
   auto: true
+  /** Set when the subscription is in a foreign currency: `amountCents` above is then the RON amount charged. */
+  currency?: string
+  originalAmountCents?: Cents
+  fxRate?: number
+  fxDate?: IsoDate
 }

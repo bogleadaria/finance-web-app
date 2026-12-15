@@ -3,11 +3,13 @@ import {
   type Firestore, type Unsubscribe,
 } from 'firebase/firestore'
 import type { Cycle, IsoDate, Subscription } from '../app/types'
+import { isSupportedCurrency } from '../utils/currencies'
 
 /** What the form edits. Everything else (status, source, createdAt) is managed here. */
 export interface SubscriptionInput {
   name: string
-  amountCents: number
+  amountCents: number // in `currency`
+  currency?: string // defaults to RON
   cycle: Cycle
   nextDueDate: IsoDate
   categoryId: string
@@ -27,6 +29,7 @@ export function validateSubscription(input: SubscriptionInput, today: IsoDate = 
   if (!input.name?.trim()) errors.push('Name is required.')
   else if (input.name.trim().length > 80) errors.push('Name must have at most 80 characters.')
   if (!Number.isInteger(input.amountCents) || input.amountCents <= 0) errors.push('Amount must be greater than 0.')
+  if (input.currency && !isSupportedCurrency(input.currency)) errors.push('Unsupported currency.')
   if (!CYCLES.includes(input.cycle)) errors.push('Choose weekly, monthly or yearly.')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.nextDueDate ?? '')) errors.push('Next due date is required.')
   else if (input.nextDueDate < today) errors.push('Next due date must be today or later.')
@@ -39,6 +42,7 @@ function clean(input: SubscriptionInput) {
   const out: Record<string, unknown> = {
     name: input.name.trim(),
     amountCents: input.amountCents,
+    currency: input.currency ?? 'RON',
     cycle: input.cycle,
     nextDueDate: input.nextDueDate,
     categoryId: input.categoryId,

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { filterExpenses, type ExpenseFilter } from '~~/utils/expenseFilter'
+import { formatMoney } from '~~/utils/money'
 import type { ExpenseInput, ExpenseWithId } from '~~/services/expenseService'
 
 const { expenses, loading, error, create, update, remove } = useExpenses()
@@ -26,7 +27,7 @@ const total = computed(() => filtered.value.reduce((s, e) => s + e.amountCents, 
 const hasFilter = computed(() => Object.values(f).some((v) => v !== ''))
 function clearFilters() { Object.assign(f, { from: '', to: '', categoryId: '', min: '', max: '', text: '', source: '' }) }
 
-const money = (c: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(c / 100)
+const money = formatMoney
 const SOURCE_LABEL = { manual: 'Manual', bill: 'Bill', subscription: 'Subscription' } as const
 
 function openAdd() { editing.value = null; showForm.value = true }
@@ -55,7 +56,7 @@ async function confirmDelete() {
       <div class="flex items-center justify-between">
         <div>
           <h1 class="text-2xl font-semibold">Expenses</h1>
-          <p class="text-sm text-white/60">{{ filtered.length }} shown, {{ money(total) }} in total. Bills and subscriptions add their payments here.</p>
+          <p class="text-sm text-white/60">{{ filtered.length }} shown, {{ money(total) }} in total (RON). Bills and subscriptions add their payments here.</p>
         </div>
         <button class="rounded bg-blue-600 px-4 py-2 font-medium" @click="openAdd">Add expense</button>
       </div>
@@ -77,8 +78,8 @@ async function confirmDelete() {
             <option value="subscription">Subscription</option>
           </select>
         </label>
-        <label>Min amount <input v-model="f.min" type="number" step="0.01" min="0" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
-        <label>Max amount <input v-model="f.max" type="number" step="0.01" min="0" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
+        <label>Min amount (RON) <input v-model="f.min" type="number" step="0.01" min="0" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
+        <label>Max amount (RON) <input v-model="f.max" type="number" step="0.01" min="0" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
         <label class="col-span-2">Search description
           <input v-model="f.text" type="search" placeholder="e.g. netflix" class="mt-1 w-full rounded bg-white/10 px-2 py-1" />
         </label>
@@ -105,7 +106,12 @@ async function confirmDelete() {
             </div>
           </div>
           <div class="flex items-center gap-3">
-            <span class="font-semibold">{{ money(e.amountCents) }}</span>
+            <div class="text-right">
+              <p class="font-semibold">{{ money(e.amountCents) }}</p>
+              <p v-if="e.currency" class="text-xs text-white/60">
+                {{ money(e.originalAmountCents ?? 0, e.currency) }} × {{ e.fxRate }} (BNR {{ e.fxDate }})
+              </p>
+            </div>
             <button class="rounded border border-white/20 px-3 py-1 text-sm" @click="openEdit(e)">Edit</button>
             <button class="rounded border border-red-500/50 px-3 py-1 text-sm text-red-400" @click="toDelete = e">Delete</button>
           </div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { normalizeToMonthly } from '~~/utils/recurrence'
+import { formatMoney } from '~~/utils/money'
 import type { SubscriptionInput, SubscriptionWithId } from '~~/services/subscriptionService'
 
 const { subscriptions, loading, error, create, update, cancel, reactivate, remove } = useSubscriptions()
@@ -11,12 +12,13 @@ const toDelete = ref<SubscriptionWithId | null>(null)
 const actionError = ref('')
 const autoPayMsg = ref('')
 
-const money = (cents: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(cents / 100)
+const money = formatMoney
 const { byId } = useCategories()
 const categoryName = (id: string) => byId(id)?.name ?? id
 const active = computed(() => subscriptions.value.filter((s) => s.status === 'active'))
 const cancelled = computed(() => subscriptions.value.filter((s) => s.status === 'cancelled'))
-const monthlyTotal = computed(() => active.value.reduce((sum, s) => sum + normalizeToMonthly(s), 0))
+const { toRon, pending, failed: ratesFailed } = useRonConverter(computed(() => active.value.map((s) => s.currency)))
+const monthlyTotal = computed(() => active.value.reduce((sum, s) => sum + toRon(normalizeToMonthly(s), s.currency), 0))
 
 function openAdd() { editing.value = null; showForm.value = true }
 function openEdit(s: SubscriptionWithId) { editing.value = s; showForm.value = true }
@@ -59,11 +61,12 @@ async function runAutoPay() {
       <div class="flex items-center justify-between">
         <div>
           <h1 class="text-2xl font-semibold">Subscriptions</h1>
-          <p class="text-sm text-white/60">{{ active.length }} active, {{ money(monthlyTotal) }} per month. Paid automatically on the due date.</p>
+          <p class="text-sm text-white/60">{{ active.length }} active, {{ pending ? '...' : money(monthlyTotal) }} per month (in RON). Paid automatically on the due date.</p>
         </div>
         <button class="rounded bg-blue-600 px-4 py-2 font-medium" @click="openAdd">Add subscription</button>
       </div>
 
+      <p v-if="ratesFailed" class="text-sm text-red-400" role="alert">Could not load BNR exchange rates. The monthly total leaves out foreign-currency subscriptions.</p>
       <p v-if="error || actionError" class="text-sm text-red-400" role="alert">{{ error || actionError }}</p>
       <p v-if="loading" class="text-white/60">Loading...</p>
       <p v-else-if="!subscriptions.length" class="rounded border border-dashed border-white/20 p-8 text-center text-white/60">
@@ -75,7 +78,7 @@ async function runAutoPay() {
           <div>
             <p class="font-medium">{{ s.name }} <span class="text-xs text-white/50">{{ categoryName(s.categoryId) }}</span></p>
             <p class="text-sm text-white/60">
-              {{ money(s.amountCents) }} / {{ s.cycle }} · next payment {{ s.nextDueDate }}
+              {{ money(s.amountCents, s.currency) }} / {{ s.cycle }} · next payment {{ s.nextDueDate }}
             </p>
             <p class="text-xs text-green-400">
               Paid automatically<template v-if="s.lastAutoPaidAt"> · last on {{ s.lastAutoPaidAt.slice(0, 10) }}</template>
@@ -95,7 +98,7 @@ async function runAutoPay() {
           <li v-for="s in cancelled" :key="s.id" class="flex items-center justify-between rounded-lg border border-white/10 p-4 opacity-70">
             <div>
               <p class="font-medium line-through">{{ s.name }}</p>
-              <p class="text-sm text-white/60">{{ money(s.amountCents) }} / {{ s.cycle }} · cancelled {{ s.cancelledAt?.slice(0, 10) }}</p>
+              <p class="text-sm text-white/60">{{ money(s.amountCents, s.currency) }} / {{ s.cycle }} · cancelled {{ s.cancelledAt?.slice(0, 10) }}</p>
             </div>
             <div class="flex gap-2 text-sm">
               <button class="rounded border border-white/20 px-3 py-1" @click="onReactivate(s)">Reactivate</button>

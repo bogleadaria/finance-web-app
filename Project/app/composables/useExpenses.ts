@@ -26,11 +26,13 @@ export function useExpenses() {
   )
   onScopeDispose(() => stop?.())
 
+  const { getRate } = useFx()
+  const quote = (i: ExpenseInput) => (i.currency && i.currency !== 'RON' ? getRate(i.currency, i.date) : undefined)
   const uid = () => { if (!user.value) throw new Error('Not logged in'); return user.value.uid }
   return {
     expenses, loading, error,
-    create: (i: ExpenseInput) => svc.createExpense($db, uid(), i),
-    update: (id: string, i: ExpenseInput) => svc.updateExpense($db, uid(), id, i),
+    create: async (i: ExpenseInput) => svc.createExpense($db, uid(), i, await quote(i)),
+    update: async (id: string, i: ExpenseInput) => svc.updateExpense($db, uid(), id, i, await quote(i)),
     remove: (id: string) => svc.deleteExpense($db, uid(), id),
     validate: svc.validateExpense,
   }

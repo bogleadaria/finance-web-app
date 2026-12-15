@@ -75,4 +75,15 @@ describe('billService (emulator)', () => {
     await expect(getDocs(collection(db, 'users', a.uid, 'bills'))).rejects.toMatchObject({ code: 'permission-denied' })
     await expect(markBillAsPaid(db, a.uid, id, 1000)).rejects.toMatchObject({ code: 'permission-denied' })
   })
+
+  it('paying a bill in EUR saves RON in the expense and payment, with the rate used', async () => {
+    const user = await newUser()
+    const id = await createBill(db, user.uid, { ...input, currency: 'EUR', expectedAmountCents: 9000 })
+    await markBillAsPaid(db, user.uid, id, 9250, '2026-02-02', 'EUR', { rate: 5.0123, rateDate: '2026-02-02' })
+    const expense = (await getDocs(collection(db, 'users', user.uid, 'expenses'))).docs[0]!.data()
+    expect(expense).toMatchObject({ amountCents: 46364, currency: 'EUR', originalAmountCents: 9250, fxRate: 5.0123, fxDate: '2026-02-02', source: 'bill' })
+    const payment = (await getDocs(collection(db, 'users', user.uid, 'bills', id, 'payments'))).docs[0]!.data()
+    expect(payment).toMatchObject({ amountCents: 46364, originalAmountCents: 9250, currency: 'EUR' })
+    await expect(markBillAsPaid(db, user.uid, id, 1000, '2026-02-02', 'USD')).rejects.toThrow(/Exchange rate/)
+  })
 })

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   spendingInMonth, spendingByCategory, lastMonths, monthlyTrend, activeSubscriptionCost,
-  billsSummary, upcomingBills, upcomingSubscriptions, daysUntil,
+  billsSummary, upcomingBills, upcomingSubscriptions, daysUntil, spendingBySource,
 } from './dashboard'
 import type { Bill, Expense, Subscription } from '../app/types'
 
@@ -56,5 +56,24 @@ describe('daysUntil', () => {
     expect(daysUntil('2026-11-12', '2026-11-10')).toBe(2)
     expect(daysUntil('2026-11-10', '2026-11-10')).toBe(0)
     expect(daysUntil('2026-11-08', '2026-11-10')).toBe(-2)
+  })
+})
+
+describe('foreign currencies on the dashboard', () => {
+  const toRon = (cents: number, cur: string | undefined) => (cur === 'EUR' ? Math.round(cents * 5) : cents)
+  it('converts subscription cost to RON', () => {
+    const r = activeSubscriptionCost([sub({ amountCents: 1000, currency: 'EUR' }), sub({ amountCents: 500, currency: 'RON' })], toRon)
+    expect(r.monthlyCents).toBe(5500)
+  })
+  it('converts bill estimates to RON', () => {
+    const r = billsSummary([bill({ expectedAmountCents: 1000, currency: 'EUR' })], [], '2026-11', toRon)
+    expect(r.dueCents).toBe(5000)
+  })
+})
+
+describe('spendingBySource', () => {
+  it('splits the month by source', () => {
+    const r = spendingBySource([exp({ amountCents: 100 }), exp({ source: 'bill', amountCents: 200 }), exp({ source: 'subscription', amountCents: 400 }), exp({ amountCents: 900, date: '2026-10-01' })], '2026-11')
+    expect(r).toEqual({ manual: 100, bill: 200, subscription: 400 })
   })
 })

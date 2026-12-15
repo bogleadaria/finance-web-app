@@ -20,7 +20,7 @@ async function ensureProfile(db: Firestore, user: User, displayName?: string): P
   if ((await getDoc(ref)).exists()) return
   const profile: UserProfile = {
     email: user.email ?? '',
-    currency: 'EUR',
+    currency: 'RON',
     reminderDaysBefore: 3,
     emailReminders: true,
     createdAt: new Date().toISOString(),
