@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "concurrently -k -n emu,nuxt \"firebase emulators:start\" \"nuxt dev\"",
+    "dev": "npm run functions:build && concurrently -k -n emu,nuxt \"firebase emulators:start\" \"nuxt dev\"",
     "dev:real": "NUXT_PUBLIC_USE_EMULATOR=false nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "functions:build": "npm --prefix functions run build"
   },
   "dependencies": {
     "crossws": "^0.4.5",
@@ -21,6 +22,7 @@
     "@nuxt/test-utils": "^4.0.3",
     "@nuxtjs/tailwindcss": "^6.12.0",
     "concurrently": "^10.0.6",
+    "firebase-admin": "^13.10.0",
     "firebase-tools": "^15.40.0",
     "typescript": "^5.5.0",
     "vite-tsconfig-paths": "^6.1.1",
