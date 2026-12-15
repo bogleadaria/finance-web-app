@@ -6,6 +6,7 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
   ],
 
+  ssr: false, // single-page app: Firebase Auth only exists in the browser
   css: ['~/assets/css/main.css'],
 
   // Defaults = demo mode. Overridden automatically by NUXT_PUBLIC_* .env vars (..env / shell).

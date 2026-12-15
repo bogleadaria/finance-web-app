@@ -1,5 +1,7 @@
+<script setup lang="ts">
+const { listen } = useAuth()
+onMounted(listen)
+</script>
 <template>
-  <div>
-    <NuxtPage/>
-  </div>
+  <NuxtPage />
 </template>
