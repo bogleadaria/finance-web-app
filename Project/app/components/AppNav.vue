@@ -10,6 +10,7 @@ async function onLogout() {
     <nav class="flex gap-4">
       <NuxtLink to="/" class="font-semibold">BillBuddy</NuxtLink>
       <NuxtLink to="/subscriptions" class="text-white/70 hover:text-white" active-class="!text-white underline">Subscriptions</NuxtLink>
+      <NuxtLink to="/bills" class="text-white/70 hover:text-white" active-class="!text-white underline">Bills</NuxtLink>
     </nav>
     <div class="flex items-center gap-3 text-sm">
       <span class="text-white/60">{{ user?.displayName || user?.email }}</span>
