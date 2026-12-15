@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { DEFAULT_CATEGORIES } from '~~/utils/defaultCategories'
 import type { BillInput, BillWithId } from '~~/services/billService'
 
 const { bills, loading, error, create, update, cancel, reactivate, remove, markAsPaid } = useBills()
@@ -13,7 +12,8 @@ const notice = ref('')
 
 const today = new Date().toISOString().slice(0, 10)
 const money = (cents: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(cents / 100)
-const categoryName = (id: string) => DEFAULT_CATEGORIES.find((c) => c.id === id)?.name ?? id
+const { byId } = useCategories()
+const categoryName = (id: string) => byId(id)?.name ?? id
 const isOverdue = (b: BillWithId) => b.nextDueDate < today
 const active = computed(() => bills.value.filter((b) => b.status === 'active'))
 const cancelled = computed(() => bills.value.filter((b) => b.status === 'cancelled'))

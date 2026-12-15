@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { DEFAULT_CATEGORIES } from '~~/utils/defaultCategories'
 import type { BillInput, BillWithId } from '~~/services/billService'
 
 const props = defineProps<{ bill?: BillWithId | null }>()
 const emit = defineEmits<{ save: [BillInput]; close: [] }>()
 const { validate } = useBills()
+const { categories } = useCategories()
 
 const b = props.bill
 const name = ref(b?.name ?? '')
@@ -53,7 +53,7 @@ function submit() {
         </label>
         <label class="block text-sm">Category
           <select v-model="categoryId" class="mt-1 w-full rounded bg-white/10 px-3 py-2">
-            <option v-for="c in DEFAULT_CATEGORIES" :key="c.id" :value="c.id">{{ c.name }}</option>
+            <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
           </select>
         </label>
       </div>

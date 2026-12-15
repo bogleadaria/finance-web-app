@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { DEFAULT_CATEGORIES } from '~~/utils/defaultCategories'
 import type { SubscriptionInput, SubscriptionWithId } from '~~/services/subscriptionService'
 
 const props = defineProps<{ subscription?: SubscriptionWithId | null }>()
 const emit = defineEmits<{ save: [SubscriptionInput]; close: [] }>()
 const { validate } = useSubscriptions()
+const { categories } = useCategories()
 
 const today = new Date().toISOString().slice(0, 10)
 const s = props.subscription
@@ -55,7 +55,7 @@ function submit() {
         </label>
         <label class="block text-sm">Category
           <select v-model="categoryId" class="mt-1 w-full rounded bg-white/10 px-3 py-2">
-            <option v-for="c in DEFAULT_CATEGORIES" :key="c.id" :value="c.id">{{ c.name }}</option>
+            <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
           </select>
         </label>
       </div>

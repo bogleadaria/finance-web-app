@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { DEFAULT_CATEGORIES } from '~~/utils/defaultCategories'
 import { normalizeToMonthly } from '~~/utils/recurrence'
 import type { SubscriptionInput, SubscriptionWithId } from '~~/services/subscriptionService'
 
@@ -13,7 +12,8 @@ const actionError = ref('')
 const autoPayMsg = ref('')
 
 const money = (cents: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(cents / 100)
-const categoryName = (id: string) => DEFAULT_CATEGORIES.find((c) => c.id === id)?.name ?? id
+const { byId } = useCategories()
+const categoryName = (id: string) => byId(id)?.name ?? id
 const active = computed(() => subscriptions.value.filter((s) => s.status === 'active'))
 const cancelled = computed(() => subscriptions.value.filter((s) => s.status === 'cancelled'))
 const monthlyTotal = computed(() => active.value.reduce((sum, s) => sum + normalizeToMonthly(s), 0))
