@@ -1,11 +1,9 @@
 import type { Firestore } from 'firebase-admin/firestore'
 import type { Subscription } from '../app/types/subscription'
-import { getNextDueDate, toIsoDate } from './recurrence'
-import { toStoredMoney, type FxQuote } from './money'
-import { BASE_CURRENCY } from './currencies'
+import { toIsoDate } from './recurrence'
+import { isSameCharge, MAX_CYCLES, planCharge, priceCharge, RateUnavailableError, type RateProvider } from './autoPayPlan'
 
-/** Upper bound of catch-up cycles per subscription per run, protects against bad data. */
-const MAX_CYCLES = 400
+export type { RateProvider } from './autoPayPlan'
 
 export interface AutoPayResult {
   subscriptionsProcessed: number
@@ -13,9 +11,6 @@ export interface AutoPayResult {
   /** Foreign-currency subscriptions skipped because no official rate was available. They are retried on the next run. */
   skippedNoRate: number
 }
-
-/** Returns the official rate valid on a date, or throws when none is available. */
-export type RateProvider = (currency: string, date: string) => Promise<FxQuote>
 
 /**
  * Pays every active subscription that is due today or earlier.
@@ -56,8 +51,6 @@ export async function processDueSubscriptions(
 
 type CycleOutcome = 'paid' | 'none' | 'retry'
 
-class RateUnavailableError extends Error {}
-
 /**
  * Pays the current due date of one subscription.
  * The rate is fetched before the transaction (no network inside it). The transaction then checks the
@@ -72,49 +65,22 @@ async function payOneCycle(
 ): Promise<CycleOutcome> {
   const current = (await ref.get()).data() as Subscription | undefined
   if (!current || current.status !== 'active' || current.nextDueDate > today) return 'none'
-  const pricedDueDate = current.nextDueDate
-
-  let fx: FxQuote | undefined
-  const currency = current.currency ?? BASE_CURRENCY
-  if (currency !== BASE_CURRENCY) {
-    if (!getRate) throw new RateUnavailableError(`No rate provider for ${currency}`)
-    try {
-      fx = await getRate(currency, pricedDueDate) // the rate valid on the due date
-    } catch {
-      throw new RateUnavailableError(`No rate for ${currency} on ${pricedDueDate}`)
-    }
-  }
+  const fx = await priceCharge(current, getRate)
 
   return db.runTransaction(async (tx) => {
     const sub = (await tx.get(ref)).data() as Subscription | undefined
     if (!sub || sub.status !== 'active' || sub.nextDueDate > today) return 'none'
-    if (sub.nextDueDate !== pricedDueDate || (sub.currency ?? BASE_CURRENCY) !== currency || sub.amountCents !== current.amountCents) return 'retry'
+    if (!isSameCharge(current, sub)) return 'retry'
 
-    const dueDate = sub.nextDueDate
+    const plan = planCharge(sub, ref.id, now, fx)
     const userRef = ref.parent.parent! // users/{uid}
-    const paymentRef = ref.collection('payments').doc(dueDate)
-    const expenseRef = userRef.collection('expenses').doc(`sub_${ref.id}_${dueDate}`)
-    const nowIso = now.toISOString()
-    // amountCents is always RON; foreign subscriptions also keep the original amount and the rate used
-    const money = toStoredMoney(sub.amountCents, currency, fx)
-
-    const paymentExists = (await tx.get(paymentRef)).exists
-    if (!paymentExists) {
-      tx.create(paymentRef, { paidAt: nowIso, ...money, expenseId: expenseRef.id, auto: true })
-      tx.set(expenseRef, {
-        ...money,
-        date: dueDate,
-        categoryId: sub.categoryId,
-        description: sub.name,
-        source: 'subscription',
-        subscriptionId: ref.id,
-        createdAt: nowIso,
-      })
+    const paymentRef = ref.collection('payments').doc(plan.paymentId)
+    const expenseRef = userRef.collection('expenses').doc(plan.expenseId)
+    if (!(await tx.get(paymentRef)).exists) {
+      tx.create(paymentRef, plan.payment)
+      tx.set(expenseRef, plan.expense)
     }
-    tx.update(ref, {
-      nextDueDate: getNextDueDate(dueDate, sub.cycle),
-      lastAutoPaidAt: nowIso,
-    })
+    tx.update(ref, plan.subscriptionUpdate)
     return 'paid'
   })
 }

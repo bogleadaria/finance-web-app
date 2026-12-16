@@ -14,6 +14,7 @@ const { bills, loading: loadingBills, markAsPaid } = useBills()
 const { byId } = useCategories()
 const { monthlyBudgetCents, limits } = useBudget()
 const { pending: pendingDetected } = useImport()
+const { lastRun: autoPayRun } = useAutoPay()
 
 const money = formatMoney
 const loading = computed(() => loadingExpenses.value || loadingSubs.value || loadingBills.value || loadingIncome.value)
@@ -35,7 +36,7 @@ const month = computed({
 const monthLabel = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })
 const firstName = computed(() => (user.value?.displayName || user.value?.email || '').split(/[ @]/)[0])
 
-const { toRon, pending: ratesPending, failed: ratesFailed } = useRonConverter(
+const { toRon, pending: ratesPending, failed: ratesFailed, reason: ratesReason } = useRonConverter(
   computed(() => [...subscriptions.value.map((s) => s.currency), ...bills.value.map((b) => b.currency)]),
 )
 const plan = computed(() => buildMonthPlan({
@@ -118,9 +119,15 @@ async function confirmPaid(cents: number, date: string, currency: string) {
   <div>
     <AppNav />
     <main class="bb-dashboard space-y-6">
+      <p v-if="autoPayRun?.paymentsCreated" class="text-sm text-green-400" role="status">
+        {{ autoPayRun.paymentsCreated }} subscription payment{{ autoPayRun.paymentsCreated === 1 ? ' was' : 's were' }} recorded automatically.
+      </p>
+      <p v-if="autoPayRun?.skippedNoRate" class="text-sm text-yellow-300" role="alert">
+        {{ autoPayRun.skippedNoRate }} subscription{{ autoPayRun.skippedNoRate === 1 ? '' : 's' }} in another currency could not be recorded yet: the BNR rate is not available. It will be tried again next time.
+      </p>
       <p v-if="actionError" class="text-sm text-red-400" role="alert">{{ actionError }}</p>
       <p v-if="notice" class="text-sm text-green-400" role="status">{{ notice }}</p>
-      <p v-if="ratesFailed" class="text-sm text-red-400" role="alert">Could not load today's BNR exchange rates. Foreign-currency bills and subscriptions are left out of the amounts still to pay.</p>
+      <p v-if="ratesFailed" class="text-sm text-red-400" role="alert">Could not load today's BNR exchange rates. Foreign-currency bills and subscriptions are left out of the amounts still to pay. <span class="text-white/60">{{ ratesReason }}</span></p>
       <p v-else-if="ratesPending" class="text-xs text-white/50" role="status">Getting today's BNR exchange rates...</p>
       <p v-if="loading" class="text-white/60">Loading your month...</p>
 

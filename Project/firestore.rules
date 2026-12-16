@@ -22,6 +22,11 @@ service cloud.firestore {
       allow read, write: if isOwner(uid);
     }
 
-    // Everything else (fxRates, fxMeta) is server-only.
+    // Official BNR rates: written only by the scheduled job (Admin SDK), readable by logged-in users
+    match /fxRates/{day} {
+      allow read: if request.auth != null;
+    }
+
+    // Everything else (fxMeta) is server-only.
   }
 }

@@ -4,12 +4,18 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "npm run functions:build && concurrently -k -n emu,nuxt \"firebase emulators:start\" \"nuxt dev\"",
-    "dev:real": "NUXT_PUBLIC_USE_EMULATOR=false nuxt dev",
+    "dev": "npm run functions:build && concurrently -k -n emu,nuxt \"firebase emulators:start --project demo-finance\" \"nuxt dev\"",
+    "dev:real": "node scripts/dev-real.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "functions:build": "npm --prefix functions run build"
+    "functions:build": "npm --prefix functions run build",
+    "build:prod": "nuxt generate",
+    "deploy": "node scripts/check-env.mjs && npm run build:prod && firebase deploy --only hosting,firestore",
+    "preview:prod": "firebase hosting:channel:deploy preview",
+    "jobs:build": "npm --prefix jobs install && npm --prefix jobs run build",
+    "jobs:run": "npm run jobs:build && node jobs/dist/run.js",
+    "rates:sync": "npm run jobs:build && node jobs/dist/run.js --only=rates"
   },
   "dependencies": {
     "crossws": "^0.4.5",

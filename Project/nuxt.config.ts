@@ -12,7 +12,11 @@ export default defineNuxtConfig({
   // Defaults = demo mode. Overridden automatically by NUXT_PUBLIC_* .env vars (..env / shell).
   runtimeConfig: {
     public: {
-      useEmulator: true,
+      // Local emulators in development, the real Firebase project in a production build (nuxt generate).
+      // Force either with NUXT_PUBLIC_USE_EMULATOR=true|false.
+      useEmulator: process.env.NODE_ENV !== 'production',
+      // Must match the region of the Cloud Functions (FUNCTIONS_REGION in functions/.env)
+      functionsRegion: 'us-central1',
       firebase: {
         apiKey: '',
         authDomain: '',

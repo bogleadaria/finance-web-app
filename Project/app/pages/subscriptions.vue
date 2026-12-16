@@ -17,7 +17,7 @@ const { byId } = useCategories()
 const categoryName = (id: string) => byId(id)?.name ?? id
 const active = computed(() => subscriptions.value.filter((s) => s.status === 'active'))
 const cancelled = computed(() => subscriptions.value.filter((s) => s.status === 'cancelled'))
-const { toRon, pending, failed: ratesFailed } = useRonConverter(computed(() => active.value.map((s) => s.currency)))
+const { toRon, pending, failed: ratesFailed, reason: ratesReason } = useRonConverter(computed(() => active.value.map((s) => s.currency)))
 const monthlyTotal = computed(() => active.value.reduce((sum, s) => sum + toRon(normalizeToMonthly(s), s.currency), 0))
 
 function openAdd() { editing.value = null; showForm.value = true }
@@ -61,12 +61,12 @@ async function runAutoPay() {
       <div class="flex items-center justify-between">
         <div>
           <h1 class="text-2xl font-semibold">Subscriptions</h1>
-          <p class="text-sm text-white/60">{{ active.length }} active, {{ pending ? '...' : money(monthlyTotal) }} per month (in RON). Paid automatically on the due date.</p>
+          <p class="text-sm text-white/60">{{ active.length }} active, {{ pending ? '...' : money(monthlyTotal) }} per month (in RON). Recorded automatically on the due date (when you open the app, and by the daily job if it is set up).</p>
         </div>
         <button class="rounded bg-blue-600 px-4 py-2 font-medium" @click="openAdd">Add subscription</button>
       </div>
 
-      <p v-if="ratesFailed" class="text-sm text-red-400" role="alert">Could not load BNR exchange rates. The monthly total leaves out foreign-currency subscriptions.</p>
+      <p v-if="ratesFailed" class="text-sm text-red-400" role="alert">Could not load BNR exchange rates. The monthly total leaves out foreign-currency subscriptions. <span class="text-white/60">{{ ratesReason }}</span></p>
       <p v-if="error || actionError" class="text-sm text-red-400" role="alert">{{ error || actionError }}</p>
       <p v-if="loading" class="text-white/60">Loading...</p>
       <p v-else-if="!subscriptions.length" class="rounded border border-dashed border-white/20 p-8 text-center text-white/60">

@@ -29,7 +29,9 @@ describe('profile settings (emulator)', () => {
     // everything else still works for the owner
     await setDoc(doc(db, 'users', u.uid, 'expenses', 'x'), { amountCents: 1 })
     await setDoc(doc(db, 'users', u.uid, 'bills', 'b', 'payments', 'p'), { amountCents: 1 })
-    // the server-only BNR cache is not reachable from the app
-    await expect(getDoc(doc(db, 'fxRates', '2026-11-10'))).rejects.toMatchObject({ code: 'permission-denied' })
+    // the BNR rates can be read by a logged-in user but only the scheduled job can write them; the cache bookkeeping is server-only
+    expect((await getDoc(doc(db, 'fxRates', '2026-11-10'))).exists()).toBe(false)
+    await expect(setDoc(doc(db, 'fxRates', '2026-11-10'), { date: '2026-11-10' })).rejects.toMatchObject({ code: 'permission-denied' })
+    await expect(getDoc(doc(db, 'fxMeta', 'years'))).rejects.toMatchObject({ code: 'permission-denied' })
   })
 })
