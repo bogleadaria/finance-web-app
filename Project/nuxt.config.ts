@@ -27,13 +27,13 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'APP',
+      title: 'BillBuddy · A little clarity, a lot more calm',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'Bill Expense project'
+          content: 'Keep track of your spending, bills, subscriptions and budgets with BillBuddy.'
         },
       ],
       link: [
