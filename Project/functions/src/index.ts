@@ -3,6 +3,7 @@ import { getFirestore } from 'firebase-admin/firestore'
 import { onSchedule } from 'firebase-functions/v2/scheduler'
 import { onRequest, onCall, HttpsError } from 'firebase-functions/v2/https'
 import { onDocumentCreated } from 'firebase-functions/v2/firestore'
+import { setGlobalOptions } from 'firebase-functions/v2'
 import { processDueSubscriptions } from '../../utils/autoPay'
 import { getRateForDate, refreshToday } from '../../utils/fxRates'
 import { firestoreFxStore, fetchTextFromBnr } from '../../utils/fxStoreAdmin'
@@ -11,6 +12,10 @@ import { mailerFromEnv } from '../../utils/mailer'
 import { sendDueReminders, sendWelcomeEmail } from '../../utils/notifyJobs'
 
 initializeApp()
+
+// Region of every function. Triggers on Firestore must run in the same region as the database,
+// so set FUNCTIONS_REGION in functions/.env (for example europe-west1) and NUXT_PUBLIC_FUNCTIONS_REGION in Project/.env.
+setGlobalOptions({ region: process.env.FUNCTIONS_REGION?.trim() || 'us-central1' })
 
 /**
  * Email settings come from functions/.env.local (not committed):
