@@ -1,0 +1,12 @@
+# Copy to .env (never commit it). Used when you BUILD for the real Firebase project:
+#   npm run build:prod        (or `npm run deploy`)
+# and for `npm run dev:real`. Plain `npm run dev` ignores these and uses the local emulators.
+#
+# Firebase console > Project settings > General > Your apps > Web app > SDK setup and configuration
+NUXT_PUBLIC_FIREBASE_API_KEY="AIzaSyCycCU8puCVoDqeBwLXHhoJMxWBWufJhAw"
+NUXT_PUBLIC_FIREBASE_AUTH_DOMAIN="finance-web-app-c70df.firebaseapp.com"
+NUXT_PUBLIC_FIREBASE_PROJECT_ID="finance-web-app-c70df"
+NUXT_PUBLIC_FIREBASE_STORAGE_BUCKET="finance-web-app-c70df.firebasestorage.app"
+NUXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="174167038425"
+NUXT_PUBLIC_FIREBASE_APP_ID="1:174167038425:web:35daf32fd7ec47a7eca1c8"
+NUXT_PUBLIC_FIREBASE_MEASUREMENT_ID="G-ZM6HJSHKHK"
