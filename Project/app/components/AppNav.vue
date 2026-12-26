@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { user, logout } = useAuth();
+const { user } = useAuth();
 const route = useRoute();
 const navOpen = ref(false);
 const search = ref("");
@@ -19,15 +19,6 @@ const filteredLinks = computed(() =>
     item.label.toLowerCase().includes(search.value.trim().toLowerCase()),
   ),
 );
-const pageTitle = computed(
-  () =>
-    links.find((item) => item.to === route.path)?.label ??
-    (route.path.startsWith("/import/review")
-      ? "Review subscriptions"
-      : route.path === "/settings"
-        ? "Settings"
-        : "BillBuddy"),
-);
 const initials = computed(() =>
   (user.value?.displayName || user.value?.email || "D")
     .split(/[ @]/)
@@ -36,10 +27,6 @@ const initials = computed(() =>
     .slice(0, 2)
     .toUpperCase(),
 );
-async function onLogout() {
-  await logout();
-  await navigateTo("/login");
-}
 function goToSearch() {
   const first = filteredLinks.value[0];
   if (!first) return;
@@ -105,7 +92,6 @@ function goToSearch() {
           ><small>Personal account</small></span
         ><span class="bb-chevron">···</span>
       </NuxtLink>
-      <button class="bb-logout" @click="onLogout">Log out</button>
     </aside>
 
     <header class="bb-topbar">
@@ -117,7 +103,7 @@ function goToSearch() {
         <span></span><span></span><span></span>
       </button>
       <div class="bb-breadcrumb">
-        <span>Workspace</span><i>/</i><strong>{{ pageTitle }}</strong>
+        <strong>billbuddy.</strong>
       </div>
       <div class="bb-topbar-tools">
         <div class="bb-search-wrap">
