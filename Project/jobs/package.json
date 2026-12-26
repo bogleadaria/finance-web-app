@@ -1,0 +1,8 @@
+{
+  "name": "billbuddy-jobs",
+  "private": true,
+  "description": "Scheduled jobs that run on GitHub Actions (free) instead of Cloud Functions (paid plan)",
+  "scripts": { "build": "tsup" },
+  "dependencies": { "firebase-admin": "^13.0.0" },
+  "devDependencies": { "tsup": "^8.0.0", "typescript": "^5.5.0" }
+}

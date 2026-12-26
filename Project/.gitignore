@@ -2,3 +2,6 @@ functions/lib
 functions/.env.local
 functions/.env
 functions/.secret.local
+jobs/dist
+jobs/.service-account.json
+*service-account*.json

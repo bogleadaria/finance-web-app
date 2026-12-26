@@ -1,1 +1,8 @@
-{ "projects": { "default": "demo-finance" } }
+{
+  "projects": {
+    "default": "finance-web-app-c70df",
+    "emulator": "demo-finance"
+  },
+  "targets": {},
+  "etags": {}
+}

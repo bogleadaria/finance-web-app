@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { initializeApp, getApps } from 'firebase-admin/app'
 import { getFirestore } from 'firebase-admin/firestore'
-import { sendDueReminders, sendWelcomeEmail } from './notifyJobs'
+import { sendDueReminders, sendPendingWelcomeEmails, sendWelcomeEmail } from './notifyJobs'
 import type { Mailer, OutgoingEmail } from './mailer'
 
 const app = getApps()[0] ?? initializeApp({ projectId: process.env.GCLOUD_PROJECT ?? 'demo-app' })
@@ -126,6 +126,34 @@ describe('daily reminders (emulator)', () => {
     expect((await db.collection(`users/${uid}/notifications`).get()).size).toBe(0)
     const { mailer, sent } = fakeMailer()
     await sendDueReminders(db, mailer, APP, NOW)
+    expect(mine(sent, uid)).toHaveLength(1)
+  })
+})
+
+describe('pending welcome emails (the scheduled job, emulator)', () => {
+  it('emails recent profiles once, and never old accounts', async () => {
+    const id = Math.random().toString(36).slice(2)
+    const fresh = `new${id}`, old = `old${id}`, done = `done${id}`
+    await user(fresh, { createdAt: '2026-11-09T10:00:00.000Z' })
+    await user(old, { createdAt: '2026-01-01T10:00:00.000Z' })
+    await user(done, { createdAt: '2026-11-09T10:00:00.000Z', welcomeEmailSentAt: '2026-11-09T10:01:00.000Z' })
+    const { mailer, sent } = fakeMailer()
+    const r1 = await sendPendingWelcomeEmails(db, mailer, APP, NOW)
+    const r2 = await sendPendingWelcomeEmails(db, mailer, APP, NOW)
+    expect(r1.failures).toEqual([])
+    expect(mine(sent, fresh)).toHaveLength(1)
+    expect(mine(sent, old)).toHaveLength(0)
+    expect(mine(sent, done)).toHaveLength(0)
+    expect(r2.sent).toBe(0) // a second run sends nothing
+  })
+
+  it('reports a failed email and sends it on the next run', async () => {
+    const uid = `fail${Math.random().toString(36).slice(2)}`
+    await user(uid, { createdAt: '2026-11-09T10:00:00.000Z' })
+    const r = await sendPendingWelcomeEmails(db, fakeMailer(true).mailer, APP, NOW)
+    expect(r.failures.some((f) => f.uid === uid)).toBe(true)
+    const { mailer, sent } = fakeMailer()
+    await sendPendingWelcomeEmails(db, mailer, APP, NOW)
     expect(mine(sent, uid)).toHaveLength(1)
   })
 })

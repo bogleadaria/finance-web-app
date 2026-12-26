@@ -109,3 +109,25 @@ export async function sendDueReminders(db: Firestore, mailer: Mailer, appUrl: st
   }
   return result
 }
+
+/**
+ * Welcome emails without a Cloud Function trigger (free plan): the scheduled job sends them to profiles created
+ * in the last few days that have not received one. Older accounts are never emailed, so switching to this job
+ * does not send a "welcome" to people who registered long ago.
+ */
+export async function sendPendingWelcomeEmails(
+  db: Firestore, mailer: Mailer, appUrl: string, now: Date = new Date(), withinDays = 7,
+): Promise<{ sent: number; failures: { uid: string; error: string }[] }> {
+  const since = new Date(now.getTime() - withinDays * 864e5).toISOString()
+  const snap = await db.collection('users').where('createdAt', '>=', since).get()
+  const out = { sent: 0, failures: [] as { uid: string; error: string }[] }
+  for (const d of snap.docs) {
+    if ((d.data() as UserProfile).welcomeEmailSentAt) continue
+    try {
+      if ((await sendWelcomeEmail(db, d.id, mailer, appUrl)) === 'sent') out.sent++
+    } catch (e) {
+      out.failures.push({ uid: d.id, error: String((e as Error).message ?? e) })
+    }
+  }
+  return out
+}

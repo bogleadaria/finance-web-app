@@ -10,12 +10,13 @@ export function useRonConverter(currencies: Ref<(string | undefined)[]>) {
   const today = new Date().toISOString().slice(0, 10)
   const rates = ref<Record<string, number>>({})
   const failed = ref(false)
+  const reason = ref('') // why the first rate could not be loaded, shown next to the warning
 
   const needed = computed(() => [...new Set(currencies.value.filter((c): c is string => !!c && c !== BASE_CURRENCY))].sort())
   watch(needed, async (list) => {
     for (const c of list) {
       if (rates.value[c]) continue
-      try { rates.value[c] = (await getRate(c, today)).rate } catch { failed.value = true }
+      try { rates.value[c] = (await getRate(c, today)).rate } catch (e) { failed.value = true; reason.value ||= (e as Error).message }
     }
   }, { immediate: true })
 
@@ -26,5 +27,5 @@ export function useRonConverter(currencies: Ref<(string | undefined)[]>) {
     const rate = rates.value[currency]
     return rate ? convertCents(cents, rate) : 0
   }
-  return { toRon, pending, failed, rates }
+  return { toRon, pending, failed, reason, rates }
 }

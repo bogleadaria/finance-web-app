@@ -16,14 +16,19 @@ const demoConfig = {
 export default defineNuxtPlugin(() => {
   const config = useRuntimeConfig().public
 
-  // Demo is the default. Real mode needs NUXT_PUBLIC_USE_EMULATOR=false AND a filled ..env,
+  // Demo is the default. Real mode needs NUXT_PUBLIC_USE_EMULATOR=false AND a filled .env,
   // otherwise we fall back to demo so the app always runs.
   const realConfig = config.firebase
   const hasRealConfig = Boolean(realConfig.apiKey && realConfig.projectId)
+  // A deployed site must never silently fall back to the demo project (it would talk to localhost):
+  // say clearly what is missing instead.
+  if (!hasRealConfig && !import.meta.dev) {
+    throw new Error('Firebase is not configured: fill NUXT_PUBLIC_FIREBASE_* in Project/.env before building (see DEPLOY.md).')
+  }
   const useEmulator = config.useEmulator || !hasRealConfig
 
   if (!config.useEmulator && !hasRealConfig) {
-    console.warn('⚠️ dev:real requested but ..env is missing Firebase values, falling back to demo')
+    console.warn('⚠️ dev:real requested but .env is missing Firebase values, falling back to demo')
   }
 
   const app = initializeApp(
@@ -42,7 +47,7 @@ export default defineNuxtPlugin(() => {
 
   const auth = getAuth(app)
   const db = getFirestore(app)
-  const functions = getFunctions(app)
+  const functions = getFunctions(app, String(config.functionsRegion || 'us-central1'))
   const storage = getStorage(app)
 
   if (useEmulator) {
