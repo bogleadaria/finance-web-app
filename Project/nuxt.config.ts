@@ -12,9 +12,9 @@ export default defineNuxtConfig({
     public: {
       // Local emulators in development, the real Firebase project in a production build (nuxt generate).
       // Force either with NUXT_PUBLIC_USE_EMULATOR=true|false.
-      useEmulator: process.env.NODE_ENV !== 'production',
+      useEmulator: process.env.NODE_ENV !== "production",
       // Must match the region of the Cloud Functions (FUNCTIONS_REGION in functions/.env)
-      functionsRegion: 'us-central1',
+      functionsRegion: "us-central1",
       firebase: {
         apiKey: "",
         authDomain: "",
@@ -39,9 +39,7 @@ export default defineNuxtConfig({
             "Keep track of your spending, bills, subscriptions and budgets with BillBuddy.",
         },
       ],
-      link: [
-        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=2" },
-      ],
+      link: [{ rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=2" }],
     },
   },
 
