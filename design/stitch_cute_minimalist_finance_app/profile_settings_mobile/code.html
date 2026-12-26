@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings (Mobile) — BillBuddy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B6E4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3D26',
+        'warning': '#9A6200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDE7B0',
+        'on-warning-container': '#4A2E00',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFDAD6',
+        'on-danger-container': '#690005',
+        'light-primary': '#005541',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F6E58',
+        'light-on-primary-container': '#A2EDD1',
+        'light-secondary': '#934A29',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD9E77',
+        'light-on-secondary-container': '#763315',
+        'light-tertiary': '#763730',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#934E46',
+        'light-on-tertiary-container': '#FFD4CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F8F6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F5F8F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#F5F8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F1',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E3E2E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DAE5DF',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7974',
+        'light-outline-variant': '#BEC9C3',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F1F1EE',
+        'light-inverse-primary': '#8AD5BA',
+        'dark-primary': '#8AD5BA',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1F6E58',
+        'dark-on-primary-container': '#A2EDD1',
+        'dark-secondary': '#FFB598',
+        'dark-on-secondary': '#581D01',
+        'dark-secondary-container': '#763314',
+        'dark-on-secondary-container': '#FC9D76',
+        'dark-tertiary': '#FFB4AA',
+        'dark-on-tertiary': '#561E19',
+        'dark-tertiary-container': '#934E46',
+        'dark-on-tertiary-container': '#FFD4CE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383938',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A29',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2E0',
+        'dark-surface-variant': '#3F4944',
+        'dark-on-surface-variant': '#BEC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#3F4944',
+        'dark-inverse-surface': '#E3E2E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#1A6A55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Header -->
+    <header class="sticky top-0 z-30 h-14 px-4 border-b border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button type="button" onclick="toggleMobileDrawer()" aria-label="Open menu" class="w-9 h-9 -ml-1 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <span class="font-headline text-title-md text-light-primary font-bold">billbuddy.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative">
+          <button type="button" onclick="toggleMonthDropdown()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span id="selected-month-label">Nov 2026</span>
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="month-dropdown-menu" hidden class="absolute right-0 mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-40 flex flex-col gap-0.5">
+            <button type="button" onclick="selectMonth(&#39;Dec 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">December 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Nov 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm bg-success-container text-on-success-container font-semibold font-label text-label-sm">November 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Oct 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">October 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Sep 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">September 2026</button>
+          </div>
+        </div>
+        <div class="relative">
+          <button type="button" onclick="toggleNotifMenu()" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span id="notif-dot" class="w-2 h-2 rounded-full bg-light-secondary absolute top-2 right-2"></span>
+          </button>
+          <div id="notif-menu" hidden class="absolute right-0 mt-2 w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-3 z-50 flex flex-col gap-2">
+            <div class="flex items-center justify-between pb-2 border-b border-light-surface-container">
+              <span class="font-title text-title-md text-light-on-surface">Notifications</span>
+              <button type="button" onclick="markAllRead()" class="font-label text-label-sm text-light-primary hover:underline">Mark all read</button>
+            </div>
+            <div class="flex items-start gap-2.5 p-2 rounded-sm bg-danger-container/30">
+              <span class="material-symbols-outlined text-[18px] text-danger mt-0.5">warning</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface">City Electric is overdue</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Overdue by 4 days · Est. $68.40</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-2 rounded-sm hover:bg-light-surface">
+              <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5">autorenew</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface">Spotify Duo renews soon</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Auto-pays Nov 22 · $14.99</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 pb-24 flex flex-col gap-4 w-full">
+      <!-- Page Title -->
+      <div>
+        <h1 class="font-headline text-headline-md text-light-on-surface">Profile &amp; Settings</h1>
+        <p class="font-body text-[12px] text-light-on-surface-variant">Account details, reminders, and security</p>
+      </div>
+
+      <!-- Profile Identity Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md shrink-0">AM</div>
+          <div class="min-w-0">
+            <h2 class="font-title text-title-md text-light-on-surface truncate">Alex Marin</h2>
+            <p class="font-body text-[12px] text-light-on-surface-variant truncate">alex@billbuddy.app · Google</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 pt-3 border-t border-light-surface-container">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Display name</span>
+            <input type="text" value="Alex Marin" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Currency</span>
+            <select class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface">
+              <option selected>USD ($)</option>
+              <option>EUR (€)</option>
+              <option>RON (lei)</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">Save profile</button>
+      </section>
+
+      <!-- A Friendly Heads-Up (Preferences) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <header>
+          <h2 class="font-title text-title-md text-light-on-surface">A friendly heads-up</h2>
+          <p class="font-body text-[12px] text-light-on-surface-variant">Choose the reminders you&#39;d like to receive.</p>
+        </header>
+
+        <div class="flex items-center justify-between gap-3 py-2 border-b border-light-surface-container">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-light-on-surface">Bill reminders</p>
+            <p class="font-body text-[12px] text-light-on-surface-variant">A nudge before your bills are due.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" checked class="sr-only peer" aria-label="Bill reminders">
+            <div class="w-11 h-6 bg-light-surface-container-highest rounded-full peer peer-checked:bg-light-primary transition-colors after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-light-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5 py-2 border-b border-light-surface-container">
+          <div>
+            <p class="font-label text-label-lg text-light-on-surface">Remind me before the due date</p>
+            <p class="font-body text-[12px] text-light-on-surface-variant">Give yourself a little breathing room.</p>
+          </div>
+          <select class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface">
+            <option>1 day before</option>
+            <option selected>3 days before</option>
+            <option>5 days before</option>
+            <option>7 days before</option>
+          </select>
+        </label>
+
+        <div class="flex items-center justify-between gap-3 py-2 border-b border-light-surface-container">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-light-on-surface">Subscription renewals</p>
+            <p class="font-body text-[12px] text-light-on-surface-variant">Know what&#39;s about to auto-pay.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" checked class="sr-only peer" aria-label="Subscription renewals">
+            <div class="w-11 h-6 bg-light-surface-container-highest rounded-full peer peer-checked:bg-light-primary transition-colors after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-light-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-2">
+          <div class="min-w-0">
+            <p class="font-label text-label-lg text-light-on-surface">Budget alerts</p>
+            <p class="font-body text-[12px] text-light-on-surface-variant">Alert when a category nears its limit.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" checked class="sr-only peer" aria-label="Budget alerts">
+            <div class="w-11 h-6 bg-light-surface-container-highest rounded-full peer peer-checked:bg-light-primary transition-colors after:content-[&#39;&#39;] after:absolute after:top-0.5 after:left-0.5 after:bg-light-surface-container-lowest after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"></div>
+          </label>
+        </div>
+
+        <button type="button" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">Save preferences</button>
+      </section>
+
+      <!-- Security & Password (Email Reset) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <div>
+          <h2 class="font-title text-title-md text-light-on-surface">Password &amp; security</h2>
+          <p class="font-body text-[12px] text-light-on-surface-variant">We&#39;ll send a password reset link to <span class="font-medium text-light-on-surface">alex@billbuddy.app</span>.</p>
+          <p id="reset-email-status" hidden class="font-label text-label-sm text-light-primary mt-1.5">Reset link sent to alex@billbuddy.app. Check your inbox.</p>
+        </div>
+        <button type="button" onclick="sendPasswordReset()" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">Change password</button>
+      </section>
+
+      <!-- Session & Account Actions -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <div>
+          <h2 class="font-title text-title-md text-light-on-surface">Account session</h2>
+          <p class="font-body text-[12px] text-light-on-surface-variant">Sign out of BillBuddy on this device.</p>
+        </div>
+        <button type="button" onclick="window.location.href=&#39;../auth-sign-in-mobile/AuthSignInMobile.html&#39;" class="w-full inline-flex items-center justify-center gap-2 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Sign out</span>
+        </button>
+      </section>
+
+      <!-- Danger Zone: Delete Account -->
+      <section class="bg-danger-container/30 border border-danger rounded-md p-4 flex flex-col gap-3">
+        <div>
+          <h2 class="font-title text-title-md text-on-danger-container">Delete account</h2>
+          <p class="font-body text-[12px] text-on-danger-container">Permanently remove your profile, expenses, bills, and subscriptions. This cannot be undone.</p>
+        </div>
+        <button type="button" class="w-full py-2 rounded bg-danger text-on-danger font-label text-label-lg hover:opacity-90 transition-opacity">Delete account</button>
+      </section>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 z-30 h-16 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 flex items-center justify-around">
+      <a href="../dashboard-mobile/DashboardMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant font-label text-[11px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        <span>Overview</span>
+      </a>
+      <a href="../bills-mobile/BillsMobile.html" class="relative flex flex-col items-center gap-0.5 text-light-on-surface-variant font-label text-[11px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+        <span class="w-2 h-2 rounded-full bg-warning absolute top-0 right-1"></span>
+        <span>Bills</span>
+      </a>
+      <a href="../dashboard-mobile/DashboardMobile.html" aria-label="Quick add" class="w-11 h-11 -mt-4 rounded-full bg-light-primary text-light-on-primary shadow-md flex items-center justify-center">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add</span>
+      </a>
+      <a href="../expenses-mobile/ExpensesMobile.html" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant font-label text-[11px]">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
+        <span>Expenses</span>
+      </a>
+      <button type="button" onclick="toggleMobileDrawer()" class="flex flex-col items-center gap-0.5 text-light-primary font-label text-[11px] font-semibold">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">apps</span>
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Slide-over Mobile Drawer -->
+  <div id="mobile-nav-drawer" hidden class="fixed inset-0 z-50 flex">
+    <div class="fixed inset-0 bg-light-on-surface/40" onclick="toggleMobileDrawer()"></div>
+    <aside class="relative w-64 max-w-[82vw] bg-light-surface-container-lowest h-full border-r border-light-outline-variant p-4 flex flex-col justify-between z-10">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-headline text-title-md text-light-primary font-bold">billbuddy.</span>
+          <button type="button" onclick="toggleMobileDrawer()" aria-label="Close menu" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <nav class="flex flex-col gap-1.5">
+          <a href="../dashboard-mobile/DashboardMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Overview</span></a>
+          <a href="../subscriptions-mobile/SubscriptionsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">autorenew</span><span>Subscriptions</span></a>
+          <a href="../bills-mobile/BillsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Bills</span></span><span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">1</span></a>
+          <a href="../expenses-mobile/ExpensesMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Expenses</span></a>
+          <a href="../budgets-mobile/BudgetsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Budgets</span></a>
+          <a href="../categories-mobile/CategoriesMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">category</span><span>Categories</span></a>
+          <a href="../smart-import-mobile/SmartImportMobile.html" onclick="toggleMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">auto_awesome</span><span>Smart Import</span></span><span class="px-2 py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm">NEW</span></a>
+        </nav>
+      </div>
+      <div class="pt-3 border-t border-light-outline-variant/60">
+        <a href="../settings-mobile/SettingsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-2 py-2 rounded-md bg-success-container text-on-success-container font-semibold">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">AM</div>
+          <div class="min-w-0 flex-1"><p class="font-label text-label-sm text-on-success-container truncate">Alex Marin</p><p class="font-body text-body-sm text-on-success-container/80 truncate">Profile &amp; Settings</p></div>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function toggleMobileDrawer() {
+      var d = document.getElementById('mobile-nav-drawer');
+      if (d) d.hidden = !d.hidden;
+    }
+    function toggleNotifMenu() {
+      var m = document.getElementById('notif-menu');
+      if (m) m.hidden = !m.hidden;
+    }
+    function markAllRead() {
+      var dot = document.getElementById('notif-dot');
+      if (dot) dot.hidden = true;
+      var m = document.getElementById('notif-menu');
+      if (m) m.hidden = true;
+    }
+    function sendPasswordReset() {
+      document.getElementById('reset-email-status').hidden = false;
+    }
+    function toggleMonthDropdown() {
+      var menu = document.getElementById('month-dropdown-menu');
+      if (menu) menu.hidden = !menu.hidden;
+    }
+    function selectMonth(month) {
+      document.getElementById('selected-month-label').textContent = month;
+      document.getElementById('month-dropdown-menu').hidden = true;
+    }
+  </script>
+
+
+</body></html>

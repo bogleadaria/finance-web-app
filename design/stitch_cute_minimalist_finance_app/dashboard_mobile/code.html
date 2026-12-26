@@ -1,0 +1,1198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard (Mobile) — BillBuddy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B6E4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3D26',
+        'warning': '#9A6200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDE7B0',
+        'on-warning-container': '#4A2E00',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFDAD6',
+        'on-danger-container': '#690005',
+        'light-primary': '#005541',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F6E58',
+        'light-on-primary-container': '#A2EDD1',
+        'light-secondary': '#934A29',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD9E77',
+        'light-on-secondary-container': '#763315',
+        'light-tertiary': '#763730',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#934E46',
+        'light-on-tertiary-container': '#FFD4CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F8F6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F5F8F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#F5F8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F1',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E3E2E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DAE5DF',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7974',
+        'light-outline-variant': '#BEC9C3',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F1F1EE',
+        'light-inverse-primary': '#8AD5BA',
+        'dark-primary': '#8AD5BA',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1F6E58',
+        'dark-on-primary-container': '#A2EDD1',
+        'dark-secondary': '#FFB598',
+        'dark-on-secondary': '#581D01',
+        'dark-secondary-container': '#763314',
+        'dark-on-secondary-container': '#FC9D76',
+        'dark-tertiary': '#FFB4AA',
+        'dark-on-tertiary': '#561E19',
+        'dark-tertiary-container': '#934E46',
+        'dark-on-tertiary-container': '#FFD4CE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383938',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A29',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2E0',
+        'dark-surface-variant': '#3F4944',
+        'dark-on-surface-variant': '#BEC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#3F4944',
+        'dark-inverse-surface': '#E3E2E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#1A6A55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Header -->
+    <header class="sticky top-0 z-30 h-14 px-4 border-b border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button type="button" onclick="toggleMobileDrawer()" aria-label="Open menu" class="w-9 h-9 -ml-1 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <span class="font-headline text-title-md text-light-primary font-bold">billbuddy.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative">
+          <button type="button" onclick="toggleMonthDropdown()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span id="selected-month-label">Nov 2026</span>
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="month-dropdown-menu" hidden class="absolute right-0 mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-40 flex flex-col gap-0.5">
+            <button type="button" onclick="selectMonth(&#39;Dec 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">December 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Nov 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm bg-success-container text-on-success-container font-semibold font-label text-label-sm">November 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Oct 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">October 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Sep 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">September 2026</button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button type="button" onclick="toggleNotifMenu()" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span id="notif-dot" class="w-2 h-2 rounded-full bg-light-secondary absolute top-2 right-2"></span>
+          </button>
+          <div id="notif-menu" hidden class="absolute right-0 mt-2 w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-3 z-50 flex flex-col gap-2">
+            <div class="flex items-center justify-between pb-2 border-b border-light-surface-container">
+              <span class="font-title text-title-md text-light-on-surface">Notifications</span>
+              <button type="button" onclick="markAllRead()" class="font-label text-label-sm text-light-primary hover:underline">Mark all read</button>
+            </div>
+            <div class="flex items-start gap-2.5 p-2 rounded-sm bg-danger-container/30">
+              <span class="material-symbols-outlined text-[18px] text-danger mt-0.5">warning</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface">City Electric is overdue</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Overdue by 4 days · Est. $68.40</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-2 rounded-sm hover:bg-light-surface">
+              <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5">autorenew</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface">Spotify Duo renews soon</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Auto-pays Nov 22 · $14.99</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-2 rounded-sm hover:bg-light-surface">
+              <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5">auto_awesome</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface">3 subscriptions detected</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Ready to review</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="p-4 pb-24 flex flex-col gap-4 w-full">
+      <!-- Greeting & Quick Add -->
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Good to see you, Alex.</h1>
+        <div class="relative shrink-0">
+          <button type="button" onclick="toggleQuickAdd()" class="inline-flex items-center gap-1 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span>Quick add</span>
+          </button>
+          <div id="quick-add-menu" hidden class="absolute right-0 mt-2 w-48 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-40 flex flex-col gap-1">
+            <button type="button" onclick="openQuickAddModal(&#39;expense&#39;)" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">shopping_bag</span>
+              <span>Add expense</span>
+            </button>
+            <button type="button" onclick="openQuickAddModal(&#39;bill&#39;)" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">receipt_long</span>
+              <span>Add bill</span>
+            </button>
+            <button type="button" onclick="openQuickAddModal(&#39;subscription&#39;)" class="w-full text-left flex items-center gap-2.5 px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">autorenew</span>
+              <span>Add subscription</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Import Review Banner -->
+      <section id="detected-banner" class="bg-light-surface-variant border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-3">
+        <div class="flex items-start gap-3">
+          <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+          </span>
+          <div class="min-w-0">
+            <p id="detected-banner-title" class="font-title text-title-md text-light-on-surface">3 recurring subscriptions detected</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5">ChatGPT Plus, YouTube Premium, and 1 more in your November statement.</p>
+          </div>
+        </div>
+        <button type="button" onclick="openReviewDetectedModal()" class="w-full py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+          Review detected
+        </button>
+      </section>
+
+      <!-- 4 Summary KPI Cards (2x2 Grid) -->
+      <section class="grid grid-cols-2 gap-3">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Spending</span>
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">payments</span>
+          </header>
+          <div>
+            <p class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">$1,428.50</p>
+            <p class="font-body text-[12px] text-light-on-surface-variant mt-0.5">24 expenses</p>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Remaining</span>
+            <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">savings</span>
+          </header>
+          <div>
+            <p class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">$571.50</p>
+            <p class="font-body text-[12px] text-light-on-surface-variant mt-0.5">71% of $2,000</p>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Subscriptions</span>
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">autorenew</span>
+          </header>
+          <div>
+            <p class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">$94.96<span class="font-body text-[11px] text-light-on-surface-variant">/mo</span></p>
+            <p class="font-body text-[12px] text-light-on-surface-variant mt-0.5">6 active</p>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Bills paid</span>
+            <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">receipt_long</span>
+          </header>
+          <div>
+            <p class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">$745.00</p>
+            <p class="font-body text-[12px] text-light-on-surface-variant mt-0.5">$112.40 due</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Spending by Category Donut -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <header>
+          <h2 class="font-title text-title-md text-light-on-surface">Spending by category</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">November 2026 breakdown</p>
+        </header>
+        <div class="flex flex-col items-center gap-4">
+          <svg width="136" height="136" viewBox="0 0 148 148" class="shrink-0" aria-label="Category spending donut chart">
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#EFEEEB" stroke-width="20"></circle>
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#005541" stroke-width="20" stroke-dasharray="165 339.29" stroke-dashoffset="0" transform="rotate(-90 74 74)"></circle>
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#934A29" stroke-width="20" stroke-dasharray="85 339.29" stroke-dashoffset="-165" transform="rotate(-90 74 74)"></circle>
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#549E86" stroke-width="20" stroke-dasharray="55 339.29" stroke-dashoffset="-250" transform="rotate(-90 74 74)"></circle>
+            <circle cx="74" cy="74" r="54" fill="none" stroke="#D17A56" stroke-width="20" stroke-dasharray="34.29 339.29" stroke-dashoffset="-305" transform="rotate(-90 74 74)"></circle>
+            <text x="74" y="70" text-anchor="middle" class="fill-light-on-surface font-mono text-[15px] font-semibold">$1,428</text>
+            <text x="74" y="88" text-anchor="middle" class="fill-light-on-surface-variant font-body text-[11px]">Total</text>
+          </svg>
+          <ul class="w-full flex flex-col gap-2">
+            <li class="flex items-center justify-between gap-2 text-body-sm">
+              <span class="flex items-center gap-2 text-light-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-light-primary shrink-0"></span>Housing &amp; Bills</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$745.00</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 text-body-sm">
+              <span class="flex items-center gap-2 text-light-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary shrink-0"></span>Food &amp; Groceries</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$362.40</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 text-body-sm">
+              <span class="flex items-center gap-2 text-light-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-light-primary-container shrink-0"></span>Subscriptions</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$198.10</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 text-body-sm">
+              <span class="flex items-center gap-2 text-light-on-surface"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary-container shrink-0"></span>Transport</span>
+              <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$123.00</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Monthly Spending Trend -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-4">
+        <header class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface">Monthly spending trend</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Last 6 months vs $2,000 budget</p>
+          </div>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0">-6.4%</span>
+        </header>
+        <div class="flex items-end justify-between gap-2 pt-2">
+          <div class="flex-1 flex flex-col items-center gap-1.5">
+            <div class="w-full bg-light-surface-container-low rounded-sm h-24 flex items-end p-1">
+              <div class="w-full bg-light-surface-variant rounded-sm h-[68%]"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Jun</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1.5">
+            <div class="w-full bg-light-surface-container-low rounded-sm h-24 flex items-end p-1">
+              <div class="w-full bg-light-surface-variant rounded-sm h-[75%]"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Jul</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1.5">
+            <div class="w-full bg-light-surface-container-low rounded-sm h-24 flex items-end p-1">
+              <div class="w-full bg-light-surface-variant rounded-sm h-[62%]"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Aug</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1.5">
+            <div class="w-full bg-light-surface-container-low rounded-sm h-24 flex items-end p-1">
+              <div class="w-full bg-light-surface-variant rounded-sm h-[84%]"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Sep</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1.5">
+            <div class="w-full bg-light-surface-container-low rounded-sm h-24 flex items-end p-1">
+              <div class="w-full bg-light-surface-variant rounded-sm h-[77%]"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Oct</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-1.5">
+            <div class="w-full bg-light-surface-container-low rounded-sm h-24 flex items-end p-1">
+              <div class="w-full bg-light-primary rounded-sm h-[71%]"></div>
+            </div>
+            <span class="font-label text-label-sm text-light-primary">Nov</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Upcoming Bills -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <header class="flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface">Upcoming bills</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Paid manually · Overdue highlighted</p>
+          </div>
+          <button type="button" onclick="openViewAllModal(&#39;bills&#39;)" class="font-label text-label-sm text-light-primary hover:underline shrink-0">View all</button>
+        </header>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="p-3 rounded bg-danger-container border border-danger flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-danger flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">bolt</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-on-danger-container truncate">City Electric</p>
+                <p class="font-body text-[12px] text-on-danger-container">Overdue 4d · $68.40</p>
+              </div>
+            </div>
+            <button type="button" onclick="openDashPayModal(this, &#39;City Electric&#39;, &#39;68.40&#39;)" class="shrink-0 px-2.5 py-1.5 rounded bg-danger text-on-danger font-label text-label-sm">Mark paid</button>
+          </div>
+
+          <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">wifi</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Vodafone Fiber</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Due Nov 24 · $44.00</p>
+              </div>
+            </div>
+            <button type="button" onclick="openDashPayModal(this, &#39;Vodafone Fiber&#39;, &#39;44.00&#39;)" class="shrink-0 px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Mark paid</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Upcoming Subscriptions -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <header class="flex items-center justify-between">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface">Upcoming subscriptions</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Charged automatically</p>
+          </div>
+          <button type="button" onclick="openViewAllModal(&#39;subscriptions&#39;)" class="font-label text-label-sm text-light-primary hover:underline shrink-0">View all</button>
+        </header>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">music_note</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Spotify Duo</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Auto-pays Nov 22</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">$14.99</span>
+          </div>
+
+          <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-sm bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">movie</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Netflix Standard</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Auto-pays Nov 25</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">$15.49</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Budget Check-in -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3.5">
+        <header class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface">Your budget check-in</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Room for what matters most.</p>
+          </div>
+          <button type="button" onclick="openViewAllModal(&#39;budgets&#39;)" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline shrink-0">
+            <span>View all</span>
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+          </button>
+        </header>
+
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2 text-body-sm">
+              <span class="flex items-center gap-2 text-light-on-surface"><span class="w-2 h-2 rounded-full bg-success"></span>Housing</span>
+              <span class="font-mono text-[12px] text-light-on-surface-variant tabular-nums">$745 / $1,000</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full bg-success rounded-full w-[75%]"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2 text-body-sm">
+              <span class="flex items-center gap-2 text-light-on-surface"><span class="w-2 h-2 rounded-full bg-warning"></span>Food &amp; groceries</span>
+              <span class="font-mono text-[12px] text-light-on-surface-variant tabular-nums">$362.40 / $420</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full bg-warning rounded-full w-[86%]"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2 text-body-sm">
+              <span class="flex items-center gap-2 text-light-on-surface"><span class="w-2 h-2 rounded-full bg-warning"></span>Entertainment</span>
+              <span class="font-mono text-[12px] text-light-on-surface-variant tabular-nums">$126.50 / $150</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full bg-warning rounded-full w-[84%]"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2 text-body-sm">
+              <span class="flex items-center gap-2 text-light-on-surface"><span class="w-2 h-2 rounded-full bg-success"></span>Transport</span>
+              <span class="font-mono text-[12px] text-light-on-surface-variant tabular-nums">$95 / $120</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full bg-success rounded-full w-[79%]"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Recent Activity -->
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+        <header class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-title text-title-md text-light-on-surface">Recent activity</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">The little things, all in one place.</p>
+          </div>
+          <button type="button" onclick="openViewAllModal(&#39;expenses&#39;)" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline shrink-0">
+            <span>View all</span>
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">north_east</span>
+          </button>
+        </header>
+
+        <div class="divide-y divide-light-surface-container">
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">north_east</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Weekly groceries</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant truncate">Food &amp; groceries · Manual</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">-$52.80</span>
+          </div>
+
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">north_east</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Coffee with friends</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant truncate">Food &amp; groceries · Manual</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">-$12.50</span>
+          </div>
+
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[16px]">autorenew</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Spotify Duo</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant truncate">Entertainment · Subscription</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">-$14.99</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    
+  </div>
+
+  <!-- Slide-over Mobile Navigation Drawer -->
+  <div id="mobile-nav-drawer" hidden class="fixed inset-0 z-50 flex">
+    <div class="fixed inset-0 bg-light-on-surface/40" onclick="toggleMobileDrawer()"></div>
+    <aside class="relative w-64 max-w-[82vw] bg-light-surface-container-lowest h-full border-r border-light-outline-variant p-4 flex flex-col justify-between z-10">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+            </div>
+            <span class="font-headline text-title-md text-light-primary font-bold">billbuddy.</span>
+          </div>
+          <button type="button" onclick="toggleMobileDrawer()" aria-label="Close menu" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5" aria-label="Drawer navigation">
+          <a href="../dashboard-mobile/DashboardMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-success-container text-on-success-container font-label text-label-lg font-semibold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../subscriptions-mobile/SubscriptionsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">autorenew</span>
+            <span>Subscriptions</span>
+          </a>
+          <a href="../bills-mobile/BillsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+              <span>Bills</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">1</span>
+          </a>
+          <a href="../expenses-mobile/ExpensesMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Expenses</span>
+          </a>
+          <a href="../budgets-mobile/BudgetsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span>Budgets</span>
+          </a>
+          <a href="../categories-mobile/CategoriesMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+            <span>Categories</span>
+          </a>
+          <div class="my-1.5 border-t border-light-outline-variant/60"></div>
+          <a href="../smart-import-mobile/SmartImportMobile.html" onclick="toggleMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span>Smart Import</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm">NEW</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-3 border-t border-light-outline-variant/60">
+        <a href="../settings-mobile/SettingsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-2 py-2 rounded hover:bg-light-surface">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">AM</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-sm text-light-on-surface truncate">Alex Marin</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate">Profile &amp; Settings</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Quick Add Modal -->
+  <div id="quick-add-modal" hidden class="fixed inset-0 bg-light-on-surface/40 flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 shadow-lg">
+      <header class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface" id="quick-add-title">Add expense</h2>
+        <button type="button" onclick="closeQuickAddModal()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-md bg-light-surface border border-light-outline-variant" role="tablist">
+        <button type="button" onclick="switchQuickAddTab(&#39;expense&#39;)" id="qa-tab-expense" class="py-1.5 rounded text-center font-label text-label-sm bg-success-container text-on-success-container font-semibold">Expense</button>
+        <button type="button" onclick="switchQuickAddTab(&#39;bill&#39;)" id="qa-tab-bill" class="py-1.5 rounded text-center font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Bill</button>
+        <button type="button" onclick="switchQuickAddTab(&#39;subscription&#39;)" id="qa-tab-subscription" class="py-1.5 rounded text-center font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Subscription</button>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface" id="qa-name-label">Merchant or description</span>
+          <input type="text" id="qa-name-input" placeholder="e.g. Trader Joe&#39;s Market" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Amount (USD)</span>
+            <input type="number" step="0.01" placeholder="24.50" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <div class="flex flex-col gap-1 relative">
+            <span class="font-label text-label-sm text-light-on-surface" id="qa-date-label">Date</span>
+            <button type="button" onclick="toggleQaPopover(&#39;qa-date-menu&#39;)" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-sm text-light-on-surface flex items-center justify-between hover:bg-light-surface-container">
+              <span id="qa-date-val">Nov 18, 2026</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant">calendar_today</span>
+            </button>
+            <div id="qa-date-menu" hidden class="absolute right-0 top-full mt-1 w-64 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-3 z-50"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1 relative">
+          <span class="font-label text-label-sm text-light-on-surface">Category</span>
+          <button type="button" onclick="toggleQaPopover(&#39;qa-cat-menu&#39;)" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface flex items-center justify-between hover:bg-light-surface-container">
+            <span id="qa-cat-val">Food &amp; Groceries</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
+          </button>
+          <div id="qa-cat-menu" hidden class="absolute left-0 right-0 top-full mt-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-50 flex flex-col gap-0.5">
+            <button type="button" onclick="pickQaVal(&#39;qa-cat-val&#39;, &#39;Food &amp; Groceries&#39;, &#39;qa-cat-menu&#39;)" class="w-full text-left px-3 py-2 rounded-sm hover:bg-light-surface font-body text-body-md text-light-on-surface">Food &amp; Groceries</button>
+            <button type="button" onclick="pickQaVal(&#39;qa-cat-val&#39;, &#39;Housing &amp; Bills&#39;, &#39;qa-cat-menu&#39;)" class="w-full text-left px-3 py-2 rounded-sm hover:bg-light-surface font-body text-body-md text-light-on-surface">Housing &amp; Bills</button>
+            <button type="button" onclick="pickQaVal(&#39;qa-cat-val&#39;, &#39;Entertainment&#39;, &#39;qa-cat-menu&#39;)" class="w-full text-left px-3 py-2 rounded-sm hover:bg-light-surface font-body text-body-md text-light-on-surface">Entertainment</button>
+            <button type="button" onclick="pickQaVal(&#39;qa-cat-val&#39;, &#39;Transport&#39;, &#39;qa-cat-menu&#39;)" class="w-full text-left px-3 py-2 rounded-sm hover:bg-light-surface font-body text-body-md text-light-on-surface">Transport</button>
+          </div>
+        </div>
+
+        <div id="qa-cycle-row" hidden class="flex flex-col gap-1 relative">
+          <span class="font-label text-label-sm text-light-on-surface">Billing cycle</span>
+          <button type="button" onclick="toggleQaPopover(&#39;qa-cycle-menu&#39;)" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface flex items-center justify-between hover:bg-light-surface-container">
+            <span id="qa-cycle-val">Monthly</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">expand_more</span>
+          </button>
+          <div id="qa-cycle-menu" hidden class="absolute left-0 right-0 top-full mt-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-50 flex flex-col gap-0.5">
+            <button type="button" onclick="pickQaVal(&#39;qa-cycle-val&#39;, &#39;Monthly&#39;, &#39;qa-cycle-menu&#39;)" class="w-full text-left px-3 py-2 rounded-sm hover:bg-light-surface font-body text-body-md text-light-on-surface">Monthly</button>
+            <button type="button" onclick="pickQaVal(&#39;qa-cycle-val&#39;, &#39;Yearly&#39;, &#39;qa-cycle-menu&#39;)" class="w-full text-left px-3 py-2 rounded-sm hover:bg-light-surface font-body text-body-md text-light-on-surface">Yearly</button>
+            <button type="button" onclick="pickQaVal(&#39;qa-cycle-val&#39;, &#39;Weekly&#39;, &#39;qa-cycle-menu&#39;)" class="w-full text-left px-3 py-2 rounded-sm hover:bg-light-surface font-body text-body-md text-light-on-surface">Weekly</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeQuickAddModal()" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="closeQuickAddModal()" id="qa-submit-btn" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save expense</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Review Detected Subscriptions Modal -->
+  <div id="review-detected-modal" hidden class="fixed inset-0 bg-light-on-surface/40 flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 shadow-lg">
+      <header class="flex items-center justify-between gap-2">
+        <div>
+          <h2 id="dash-detected-heading" class="font-headline text-title-md text-light-on-surface font-bold">Detected (3 pending)</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Confirm or dismiss items below.</p>
+        </div>
+        <button type="button" onclick="closeReviewDetectedModal()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <div class="flex flex-col gap-2.5">
+        <div class="dash-detected-item p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-title text-title-md text-light-on-surface">ChatGPT Plus</p>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$20.00</span>
+          </div>
+          <p class="font-body text-[12px] text-light-on-surface-variant">Monthly · Next due Dec 2, 2026</p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="dismissDashDetected(this)" class="flex-1 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Dismiss</button>
+            <button type="button" onclick="confirmDashDetected(this, &#39;ChatGPT Plus&#39;)" class="flex-1 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Confirm</button>
+          </div>
+        </div>
+
+        <div class="dash-detected-item p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-title text-title-md text-light-on-surface">YouTube Premium</p>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$13.99</span>
+          </div>
+          <p class="font-body text-[12px] text-light-on-surface-variant">Monthly · Next due Nov 29, 2026</p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="dismissDashDetected(this)" class="flex-1 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Dismiss</button>
+            <button type="button" onclick="confirmDashDetected(this, &#39;YouTube Premium&#39;)" class="flex-1 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Confirm</button>
+          </div>
+        </div>
+
+        <div class="dash-detected-item p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-title text-title-md text-light-on-surface">Local Coffee Pass</p>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">$19.00</span>
+          </div>
+          <p class="font-body text-[12px] text-light-on-surface-variant">Monthly · Next due Dec 5, 2026</p>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="dismissDashDetected(this)" class="flex-1 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Dismiss</button>
+            <button type="button" onclick="confirmDashDetected(this, &#39;Local Coffee Pass&#39;)" class="flex-1 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Confirm</button>
+          </div>
+        </div>
+
+        <div id="dash-detected-empty" hidden class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant text-center font-body text-body-sm text-light-on-surface-variant">
+          All caught up — no pending subscriptions left.
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between gap-2">
+        <button type="button" onclick="closeReviewDetectedModal()" class="px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm">Close</button>
+        <button type="button" id="dash-confirm-all-btn" onclick="confirmAllDashDetected()" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Confirm all (3)</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileDrawer() {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      drawer.hidden = !drawer.hidden;
+    }
+
+    var dashPendingCount = 3;
+    function openReviewDetectedModal() {
+      document.getElementById('review-detected-modal').hidden = false;
+    }
+    function closeReviewDetectedModal() {
+      document.getElementById('review-detected-modal').hidden = true;
+    }
+    function syncDashDetectedUI() {
+      document.getElementById('dash-detected-heading').textContent = 'Detected (' + dashPendingCount + ' pending)';
+      var allBtn = document.getElementById('dash-confirm-all-btn');
+      allBtn.textContent = dashPendingCount > 0 ? 'Confirm all (' + dashPendingCount + ')' : 'All reviewed';
+      allBtn.disabled = dashPendingCount === 0;
+      document.getElementById('dash-detected-empty').hidden = dashPendingCount > 0;
+      var banner = document.getElementById('detected-banner');
+      if (dashPendingCount === 0) {
+        banner.hidden = true;
+      } else {
+        document.getElementById('detected-banner-title').textContent = dashPendingCount + ' recurring subscription' + (dashPendingCount === 1 ? '' : 's') + ' detected';
+      }
+    }
+    function confirmDashDetected(btn, name) {
+      btn.closest('.dash-detected-item').hidden = true;
+      dashPendingCount = Math.max(0, dashPendingCount - 1);
+      syncDashDetectedUI();
+    }
+    function dismissDashDetected(btn) {
+      btn.closest('.dash-detected-item').hidden = true;
+      dashPendingCount = Math.max(0, dashPendingCount - 1);
+      syncDashDetectedUI();
+    }
+    function confirmAllDashDetected() {
+      document.querySelectorAll('.dash-detected-item').forEach(function (el) {
+        el.hidden = true;
+      });
+      dashPendingCount = 0;
+      syncDashDetectedUI();
+    }
+
+    var calYear = 2026;
+    var calMonth = 10;
+    var calSelectedDay = 18;
+    var calSelectedMonth = 10;
+    var calSelectedYear = 2026;
+    var calMonthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var calFullMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+    function renderMiniCal(menuId, targetId) {
+      var el = document.getElementById(menuId);
+      if (!el) return;
+      var firstDay = new Date(calYear, calMonth, 1).getDay();
+      var startOffset = (firstDay + 6) % 7;
+      var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      var html = '<div class="flex items-center justify-between mb-2">' +
+        '<button type="button" onclick="shiftCalMonth(-1, \'' + menuId + '\', \'' + targetId + '\')" class="w-7 h-7 rounded hover:bg-light-surface inline-flex items-center justify-center text-light-on-surface-variant" aria-label="Previous month"><span class="material-symbols-outlined text-[16px]">chevron_left</span></button>' +
+        '<span class="font-label text-label-sm font-semibold text-light-on-surface">' + calFullMonths[calMonth] + ' ' + calYear + '</span>' +
+        '<button type="button" onclick="shiftCalMonth(1, \'' + menuId + '\', \'' + targetId + '\')" class="w-7 h-7 rounded hover:bg-light-surface inline-flex items-center justify-center text-light-on-surface-variant" aria-label="Next month"><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>' +
+        '</div>' +
+        '<div class="grid grid-cols-7 gap-0.5 text-center mb-1">' +
+        '<span class="font-label text-[11px] text-light-on-surface-variant py-1">Mo</span>' +
+        '<span class="font-label text-[11px] text-light-on-surface-variant py-1">Tu</span>' +
+        '<span class="font-label text-[11px] text-light-on-surface-variant py-1">We</span>' +
+        '<span class="font-label text-[11px] text-light-on-surface-variant py-1">Th</span>' +
+        '<span class="font-label text-[11px] text-light-on-surface-variant py-1">Fr</span>' +
+        '<span class="font-label text-[11px] text-light-on-surface-variant py-1">Sa</span>' +
+        '<span class="font-label text-[11px] text-light-on-surface-variant py-1">Su</span>' +
+        '</div>' +
+        '<div class="grid grid-cols-7 gap-0.5 text-center">';
+      for (var i = 0; i < startOffset; i++) {
+        html += '<span></span>';
+      }
+      for (var d = 1; d <= daysInMonth; d++) {
+        var isSel = (d === calSelectedDay && calMonth === calSelectedMonth && calYear === calSelectedYear);
+        var cls = isSel
+          ? 'h-7 w-7 mx-auto rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold flex items-center justify-center'
+          : 'h-7 w-7 mx-auto rounded-full text-light-on-surface hover:bg-light-surface font-body text-body-sm flex items-center justify-center';
+        html += '<button type="button" onclick="pickCalDate(' + d + ', \'' + menuId + '\', \'' + targetId + '\')" class="' + cls + '">' + d + '</button>';
+      }
+      html += '</div>';
+      el.innerHTML = html;
+    }
+
+    function shiftCalMonth(delta, menuId, targetId) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderMiniCal(menuId, targetId);
+    }
+
+    function pickCalDate(day, menuId, targetId) {
+      calSelectedDay = day;
+      calSelectedMonth = calMonth;
+      calSelectedYear = calYear;
+      document.getElementById(targetId).textContent = calMonthNames[calMonth] + ' ' + day + ', ' + calYear;
+      document.getElementById(menuId).hidden = true;
+    }
+
+    function toggleNotifMenu() {
+      var menu = document.getElementById('notif-menu');
+      if (menu) menu.hidden = !menu.hidden;
+    }
+    function markAllRead() {
+      var dot = document.getElementById('notif-dot');
+      if (dot) dot.hidden = true;
+      var menu = document.getElementById('notif-menu');
+      if (menu) menu.hidden = true;
+    }
+
+    function toggleMonthDropdown() {
+      var menu = document.getElementById('month-dropdown-menu');
+      menu.hidden = !menu.hidden;
+    }
+    function selectMonth(month) {
+      document.getElementById('selected-month-label').textContent = month;
+      document.getElementById('month-dropdown-menu').hidden = true;
+    }
+
+    function toggleQuickAdd() {
+      var menu = document.getElementById('quick-add-menu');
+      menu.hidden = !menu.hidden;
+    }
+    function openQuickAddModal(tab) {
+      document.getElementById('quick-add-menu').hidden = true;
+      switchQuickAddTab(tab || 'expense');
+      document.getElementById('quick-add-modal').hidden = false;
+    }
+    function closeQuickAddModal() {
+      document.getElementById('quick-add-modal').hidden = true;
+    }
+    function toggleQaPopover(id) {
+      ['qa-date-menu', 'qa-cat-menu', 'qa-cycle-menu'].forEach(function (m) {
+        if (m !== id) document.getElementById(m).hidden = true;
+      });
+      var el = document.getElementById(id);
+      el.hidden = !el.hidden;
+      if (id === 'qa-date-menu' && !el.hidden) {
+        renderMiniCal('qa-date-menu', 'qa-date-val');
+      }
+    }
+    function pickQaVal(targetId, value, menuId) {
+      document.getElementById(targetId).textContent = value;
+      document.getElementById(menuId).hidden = true;
+    }
+
+    function switchQuickAddTab(tab) {
+      ['expense', 'bill', 'subscription'].forEach(function (t) {
+        var el = document.getElementById('qa-tab-' + t);
+        el.className = t === tab
+          ? 'py-1.5 rounded text-center font-label text-label-sm bg-success-container text-on-success-container font-semibold'
+          : 'py-1.5 rounded text-center font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface';
+      });
+      var cycleRow = document.getElementById('qa-cycle-row');
+      var title = document.getElementById('quick-add-title');
+      var nameLabel = document.getElementById('qa-name-label');
+      var nameInput = document.getElementById('qa-name-input');
+      var dateLabel = document.getElementById('qa-date-label');
+      var submitBtn = document.getElementById('qa-submit-btn');
+
+      if (tab === 'bill') {
+        title.textContent = 'Add bill';
+        nameLabel.textContent = 'Biller name';
+        nameInput.placeholder = 'e.g. City Electric';
+        dateLabel.textContent = 'Due date';
+        cycleRow.hidden = false;
+        submitBtn.textContent = 'Save bill';
+      } else if (tab === 'subscription') {
+        title.textContent = 'Add subscription';
+        nameLabel.textContent = 'Service name';
+        nameInput.placeholder = 'e.g. Spotify Duo';
+        dateLabel.textContent = 'Next renewal';
+        cycleRow.hidden = false;
+        submitBtn.textContent = 'Save subscription';
+      } else {
+        title.textContent = 'Add expense';
+        nameLabel.textContent = 'Merchant or description';
+        nameInput.placeholder = "e.g. Trader Joe's Market";
+        dateLabel.textContent = 'Date';
+        cycleRow.hidden = true;
+        submitBtn.textContent = 'Save expense';
+      }
+    }
+
+    var viewAllData = {
+      bills: {
+        title: 'All Bills',
+        subtitle: 'Paid manually · Mark as paid to log',
+        items: [
+          { icon: 'bolt', tint: 'bg-danger-container text-on-danger-container', title: 'City Electric', meta: 'Due Nov 14 · Overdue 4 days', amount: '$68.40', badge: 'Overdue', badgeCls: 'bg-danger-container text-on-danger-container' },
+          { icon: 'wifi', tint: 'bg-warning-container text-on-warning-container', title: 'Vodafone Fiber', meta: 'Due Nov 24 · Due in 6 days', amount: '$44.00', badge: 'Due soon', badgeCls: 'bg-warning-container text-on-warning-container' },
+          { icon: 'home', tint: 'bg-success-container text-on-success-container', title: 'Oakwood Rent', meta: 'Next due Dec 1 · Paid for Nov', amount: '$680.00', badge: 'Paid', badgeCls: 'bg-success-container text-on-success-container' }
+        ]
+      },
+      subscriptions: {
+        title: 'All Subscriptions',
+        subtitle: 'Paid automatically on due date',
+        items: [
+          { icon: 'cloud', tint: 'bg-light-surface-variant text-light-primary', title: 'iCloud+ 200GB', meta: 'Monthly · Next Dec 18, 2026', amount: '$2.99', badge: 'Active', badgeCls: 'bg-success-container text-on-success-container' },
+          { icon: 'music_note', tint: 'bg-success-container text-on-success-container', title: 'Spotify Duo', meta: 'Monthly · Next Nov 22, 2026', amount: '$14.99', badge: 'Active', badgeCls: 'bg-success-container text-on-success-container' },
+          { icon: 'movie', tint: 'bg-light-secondary-container text-light-on-secondary-container', title: 'Netflix Standard', meta: 'Monthly · Next Nov 25, 2026', amount: '$15.49', badge: 'Active', badgeCls: 'bg-success-container text-on-success-container' },
+          { icon: 'fitness_center', tint: 'bg-light-surface-variant text-light-primary', title: 'Campus Gym', meta: 'Monthly · Next Dec 1, 2026', amount: '$34.99', badge: 'Active', badgeCls: 'bg-success-container text-on-success-container' },
+          { icon: 'cloud', tint: 'bg-light-surface-container text-light-on-surface-variant', title: 'Adobe Creative Cloud', meta: 'Ended Oct 31, 2026', amount: '$19.99', badge: 'Cancelled', badgeCls: 'bg-light-surface-container text-light-on-surface-variant' }
+        ]
+      },
+      budgets: {
+        title: 'All Category Budgets',
+        subtitle: 'November 2026 · $2,000.00 monthly cap',
+        items: [
+          { icon: 'home', tint: 'bg-success-container text-on-success-container', title: 'Housing', meta: '$745.00 / $1,000.00 · $255.00 left', amount: '75%', badge: 'On track', badgeCls: 'bg-success-container text-on-success-container' },
+          { icon: 'restaurant', tint: 'bg-warning-container text-on-warning-container', title: 'Food & groceries', meta: '$362.40 / $420.00 · $57.60 left', amount: '86%', badge: 'Near limit', badgeCls: 'bg-warning-container text-on-warning-container' },
+          { icon: 'music_note', tint: 'bg-warning-container text-on-warning-container', title: 'Entertainment', meta: '$126.50 / $150.00 · $23.50 left', amount: '84%', badge: 'Near limit', badgeCls: 'bg-warning-container text-on-warning-container' },
+          { icon: 'directions_bus', tint: 'bg-light-surface-container text-light-on-surface', title: 'Transport', meta: '$95.00 / $120.00 · $25.00 left', amount: '79%', badge: 'On track', badgeCls: 'bg-success-container text-on-success-container' },
+          { icon: 'local_cafe', tint: 'bg-danger-container text-on-danger-container', title: 'Coffee & study', meta: '$88.00 / $80.00 · $8.00 over', amount: '110%', badge: 'Over', badgeCls: 'bg-danger-container text-on-danger-container' },
+          { icon: 'favorite', tint: 'bg-success-container text-on-success-container', title: 'Health', meta: '$68.00 / $100.00 · $32.00 left', amount: '68%', badge: 'On track', badgeCls: 'bg-success-container text-on-success-container' }
+        ]
+      },
+      expenses: {
+        title: 'All Recent Activity',
+        subtitle: 'Purchases, bills & subscriptions · Nov 2026',
+        items: [
+          { icon: 'shopping_basket', tint: 'bg-warning-container text-on-warning-container', title: 'Weekly groceries', meta: 'Nov 18 · Food & Groceries · Manual', amount: '-$52.80', badge: 'Manual', badgeCls: 'bg-warning-container text-on-warning-container' },
+          { icon: 'local_cafe', tint: 'bg-warning-container text-on-warning-container', title: 'Coffee with friends', meta: 'Nov 17 · Food & Groceries · Manual', amount: '-$12.50', badge: 'Manual', badgeCls: 'bg-warning-container text-on-warning-container' },
+          { icon: 'autorenew', tint: 'bg-success-container text-on-success-container', title: 'Spotify Duo', meta: 'Nov 15 · Subscriptions · Auto', amount: '-$14.99', badge: 'Subscription', badgeCls: 'bg-success-container text-on-success-container' },
+          { icon: 'home', tint: 'bg-light-surface-variant text-light-primary', title: 'Oakwood Rent', meta: 'Nov 1 · Housing & Bills · Bill', amount: '-$680.00', badge: 'Bill', badgeCls: 'bg-light-surface-variant text-light-primary' },
+          { icon: 'fitness_center', tint: 'bg-success-container text-on-success-container', title: 'Campus Gym', meta: 'Nov 1 · Subscriptions · Auto', amount: '-$34.99', badge: 'Subscription', badgeCls: 'bg-success-container text-on-success-container' },
+          { icon: 'directions_bus', tint: 'bg-light-surface-container text-light-on-surface', title: 'Metro Monthly Pass', meta: 'Nov 1 · Transport · Manual', amount: '-$45.00', badge: 'Manual', badgeCls: 'bg-warning-container text-on-warning-container' }
+        ]
+      }
+    };
+
+    function openViewAllModal(section) {
+      var data = viewAllData[section] || viewAllData.expenses;
+      var modal = document.getElementById('view-all-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'view-all-modal';
+        modal.className = 'fixed inset-0 bg-light-on-surface/40 flex items-end sm:items-center justify-center p-4 z-50';
+        modal.innerHTML = '<div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 shadow-lg">' +
+          '<header class="flex items-start justify-between gap-2">' +
+            '<div><h2 id="va-title" class="font-headline text-headline-md text-light-on-surface"></h2><p id="va-subtitle" class="font-body text-[12px] text-light-on-surface-variant"></p></div>' +
+            '<button type="button" onclick="closeViewAllModal()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>' +
+          '</header>' +
+          '<div id="va-list" class="flex flex-col gap-2.5"></div>' +
+          '<footer class="flex justify-end"><button type="button" onclick="closeViewAllModal()" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Done</button></footer>' +
+        '</div>';
+        document.body.appendChild(modal);
+      }
+      document.getElementById('va-title').textContent = data.title;
+      document.getElementById('va-subtitle').textContent = data.subtitle;
+      document.getElementById('va-list').innerHTML = data.items.map(function (it) {
+        return '<div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-2.5">' +
+          '<div class="flex items-center gap-2.5 min-w-0">' +
+            '<span class="w-8 h-8 rounded-sm ' + it.tint + ' flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">' + it.icon + '</span></span>' +
+            '<div class="min-w-0"><p class="font-title text-title-md text-light-on-surface truncate">' + it.title + '</p><p class="font-body text-[12px] text-light-on-surface-variant truncate">' + it.meta + '</p></div>' +
+          '</div>' +
+          '<div class="text-right shrink-0"><p class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">' + it.amount + '</p><span class="inline-block px-2 py-0.5 rounded-full ' + it.badgeCls + ' font-label text-[11px]">' + it.badge + '</span></div>' +
+        '</div>';
+      }).join('');
+      modal.hidden = false;
+    }
+    function closeViewAllModal() {
+      var modal = document.getElementById('view-all-modal');
+      if (modal) modal.hidden = true;
+    }
+
+    var activeDashBillBtn = null;
+    function openDashPayModal(btn, billName, estAmount) {
+      activeDashBillBtn = btn;
+      var modal = document.getElementById('dash-pay-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'dash-pay-modal';
+        modal.className = 'fixed inset-0 bg-light-on-surface/40 flex items-end sm:items-center justify-center p-4 z-50';
+        modal.innerHTML = '<div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 shadow-lg">' +
+          '<header class="flex items-center justify-between">' +
+            '<div><h2 id="dp-title" class="font-headline text-headline-md text-light-on-surface">Mark bill as paid</h2><p id="dp-sub" class="font-body text-[12px] text-light-on-surface-variant"></p></div>' +
+            '<button type="button" onclick="closeDashPayModal()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>' +
+          '</header>' +
+          '<div class="flex flex-col gap-3">' +
+            '<label class="flex flex-col gap-1"><span class="font-label text-label-sm text-light-on-surface">Amount paid (USD)</span><input id="dp-amount" type="number" step="0.01" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface"></label>' +
+            '<div class="flex flex-col gap-1 relative"><span class="font-label text-label-sm text-light-on-surface">Payment date</span><button type="button" onclick="toggleDashPayDate()" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface flex items-center justify-between"><span id="dp-date-val">Nov 18, 2026</span><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">calendar_today</span></button><div id="dp-date-menu" hidden class="absolute left-0 top-full mt-1 w-64 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-3 z-50"></div></div>' +
+          '</div>' +
+          '<footer class="flex items-center justify-end gap-2"><button type="button" onclick="closeDashPayModal()" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Cancel</button><button type="button" onclick="confirmDashPay()" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Confirm payment</button></footer>' +
+        '</div>';
+        document.body.appendChild(modal);
+      }
+      document.getElementById('dp-sub').textContent = billName;
+      document.getElementById('dp-amount').value = estAmount;
+      document.getElementById('dp-date-menu').hidden = true;
+      modal.hidden = false;
+    }
+    function closeDashPayModal() {
+      var modal = document.getElementById('dash-pay-modal');
+      if (modal) modal.hidden = true;
+    }
+    function toggleDashPayDate() {
+      var menu = document.getElementById('dp-date-menu');
+      menu.hidden = !menu.hidden;
+      if (!menu.hidden) renderMiniCal('dp-date-menu', 'dp-date-val');
+    }
+    function confirmDashPay() {
+      if (activeDashBillBtn) {
+        var row = activeDashBillBtn.parentElement;
+        var titleText = row.querySelector('p.font-title');
+        var billKey = row.getAttribute('data-bill-key') || bbSlug(titleText ? titleText.textContent : '');
+        row.className = 'p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-2';
+        var amt = parseFloat(document.getElementById('dp-amount').value || '0').toFixed(2);
+        var dt = document.getElementById('dp-date-val').textContent;
+        var subText = row.querySelector('p.font-body');
+        if (subText) {
+          subText.className = 'font-body text-[12px] text-light-on-surface-variant';
+          subText.textContent = 'Paid ' + dt + ' · $' + amt;
+        }
+        var iconBox = row.querySelector('span.w-8');
+        if (iconBox) iconBox.className = 'w-8 h-8 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0';
+        if (titleText) titleText.className = 'font-title text-title-md text-light-on-surface truncate';
+        var badge = document.createElement('span');
+        badge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        badge.textContent = 'Paid';
+        activeDashBillBtn.replaceWith(badge);
+        if (billKey) {
+          var map = bbGet('billbuddy_bills');
+          map[billKey] = Object.assign({}, map[billKey] || {}, { status: 'paid', amt: amt, est: amt, paidMonth: dt.split(' ')[0] || 'Nov', shortDate: dt.split(',')[0] || 'Nov 18', dtText: dt });
+          bbSet('billbuddy_bills', map);
+        }
+      }
+      closeDashPayModal();
+    }
+    function bbSlug(s) { return (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+    function bbGet(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
+    function bbSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function applyDashSync() {
+      var billMap = bbGet('billbuddy_bills');
+      var subMap = bbGet('billbuddy_subs');
+      var expMap = bbGet('billbuddy_expenses');
+      document.querySelectorAll('button[onclick*="openDashPayModal"]').forEach(function (btn) {
+        var row = btn.parentElement;
+        var titleEl = row.querySelector('p.font-title');
+        if (!row.getAttribute('data-bill-key') && titleEl) row.setAttribute('data-bill-key', bbSlug(titleEl.textContent));
+        var key = row.getAttribute('data-bill-key');
+        var b = billMap[key];
+        if (!b) return;
+        if (b.name && titleEl) titleEl.textContent = b.name;
+        if (b.status === 'paid') {
+          var amt = parseFloat(b.amt || b.est || '0').toFixed(2);
+          row.className = 'p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-2';
+          var subText = row.querySelector('p.font-body');
+          if (subText) { subText.className = 'font-body text-[12px] text-light-on-surface-variant'; subText.textContent = 'Paid ' + (b.dtText || 'Nov 18, 2026') + ' · $' + amt; }
+          var iconBox = row.querySelector('span.w-8');
+          if (iconBox) iconBox.className = 'w-8 h-8 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0';
+          if (titleEl) titleEl.className = 'font-title text-title-md text-light-on-surface truncate';
+          var badge = document.createElement('span');
+          badge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          badge.textContent = 'Paid';
+          btn.replaceWith(badge);
+        }
+      });
+      if (viewAllData && viewAllData.subscriptions) {
+        viewAllData.subscriptions.items = viewAllData.subscriptions.items.filter(function (it) {
+          var s = subMap[bbSlug(it.title)];
+          if (s && s.deleted) return false;
+          if (s && s.name) it.title = s.name;
+          if (s && s.amt) it.amount = '$' + parseFloat(s.amt).toFixed(2);
+          return true;
+        });
+      }
+      if (viewAllData && viewAllData.expenses) {
+        viewAllData.expenses.items = viewAllData.expenses.items.filter(function (it) {
+          var k = bbSlug(it.title);
+          var ex = expMap[k], s = subMap[k];
+          if ((ex && ex.deleted) || (s && s.deleted)) return false;
+          if (ex && ex.desc) it.title = ex.desc;
+          if (ex && ex.amt) it.amount = '-$' + parseFloat(ex.amt).toFixed(2);
+          if (s && s.name) it.title = s.name;
+          if (s && s.amt) it.amount = '-$' + parseFloat(s.amt).toFixed(2);
+          return true;
+        });
+      }
+      document.querySelectorAll('main article').forEach(function (art) {
+        var h = art.querySelector('h2');
+        if (!h || h.textContent.indexOf('Upcoming subscriptions') === -1) return;
+        art.querySelectorAll('div.p-3').forEach(function (row) {
+          var t = row.querySelector('.font-title');
+          if (!t) return;
+          var s = subMap[bbSlug(t.textContent)];
+          if (!s) return;
+          if (s.deleted) { row.remove(); return; }
+          if (s.name) t.textContent = s.name;
+          if (s.amt) { var m = row.querySelector('.font-mono'); if (m) m.textContent = '$' + parseFloat(s.amt).toFixed(2); }
+        });
+      });
+    }
+    applyDashSync();
+    window.addEventListener('storage', applyDashSync);
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
