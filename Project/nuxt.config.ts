@@ -2,44 +2,42 @@
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
-  modules: [
-    '@nuxtjs/tailwindcss',
-  ],
+  modules: ["@nuxtjs/tailwindcss"],
 
   ssr: false, // single-page app: Firebase Auth only exists in the browser
-  css: ['~/assets/css/main.css'],
+  css: ["~/assets/css/main.css"],
 
   // Defaults = demo mode. Overridden automatically by NUXT_PUBLIC_* .env vars (..env / shell).
   runtimeConfig: {
     public: {
       useEmulator: true,
       firebase: {
-        apiKey: '',
-        authDomain: '',
-        projectId: '',
-        storageBucket: '',
-        messagingSenderId: '',
-        appId: '',
-        measurementId: '',
+        apiKey: "",
+        authDomain: "",
+        projectId: "",
+        storageBucket: "",
+        messagingSenderId: "",
+        appId: "",
+        measurementId: "",
       },
     },
   },
 
   app: {
     head: {
-      title: 'BillBuddy',
+      title: "BillBuddy",
       meta: [
-        { charset: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { charset: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
         {
-          name: 'description',
-          content: 'Keep track of your spending, bills, subscriptions and budgets with BillBuddy.'
+          name: "description",
+          content:
+            "Keep track of your spending, bills, subscriptions and budgets with BillBuddy.",
         },
       ],
-      link: [
-      ],
+      link: [],
     },
   },
 
-  compatibilityDate: '2024-11-01',
-})
+  compatibilityDate: "2024-11-01",
+});

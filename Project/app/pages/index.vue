@@ -99,6 +99,7 @@ const limitAlerts = computed(() => {
 const SOURCE = { manual: 'Manual', bill: 'Bill', subscription: 'Subscription', imported: 'Bank import' } as const
 
 const showAdd = ref(false)
+const showQuickAdd = ref(false)
 const toPay = ref<BillWithId | null>(null)
 const notice = ref('')
 const actionError = ref('')
@@ -127,11 +128,20 @@ async function confirmPaid(cents: number, date: string, currency: string) {
       <template v-else>
         <div class="bb-page-heading">
           <div>
-            <p class="bb-eyebrow">YOUR MONEY, AT A GLANCE</p>
-            <h1>A little clarity, a lot more calm.</h1>
-            <p class="bb-subtitle">Welcome back, {{ firstName }}. Let’s make this month a good one.</p>
+            <h1>Good to see you, {{ firstName }}.</h1>
           </div>
-          <div class="bb-heading-actions"><MonthSwitcher v-model="month" :current="currentMonth" :min="range.min" :max="range.max" :active-months="activeMonths" /><button class="bb-primary-button" @click="showAdd = true"><span>＋</span> Add expense</button></div>
+          <div class="bb-heading-actions">
+            <div class="bb-quick-add">
+              <button class="bb-primary-button" :aria-expanded="showQuickAdd" @click="showQuickAdd = !showQuickAdd">＋ Quick add <span>⌄</span></button>
+              <div v-if="showQuickAdd" class="bb-quick-menu">
+                <button @click="showAdd = true; showQuickAdd = false">Add expense</button>
+                <NuxtLink to="/income" @click="showQuickAdd = false">Add income</NuxtLink>
+                <NuxtLink to="/bills" @click="showQuickAdd = false">Add a bill</NuxtLink>
+                <NuxtLink to="/subscriptions" @click="showQuickAdd = false">Add subscription</NuxtLink>
+              </div>
+            </div>
+            <MonthSwitcher v-model="month" :current="currentMonth" :min="range.min" :max="range.max" :active-months="activeMonths" />
+          </div>
         </div>
 
         <NuxtLink v-if="pendingDetected.length" to="/import/review" class="bb-detected-banner"><span class="bb-banner-icon">✧</span><span><strong>A few subscriptions might be hiding in plain sight.</strong><small>We found {{ pendingDetected.length }} recurring payments. Take a quick look and make them official.</small></span><b>Review subscriptions&nbsp; ↗</b></NuxtLink>
