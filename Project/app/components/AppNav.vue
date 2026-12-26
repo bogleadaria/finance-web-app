@@ -1,13 +1,21 @@
 <script setup lang="ts">
-import type { DashboardNotice } from '~~/utils/dashboard'
+import type { DashboardNotice } from "~~/utils/dashboard";
 const { user } = useAuth();
 const route = useRoute();
 const navOpen = ref(false);
-const notificationsOpen = useState('dashboard-notifications-open', () => false)
-const notificationItems = useState<DashboardNotice[]>('dashboard-notification-items', () => [])
-const { bills } = useBills()
-const today = new Date().toISOString().slice(0, 10)
-const overdueBillCount = computed(() => bills.value.filter((bill) => bill.status === 'active' && bill.nextDueDate < today).length)
+const notificationsOpen = useState("dashboard-notifications-open", () => false);
+const notificationItems = useState<DashboardNotice[]>(
+  "dashboard-notification-items",
+  () => [],
+);
+const { bills } = useBills();
+const today = new Date().toISOString().slice(0, 10);
+const overdueBillCount = computed(
+  () =>
+    bills.value.filter(
+      (bill) => bill.status === "active" && bill.nextDueDate < today,
+    ).length,
+);
 const search = ref("");
 const showSearch = ref(false);
 const links = [
@@ -17,7 +25,13 @@ const links = [
   { label: "Expenses", to: "/expenses", icon: "account_balance_wallet" },
   { label: "Budgets", to: "/budget", icon: "bar_chart" },
   { label: "Categories", to: "/categories", icon: "category" },
-  { label: "Smart Import", to: "/import", icon: "auto_awesome", badge: "NEW", separatorBefore: true },
+  {
+    label: "Smart Import",
+    to: "/import",
+    icon: "auto_awesome",
+    badge: "NEW",
+    separatorBefore: true,
+  },
 ];
 const filteredLinks = computed(() =>
   links.filter((item) =>
@@ -51,7 +65,11 @@ function goToSearch() {
     />
     <aside class="bb-sidebar" :class="{ 'bb-sidebar-open': navOpen }">
       <NuxtLink to="/" class="bb-brand" @click="navOpen = false">
-        <span class="bb-brand-mark"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span></span>
+        <span class="bb-brand-mark"
+          ><span class="material-symbols-outlined" aria-hidden="true"
+            >account_balance_wallet</span
+          ></span
+        >
         <span><strong>billbuddy.</strong></span>
       </NuxtLink>
       <nav aria-label="Main navigation" class="bb-nav-links">
@@ -68,10 +86,17 @@ function goToSearch() {
           }"
           @click="navOpen = false"
         >
-          <span class="bb-nav-icon material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span
+          <span
+            class="bb-nav-icon material-symbols-outlined"
+            aria-hidden="true"
+            >{{ item.icon }}</span
           ><span>{{ item.label }}</span
           ><span v-if="item.badge" class="bb-badge">{{ item.badge }}</span>
-          <span v-if="item.to === '/bills' && overdueBillCount" class="bb-count">{{ overdueBillCount }}</span>
+          <span
+            v-if="item.to === '/bills' && overdueBillCount"
+            class="bb-count"
+            >{{ overdueBillCount }}</span
+          >
         </NuxtLink>
       </nav>
       <div class="bb-sidebar-spacer" />
@@ -80,7 +105,9 @@ function goToSearch() {
         ><span class="bb-account-copy"
           ><strong>{{ user?.displayName || "Your account" }}</strong
           ><small>Profile &amp; Settings</small></span
-        ><span class="bb-chevron material-symbols-outlined" aria-hidden="true">settings</span>
+        ><span class="bb-chevron material-symbols-outlined" aria-hidden="true"
+          >settings</span
+        >
       </NuxtLink>
     </aside>
 
@@ -93,7 +120,13 @@ function goToSearch() {
         <span></span><span></span><span></span>
       </button>
       <div class="bb-breadcrumb">
-        <strong><span class="bb-topbar-brand-mark material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>billbuddy.</strong>
+        <strong
+          ><span
+            class="bb-topbar-brand-mark material-symbols-outlined"
+            aria-hidden="true"
+            >account_balance_wallet</span
+          >billbuddy.</strong
+        >
       </div>
       <div class="bb-topbar-tools">
         <div class="bb-search-wrap">
@@ -130,15 +163,39 @@ function goToSearch() {
             :aria-expanded="notificationsOpen"
             @click="notificationsOpen = !notificationsOpen"
           >
-            <span class="material-symbols-outlined" aria-hidden="true">notifications</span><i v-if="notificationItems.length" />
+            <span class="material-symbols-outlined" aria-hidden="true"
+              >notifications</span
+            ><i v-if="notificationItems.length" />
           </button>
-          <div v-if="notificationsOpen" class="bb-notifications-menu" role="dialog" aria-label="Notifications">
-            <div class="bb-notifications-heading"><strong>Notifications</strong><span>{{ notificationItems.length }}</span></div>
-            <NuxtLink v-for="item in notificationItems" :key="item.id" :to="item.to" class="bb-notification-item" :class="`bb-notification-${item.tone}`" @click="notificationsOpen = false">
-              <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
-              <span><strong>{{ item.title }}</strong><small>{{ item.detail }}</small></span>
+          <div
+            v-if="notificationsOpen"
+            class="bb-notifications-menu"
+            role="dialog"
+            aria-label="Notifications"
+          >
+            <div class="bb-notifications-heading">
+              <strong>Notifications</strong
+              ><span>{{ notificationItems.length }}</span>
+            </div>
+            <NuxtLink
+              v-for="item in notificationItems"
+              :key="item.id"
+              :to="item.to"
+              class="bb-notification-item"
+              :class="`bb-notification-${item.tone}`"
+              @click="notificationsOpen = false"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">{{
+                item.icon
+              }}</span>
+              <span
+                ><strong>{{ item.title }}</strong
+                ><small>{{ item.detail }}</small></span
+              >
             </NuxtLink>
-            <p v-if="!notificationItems.length" class="bb-notifications-empty">You're all caught up.</p>
+            <p v-if="!notificationItems.length" class="bb-notifications-empty">
+              You're all caught up.
+            </p>
           </div>
         </div>
         <NuxtLink

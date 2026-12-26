@@ -35,9 +35,15 @@ const title = computed(() =>
     timeZone: "UTC",
   }),
 );
-const displayTitle = computed(() => props.compact
-  ? new Date(`${model.value}-01T00:00:00Z`).toLocaleString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
-  : title.value);
+const displayTitle = computed(() =>
+  props.compact
+    ? new Date(`${model.value}-01T00:00:00Z`).toLocaleString("en-GB", {
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : title.value,
+);
 const canPrev = computed(() => model.value > props.min);
 const canNext = computed(() => model.value < props.max);
 const active = computed(() => new Set(props.activeMonths ?? []));
@@ -96,9 +102,19 @@ onBeforeUnmount(() => {
       aria-haspopup="dialog"
       @click="toggle"
     >
-      <span v-if="props.compact" class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+      <span
+        v-if="props.compact"
+        class="material-symbols-outlined"
+        aria-hidden="true"
+        >calendar_today</span
+      >
       {{ displayTitle }}
-      <span v-if="props.compact" class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+      <span
+        v-if="props.compact"
+        class="material-symbols-outlined"
+        aria-hidden="true"
+        >expand_more</span
+      >
       <span v-else aria-hidden="true" class="text-white/50">▾</span>
     </button>
     <button
