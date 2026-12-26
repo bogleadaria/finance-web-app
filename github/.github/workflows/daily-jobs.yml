@@ -1,0 +1,52 @@
+# BillBuddy daily jobs on the FREE Firebase plan (Spark), where Cloud Functions are not available.
+# Every hour it: stores the official BNR rates, records subscription payments that came due, sends welcome
+# emails to new accounts, and (from 07:00 Bucharest time) sends reminders. Every step is safe to repeat.
+# Setup: see Project/DEPLOY.md. Without the FIREBASE_SERVICE_ACCOUNT secret this workflow does nothing.
+name: Daily jobs
+
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: daily-jobs
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+    defaults:
+      run:
+        working-directory: Project/jobs
+    steps:
+      - name: Not configured
+        if: env.HAS_SERVICE_ACCOUNT != 'true'
+        run: echo "FIREBASE_SERVICE_ACCOUNT secret is not set, nothing to do. See Project/DEPLOY.md."
+        working-directory: .
+
+      - uses: actions/checkout@v4
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+
+      - uses: actions/setup-node@v4
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Project/jobs/package-lock.json
+
+      - name: Install and build
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        run: npm ci && npm run build
+
+      - name: Run the jobs
+        if: env.HAS_SERVICE_ACCOUNT == 'true'
+        run: node dist/run.js
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          APP_URL: ${{ vars.APP_URL }}
