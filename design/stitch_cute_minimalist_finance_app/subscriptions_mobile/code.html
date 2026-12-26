@@ -1,0 +1,746 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscriptions (Mobile) — BillBuddy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B6E4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3D26',
+        'warning': '#9A6200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDE7B0',
+        'on-warning-container': '#4A2E00',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFDAD6',
+        'on-danger-container': '#690005',
+        'light-primary': '#005541',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F6E58',
+        'light-on-primary-container': '#A2EDD1',
+        'light-secondary': '#934A29',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD9E77',
+        'light-on-secondary-container': '#763315',
+        'light-tertiary': '#763730',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#934E46',
+        'light-on-tertiary-container': '#FFD4CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F8F6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F5F8F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#F5F8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F1',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E3E2E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DAE5DF',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7974',
+        'light-outline-variant': '#BEC9C3',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F1F1EE',
+        'light-inverse-primary': '#8AD5BA',
+        'dark-primary': '#8AD5BA',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1F6E58',
+        'dark-on-primary-container': '#A2EDD1',
+        'dark-secondary': '#FFB598',
+        'dark-on-secondary': '#581D01',
+        'dark-secondary-container': '#763314',
+        'dark-on-secondary-container': '#FC9D76',
+        'dark-tertiary': '#FFB4AA',
+        'dark-on-tertiary': '#561E19',
+        'dark-tertiary-container': '#934E46',
+        'dark-on-tertiary-container': '#FFD4CE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383938',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A29',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2E0',
+        'dark-surface-variant': '#3F4944',
+        'dark-on-surface-variant': '#BEC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#3F4944',
+        'dark-inverse-surface': '#E3E2E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#1A6A55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Header -->
+    <header class="sticky top-0 z-30 h-14 px-4 border-b border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button type="button" onclick="toggleMobileDrawer()" aria-label="Open menu" class="w-9 h-9 -ml-1 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <span class="font-headline text-title-md text-light-primary font-bold">billbuddy.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative">
+          <button type="button" onclick="toggleMonthDropdown()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span id="selected-month-label">Nov 2026</span>
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="month-dropdown-menu" hidden class="absolute right-0 mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-40 flex flex-col gap-0.5">
+            <button type="button" onclick="selectMonth(&#39;Dec 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">December 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Nov 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm bg-success-container text-on-success-container font-semibold font-label text-label-sm">November 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Oct 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">October 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Sep 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">September 2026</button>
+          </div>
+        </div>
+        <div class="relative">
+          <button type="button" onclick="toggleNotifMenu()" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span id="notif-dot" class="w-2 h-2 rounded-full bg-light-secondary absolute top-2 right-2"></span>
+          </button>
+          <div id="notif-menu" hidden class="absolute right-0 mt-2 w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-3 z-50 flex flex-col gap-2">
+            <div class="flex items-center justify-between pb-2 border-b border-light-surface-container">
+              <span class="font-title text-title-md text-light-on-surface">Notifications</span>
+              <button type="button" onclick="markAllRead()" class="font-label text-label-sm text-light-primary hover:underline">Mark all read</button>
+            </div>
+            <div class="flex items-start gap-2.5 p-2 rounded-sm bg-danger-container/30">
+              <span class="material-symbols-outlined text-[18px] text-danger mt-0.5">warning</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface">City Electric is overdue</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Overdue by 4 days · Est. $68.40</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-2 rounded-sm hover:bg-light-surface">
+              <span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5">autorenew</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface">Spotify Duo renews soon</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Auto-pays Nov 22 · $14.99</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 pb-24 flex flex-col gap-4 w-full">
+      <!-- Page Title & Action -->
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Subscriptions</h1>
+          <p class="font-body text-[12px] text-light-on-surface-variant">Paid automatically on due date</p>
+        </div>
+        <button type="button" onclick="openSubModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span>Add</span>
+        </button>
+      </div>
+
+      <!-- 2x2 Summary Strip -->
+      <section class="grid grid-cols-2 gap-3">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-1">
+          <span class="font-label text-[12px] text-light-on-surface-variant">Monthly total</span>
+          <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">$94.96</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-1">
+          <span class="font-label text-[12px] text-light-on-surface-variant">Yearly projection</span>
+          <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">$1,139.52</span>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-1">
+          <span class="font-label text-[12px] text-light-on-surface-variant">Active / Cancelled</span>
+          <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">6 / 1</span>
+        </article>
+        <article class="bg-success-container/60 border border-success-container rounded-md p-3.5 flex flex-col justify-between gap-1">
+          <span class="font-label text-[12px] text-on-success-container">Next renewal</span>
+          <div>
+            <span class="font-mono text-mono-md font-semibold text-on-success-container block">Nov 22</span>
+            <span class="font-body text-[12px] text-on-success-container">Spotify · $14.99</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Filters -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3 grid grid-cols-2 gap-2.5">
+        <div class="relative flex flex-col gap-1">
+          
+          <button type="button" onclick="toggleSubStatusMenu()" class="w-full inline-flex items-center justify-between gap-1 px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+            <span id="sub-status-label" class="truncate">All status (5)</span>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="sub-status-menu" hidden class="absolute left-0 top-full mt-1 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-40 flex flex-col gap-0.5">
+            <button type="button" onclick="selectSubStatus(&#39;all&#39;, &#39;All (5)&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">All (5)</button>
+            <button type="button" onclick="selectSubStatus(&#39;active&#39;, &#39;Active (4)&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">Active (4)</button>
+            <button type="button" onclick="selectSubStatus(&#39;cancelled&#39;, &#39;Cancelled (1)&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">Cancelled (1)</button>
+          </div>
+        </div>
+        <div class="relative flex flex-col gap-1">
+          
+          <button type="button" onclick="toggleSubCatMenu()" class="w-full inline-flex items-center justify-between gap-1 px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+            <span id="sub-cat-label" class="truncate">All categories</span>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="sub-cat-menu" hidden class="absolute right-0 top-full mt-1 w-48 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-40 flex flex-col gap-0.5">
+            <button type="button" onclick="selectSubCat(&#39;all&#39;, &#39;All categories&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">All categories</button>
+            <button type="button" onclick="selectSubCat(&#39;Productivity&#39;, &#39;Productivity&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">Productivity</button>
+            <button type="button" onclick="selectSubCat(&#39;Entertainment&#39;, &#39;Entertainment&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">Entertainment</button>
+            <button type="button" onclick="selectSubCat(&#39;Health &amp; Fitness&#39;, &#39;Health &amp; Fitness&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">Health &amp; Fitness</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subscription Cards -->
+      <section id="subs-card-list" class="flex flex-col gap-3">
+        <article data-status="active" data-category="Productivity" class="sub-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-sm bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">cloud</span></span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">iCloud+ 200GB</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Monthly · Next Dec 18, 2026</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums shrink-0">$2.99</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-surface-container">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-[12px]">Productivity</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-[12px]">Active</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="openEditSubModal(this)" aria-label="Edit iCloud+ 200GB" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+              <button type="button" onclick="openDeleteModal(this)" aria-label="Delete iCloud+ 200GB" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-danger-container hover:text-on-danger-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article data-status="active" data-category="Entertainment" class="sub-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-sm bg-success-container text-on-success-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">music_note</span></span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Spotify Duo</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Monthly · Next Nov 22, 2026</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums shrink-0">$14.99</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-surface-container">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-[12px]">Entertainment</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-[12px]">Active</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="openEditSubModal(this)" aria-label="Edit Spotify Duo" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+              <button type="button" onclick="openDeleteModal(this)" aria-label="Delete Spotify Duo" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-danger-container hover:text-on-danger-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article data-status="active" data-category="Entertainment" class="sub-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">movie</span></span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Netflix Standard</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Monthly · Next Nov 25, 2026</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums shrink-0">$15.49</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-surface-container">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-[12px]">Entertainment</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-[12px]">Active</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="openEditSubModal(this)" aria-label="Edit Netflix Standard" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+              <button type="button" onclick="openDeleteModal(this)" aria-label="Delete Netflix Standard" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-danger-container hover:text-on-danger-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article data-status="active" data-category="Health &amp; Fitness" class="sub-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-sm bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">fitness_center</span></span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Campus Gym</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Monthly · Next Dec 1, 2026</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums shrink-0">$34.99</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-surface-container">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-[12px]">Health &amp; Fitness</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-[12px]">Active</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="openEditSubModal(this)" aria-label="Edit Campus Gym" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+              <button type="button" onclick="openDeleteModal(this)" aria-label="Delete Campus Gym" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-danger-container hover:text-on-danger-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article data-status="cancelled" data-category="Productivity" class="sub-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-sm bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">cloud</span></span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">Adobe Creative Cloud</p>
+                <p class="font-body text-[12px] text-light-on-surface-variant">Ended Oct 31, 2026</p>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums shrink-0">$19.99</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-surface-container">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-[12px]">Productivity</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-[12px]">Cancelled</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="openEditSubModal(this)" aria-label="Edit Adobe Creative Cloud" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+              <button type="button" onclick="openDeleteModal(this)" aria-label="Delete Adobe Creative Cloud" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-danger-container hover:text-on-danger-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    
+  </div>
+
+  <!-- Slide-over Mobile Drawer -->
+  <div id="mobile-nav-drawer" hidden class="fixed inset-0 z-50 flex">
+    <div class="fixed inset-0 bg-light-on-surface/40" onclick="toggleMobileDrawer()"></div>
+    <aside class="relative w-64 max-w-[82vw] bg-light-surface-container-lowest h-full border-r border-light-outline-variant p-4 flex flex-col justify-between z-10">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-headline text-title-md text-light-primary font-bold">billbuddy.</span>
+          <button type="button" onclick="toggleMobileDrawer()" aria-label="Close menu" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <nav class="flex flex-col gap-1.5">
+          <a href="../dashboard-mobile/DashboardMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Overview</span></a>
+          <a href="../subscriptions-mobile/SubscriptionsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-success-container text-on-success-container font-label text-label-lg font-semibold"><span class="material-symbols-outlined text-[20px]">autorenew</span><span>Subscriptions</span></a>
+          <a href="../bills-mobile/BillsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Bills</span></span><span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">1</span></a>
+          <a href="../expenses-mobile/ExpensesMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Expenses</span></a>
+          <a href="../budgets-mobile/BudgetsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Budgets</span></a>
+          <a href="../categories-mobile/CategoriesMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">category</span><span>Categories</span></a>
+          <a href="../smart-import-mobile/SmartImportMobile.html" onclick="toggleMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">auto_awesome</span><span>Smart Import</span></span><span class="px-2 py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm">NEW</span></a>
+        </nav>
+      </div>
+      <div class="pt-3 border-t border-light-outline-variant/60">
+        <a href="../settings-mobile/SettingsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-2 py-2 rounded hover:bg-light-surface">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">AM</div>
+          <div class="min-w-0 flex-1"><p class="font-label text-label-sm text-light-on-surface truncate">Alex Marin</p><p class="font-body text-body-sm text-light-on-surface-variant truncate">Profile &amp; Settings</p></div>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Add Subscription Modal -->
+  <div id="add-sub-modal" class="fixed inset-0 bg-light-on-surface/40 flex items-center justify-center p-4 z-50" hidden>
+    <div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 shadow-lg">
+      <header class="flex items-center justify-between">
+        <h2 id="sub-modal-title" class="font-headline text-headline-md text-light-on-surface">Add subscription</h2>
+        <button type="button" onclick="closeSubModal()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface">Service name</span>
+          <input id="sub-name-input" type="text" placeholder="e.g. Spotify Duo" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface">Amount (USD)</span>
+            <input id="sub-amount-input" type="number" step="0.01" placeholder="14.99" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <div class="flex flex-col gap-1 relative">
+            <span class="font-label text-label-sm text-light-on-surface">Cycle</span>
+            <button type="button" onclick="toggleSubPopover(&#39;sub-cycle-menu&#39;)" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-sm text-light-on-surface flex items-center justify-between">
+              <span id="sub-cycle-val">Monthly</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant">expand_more</span>
+            </button>
+            <div id="sub-cycle-menu" hidden class="absolute left-0 right-0 top-full mt-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-50 flex flex-col gap-0.5">
+              <button type="button" onclick="pickSubVal(&#39;sub-cycle-val&#39;, &#39;Monthly&#39;, &#39;sub-cycle-menu&#39;)" class="w-full text-left px-3 py-1.5 rounded-sm hover:bg-light-surface font-body text-body-sm">Monthly</button>
+              <button type="button" onclick="pickSubVal(&#39;sub-cycle-val&#39;, &#39;Yearly&#39;, &#39;sub-cycle-menu&#39;)" class="w-full text-left px-3 py-1.5 rounded-sm hover:bg-light-surface font-body text-body-sm">Yearly</button>
+              <button type="button" onclick="pickSubVal(&#39;sub-cycle-val&#39;, &#39;Weekly&#39;, &#39;sub-cycle-menu&#39;)" class="w-full text-left px-3 py-1.5 rounded-sm hover:bg-light-surface font-body text-body-sm">Weekly</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1 relative">
+            <span class="font-label text-label-sm text-light-on-surface">Category</span>
+            <button type="button" onclick="toggleSubPopover(&#39;sub-modal-cat-menu&#39;)" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-sm text-light-on-surface flex items-center justify-between">
+              <span id="sub-modal-cat-val" class="truncate">Entertainment</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0">expand_more</span>
+            </button>
+            <div id="sub-modal-cat-menu" hidden class="absolute left-0 right-0 top-full mt-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-50 flex flex-col gap-0.5">
+              <button type="button" onclick="pickSubVal(&#39;sub-modal-cat-val&#39;, &#39;Entertainment&#39;, &#39;sub-modal-cat-menu&#39;)" class="w-full text-left px-3 py-1.5 rounded-sm hover:bg-light-surface font-body text-body-sm">Entertainment</button>
+              <button type="button" onclick="pickSubVal(&#39;sub-modal-cat-val&#39;, &#39;Productivity&#39;, &#39;sub-modal-cat-menu&#39;)" class="w-full text-left px-3 py-1.5 rounded-sm hover:bg-light-surface font-body text-body-sm">Productivity</button>
+              <button type="button" onclick="pickSubVal(&#39;sub-modal-cat-val&#39;, &#39;Health &amp; Fitness&#39;, &#39;sub-modal-cat-menu&#39;)" class="w-full text-left px-3 py-1.5 rounded-sm hover:bg-light-surface font-body text-body-sm">Health &amp; Fitness</button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1 relative">
+            <span class="font-label text-label-sm text-light-on-surface">Next renewal</span>
+            <button type="button" onclick="toggleSubPopover(&#39;sub-date-menu&#39;)" class="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant font-body text-body-sm text-light-on-surface flex items-center justify-between">
+              <span id="sub-date-val">Dec 18, 2026</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant">calendar_today</span>
+            </button>
+            <div id="sub-date-menu" hidden class="absolute right-0 top-full mt-1 w-64 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-3 z-50"></div>
+          </div>
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeSubModal()" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Cancel</button>
+        <button id="sub-save-btn" type="button" onclick="saveSubModal()" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save subscription</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    var currentSubStatus = 'all';
+    var currentSubCategory = 'all';
+    var calYear = 2026, calMonth = 11, calSelectedDay = 18, calSelectedMonth = 11, calSelectedYear = 2026;
+    var calMonthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var calFullMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var activeEditSubCard = null;
+
+    function toggleMobileDrawer() {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      drawer.hidden = !drawer.hidden;
+    }
+    function toggleNotifMenu() {
+      document.getElementById('notif-menu').hidden = !document.getElementById('notif-menu').hidden;
+    }
+    function markAllRead() {
+      document.getElementById('notif-dot').hidden = true;
+      document.getElementById('notif-menu').hidden = true;
+    }
+    function renderMiniCal(menuId, targetId) {
+      var el = document.getElementById(menuId);
+      if (!el) return;
+      var firstDay = new Date(calYear, calMonth, 1).getDay();
+      var startOffset = (firstDay + 6) % 7;
+      var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      var html = '<div class="flex items-center justify-between mb-2">' +
+        '<button type="button" onclick="shiftCalMonth(-1, \'' + menuId + '\', \'' + targetId + '\')" class="w-7 h-7 rounded hover:bg-light-surface inline-flex items-center justify-center text-light-on-surface-variant"><span class="material-symbols-outlined text-[16px]">chevron_left</span></button>' +
+        '<span class="font-label text-label-sm font-semibold text-light-on-surface">' + calFullMonths[calMonth] + ' ' + calYear + '</span>' +
+        '<button type="button" onclick="shiftCalMonth(1, \'' + menuId + '\', \'' + targetId + '\')" class="w-7 h-7 rounded hover:bg-light-surface inline-flex items-center justify-center text-light-on-surface-variant"><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>' +
+        '</div><div class="grid grid-cols-7 gap-0.5 text-center mb-1">' +
+        '<span class="font-label text-[11px] text-light-on-surface-variant py-1">Mo</span><span class="font-label text-[11px] text-light-on-surface-variant py-1">Tu</span><span class="font-label text-[11px] text-light-on-surface-variant py-1">We</span><span class="font-label text-[11px] text-light-on-surface-variant py-1">Th</span><span class="font-label text-[11px] text-light-on-surface-variant py-1">Fr</span><span class="font-label text-[11px] text-light-on-surface-variant py-1">Sa</span><span class="font-label text-[11px] text-light-on-surface-variant py-1">Su</span>' +
+        '</div><div class="grid grid-cols-7 gap-0.5 text-center">';
+      for (var i = 0; i < startOffset; i++) html += '<span></span>';
+      for (var d = 1; d <= daysInMonth; d++) {
+        var isSel = (d === calSelectedDay && calMonth === calSelectedMonth && calYear === calSelectedYear);
+        var cls = isSel ? 'h-7 w-7 mx-auto rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold flex items-center justify-center' : 'h-7 w-7 mx-auto rounded-full text-light-on-surface hover:bg-light-surface font-body text-body-sm flex items-center justify-center';
+        html += '<button type="button" onclick="pickCalDate(' + d + ', \'' + menuId + '\', \'' + targetId + '\')" class="' + cls + '">' + d + '</button>';
+      }
+      html += '</div>';
+      el.innerHTML = html;
+    }
+    function shiftCalMonth(delta, menuId, targetId) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderMiniCal(menuId, targetId);
+    }
+    function pickCalDate(day, menuId, targetId) {
+      calSelectedDay = day; calSelectedMonth = calMonth; calSelectedYear = calYear;
+      document.getElementById(targetId).textContent = calMonthNames[calMonth] + ' ' + day + ', ' + calYear;
+      document.getElementById(menuId).hidden = true;
+    }
+    function openSubModal() {
+      activeEditSubCard = null;
+      document.getElementById('sub-modal-title').textContent = 'Add subscription';
+      document.getElementById('sub-save-btn').textContent = 'Save subscription';
+      document.getElementById('sub-name-input').value = '';
+      document.getElementById('sub-amount-input').value = '';
+      document.getElementById('sub-cycle-val').textContent = 'Monthly';
+      document.getElementById('sub-modal-cat-val').textContent = 'Entertainment';
+      document.getElementById('sub-date-val').textContent = 'Dec 18, 2026';
+      document.getElementById('add-sub-modal').hidden = false;
+    }
+    function openEditSubModal(btn) {
+      var card = btn.closest('.sub-card');
+      if (!card) return;
+      activeEditSubCard = card;
+      var name = (card.querySelector('.font-title').textContent || '').trim();
+      var cat = (card.getAttribute('data-category') || 'Entertainment').trim();
+      var amt = (card.querySelector('.font-mono').textContent || '').replace(/[^0-9.]/g, '');
+      var metaEl = card.querySelector('.font-title + p');
+      var metaText = metaEl ? metaEl.textContent.trim() : '';
+      var parts = metaText.split('·');
+      var cycle = (parts[0] || 'Monthly').trim();
+      var renewal = parts[1] ? parts[1].replace(/Next/i, '').trim() : 'Dec 18, 2026';
+      if (renewal.indexOf('Ended') !== -1) renewal = 'Dec 18, 2026';
+      document.getElementById('sub-modal-title').textContent = 'Edit ' + name;
+      document.getElementById('sub-save-btn').textContent = 'Save changes';
+      document.getElementById('sub-name-input').value = name;
+      document.getElementById('sub-amount-input').value = amt;
+      document.getElementById('sub-cycle-val').textContent = cycle;
+      document.getElementById('sub-modal-cat-val').textContent = cat;
+      document.getElementById('sub-date-val').textContent = renewal;
+      document.getElementById('add-sub-modal').hidden = false;
+    }
+    function saveSubModal() {
+      if (activeEditSubCard) {
+        var name = (document.getElementById('sub-name-input').value || '').trim();
+        var amt = parseFloat(document.getElementById('sub-amount-input').value || '0').toFixed(2);
+        var cycle = (document.getElementById('sub-cycle-val').textContent || '').trim();
+        var cat = (document.getElementById('sub-modal-cat-val').textContent || '').trim();
+        var renewal = (document.getElementById('sub-date-val').textContent || '').trim();
+        if (name) activeEditSubCard.querySelector('.font-title').textContent = name;
+        activeEditSubCard.setAttribute('data-category', cat);
+        activeEditSubCard.querySelector('.font-mono').textContent = '$' + amt;
+        var metaEl = activeEditSubCard.querySelector('.font-title + p');
+        if (metaEl && activeEditSubCard.getAttribute('data-status') !== 'cancelled') {
+          metaEl.textContent = cycle + ' · Next ' + renewal;
+        }
+        var catPill = activeEditSubCard.querySelector('.border-t span');
+        if (catPill) catPill.textContent = cat;
+      }
+      closeSubModal();
+    }
+    function closeSubModal() { document.getElementById('add-sub-modal').hidden = true; }
+    function toggleSubPopover(id) {
+      ['sub-cycle-menu', 'sub-modal-cat-menu', 'sub-date-menu'].forEach(function (m) {
+        if (m !== id) document.getElementById(m).hidden = true;
+      });
+      var el = document.getElementById(id);
+      el.hidden = !el.hidden;
+      if (id === 'sub-date-menu' && !el.hidden) renderMiniCal('sub-date-menu', 'sub-date-val');
+    }
+    function pickSubVal(targetId, value, menuId) {
+      document.getElementById(targetId).textContent = value;
+      document.getElementById(menuId).hidden = true;
+    }
+    function toggleSubCatMenu() {
+      document.getElementById('sub-cat-menu').hidden = !document.getElementById('sub-cat-menu').hidden;
+    }
+    function selectSubCat(value, label) {
+      document.getElementById('sub-cat-label').textContent = label;
+      document.getElementById('sub-cat-menu').hidden = true;
+      filterSubs('category', value);
+    }
+    function filterSubs(type, value, btn) {
+      if (type === 'status') {
+        currentSubStatus = value;
+        document.querySelectorAll('.sub-status-btn').forEach(function (el) {
+          el.className = 'sub-status-btn px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm';
+        });
+        if (btn) btn.className = 'sub-status-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+      } else if (type === 'category') {
+        currentSubCategory = value;
+      }
+      document.querySelectorAll('.sub-card').forEach(function (card) {
+        var matchStatus = currentSubStatus === 'all' || card.getAttribute('data-status') === currentSubStatus;
+        var matchCategory = currentSubCategory === 'all' || card.getAttribute('data-category') === currentSubCategory;
+        card.hidden = !(matchStatus && matchCategory);
+      });
+    }
+    function toggleMonthDropdown() {
+      var menu = document.getElementById('month-dropdown-menu');
+      if (menu) menu.hidden = !menu.hidden;
+    }
+    function selectMonth(month) {
+      document.getElementById('selected-month-label').textContent = month;
+      document.getElementById('month-dropdown-menu').hidden = true;
+    }
+    function toggleSubStatusMenu() {
+      document.getElementById('sub-cat-menu').hidden = true;
+      document.getElementById('sub-status-menu').hidden = !document.getElementById('sub-status-menu').hidden;
+    }
+    function selectSubStatus(value, label) {
+      document.getElementById('sub-status-label').textContent = label;
+      document.getElementById('sub-status-menu').hidden = true;
+      filterSubs('status', value);
+    }
+    var activeDeleteTarget = null;
+    function openDeleteModal(btn) {
+      var card = btn.closest('.sub-card');
+      if (!card) return;
+      activeDeleteTarget = card;
+      var titleEl = card.querySelector('.font-title');
+      var name = titleEl ? titleEl.textContent.trim() : 'this subscription';
+      document.getElementById('delete-modal-title').textContent = 'Delete "' + name + '"?';
+      document.getElementById('delete-confirm-modal').hidden = false;
+    }
+    function closeDeleteModal() {
+      document.getElementById('delete-confirm-modal').hidden = true;
+      activeDeleteTarget = null;
+    }
+    function confirmDeleteModal() {
+      if (activeDeleteTarget) {
+        var key = activeDeleteTarget.getAttribute('data-sub-key');
+        if (key) {
+          var map = bbGet('billbuddy_subs');
+          map[key] = Object.assign({}, map[key] || {}, { deleted: true });
+          bbSet('billbuddy_subs', map);
+        }
+        activeDeleteTarget.remove();
+      }
+      closeDeleteModal();
+    }
+    function bbSlug(s) { return (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+    function bbGet(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
+    function bbSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    var _origSaveSubModal = saveSubModal;
+    saveSubModal = function () {
+      var card = activeEditSubCard;
+      _origSaveSubModal();
+      if (card) {
+        var key = card.getAttribute('data-sub-key');
+        if (key) {
+          var map = bbGet('billbuddy_subs');
+          var metaEl = card.querySelector('.font-title + p');
+          var metaText = metaEl ? metaEl.textContent.trim() : '';
+          var parts = metaText.split('·');
+          map[key] = Object.assign({}, map[key] || {}, {
+            name: (card.querySelector('.font-title').textContent || '').trim(),
+            category: card.getAttribute('data-category'),
+            cycle: (parts[0] || 'Monthly').trim(),
+            renewal: parts[1] ? parts[1].replace(/Next/i, '').trim() : '',
+            amt: (card.querySelector('.font-mono').textContent || '').replace(/[^0-9.]/g, '')
+          });
+          bbSet('billbuddy_subs', map);
+        }
+      }
+    };
+    function applySyncedSubs() {
+      var map = bbGet('billbuddy_subs');
+      document.querySelectorAll('.sub-card').forEach(function (card) {
+        if (!card.getAttribute('data-sub-key')) {
+          card.setAttribute('data-sub-key', bbSlug(card.querySelector('.font-title').textContent));
+        }
+        var key = card.getAttribute('data-sub-key');
+        var s = map[key];
+        if (!s) return;
+        if (s.deleted) { card.remove(); return; }
+        if (s.name) card.querySelector('.font-title').textContent = s.name;
+        if (s.category) {
+          card.setAttribute('data-category', s.category);
+          var catPill = card.querySelector('.border-t span');
+          if (catPill) catPill.textContent = s.category;
+        }
+        if (s.amt) card.querySelector('.font-mono').textContent = '$' + parseFloat(s.amt).toFixed(2);
+        var metaEl = card.querySelector('.font-title + p');
+        if (metaEl && card.getAttribute('data-status') !== 'cancelled' && (s.cycle || s.renewal)) {
+          var parts = metaEl.textContent.split('·');
+          var cyc = s.cycle || (parts[0] || 'Monthly').trim();
+          var ren = s.renewal || (parts[1] ? parts[1].replace(/Next/i, '').trim() : 'Dec 18, 2026');
+          metaEl.textContent = cyc + ' · Next ' + ren;
+        }
+      });
+    }
+    applySyncedSubs();
+    window.addEventListener('storage', applySyncedSubs);
+  </script>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-confirm-modal" hidden class="fixed inset-0 bg-light-on-surface/40 flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 shadow-lg">
+      <header class="flex items-center justify-between">
+        <h2 id="delete-modal-title" class="font-headline text-title-md text-light-on-surface font-bold">Delete subscription?</h2>
+        <button type="button" onclick="closeDeleteModal()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <p class="font-body text-body-sm text-light-on-surface-variant">This subscription will be permanently removed from your list.</p>
+      <footer class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Cancel</button>
+        <button id="delete-confirm-btn" type="button" onclick="confirmDeleteModal()" class="px-4 py-2 rounded bg-danger text-light-on-primary font-label text-label-lg">Delete</button>
+      </footer>
+    </div>
+  </div>
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

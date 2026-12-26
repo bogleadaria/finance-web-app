@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budgets (Mobile) — BillBuddy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1B6E4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E2',
+        'on-success-container': '#0B3D26',
+        'warning': '#9A6200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FDE7B0',
+        'on-warning-container': '#4A2E00',
+        'danger': '#BA1A1A',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFDAD6',
+        'on-danger-container': '#690005',
+        'light-primary': '#005541',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F6E58',
+        'light-on-primary-container': '#A2EDD1',
+        'light-secondary': '#934A29',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD9E77',
+        'light-on-secondary-container': '#763315',
+        'light-tertiary': '#763730',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#934E46',
+        'light-on-tertiary-container': '#FFD4CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F8F6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F5F8F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#F5F8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F1',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#E9E8E5',
+        'light-surface-container-highest': '#E3E2E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DAE5DF',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7974',
+        'light-outline-variant': '#BEC9C3',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F1F1EE',
+        'light-inverse-primary': '#8AD5BA',
+        'dark-primary': '#8AD5BA',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1F6E58',
+        'dark-on-primary-container': '#A2EDD1',
+        'dark-secondary': '#FFB598',
+        'dark-on-secondary': '#581D01',
+        'dark-secondary-container': '#763314',
+        'dark-on-secondary-container': '#FC9D76',
+        'dark-tertiary': '#FFB4AA',
+        'dark-on-tertiary': '#561E19',
+        'dark-tertiary-container': '#934E46',
+        'dark-on-tertiary-container': '#FFD4CE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E3E2E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383938',
+        'dark-surface-container-lowest': '#0D0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A29',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E3E2E0',
+        'dark-surface-variant': '#3F4944',
+        'dark-on-surface-variant': '#BEC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#3F4944',
+        'dark-inverse-surface': '#E3E2E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#1A6A55',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Header -->
+    <header class="sticky top-0 z-30 h-14 px-4 border-b border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button type="button" onclick="toggleMobileDrawer()" aria-label="Open menu" class="w-9 h-9 -ml-1 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <span class="font-headline text-title-md text-light-primary font-bold">billbuddy.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative">
+          <button type="button" onclick="toggleMonthDropdown()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span id="selected-month-label">Nov 2026</span>
+            <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="month-dropdown-menu" hidden class="absolute right-0 mt-2 w-44 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-1.5 z-40 flex flex-col gap-0.5">
+            <button type="button" onclick="selectMonth(&#39;Dec 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">December 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Nov 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm bg-success-container text-on-success-container font-semibold font-label text-label-sm">November 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Oct 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">October 2026</button>
+            <button type="button" onclick="selectMonth(&#39;Sep 2026&#39;)" class="w-full text-left px-3 py-2 rounded-sm text-light-on-surface hover:bg-light-surface font-label text-label-sm">September 2026</button>
+          </div>
+        </div>
+        <div class="relative">
+          <button type="button" onclick="toggleNotifMenu()" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span id="notif-dot" class="w-2 h-2 rounded-full bg-light-secondary absolute top-2 right-2"></span>
+          </button>
+          <div id="notif-menu" hidden class="absolute right-0 mt-2 w-72 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-lg p-3 z-50 flex flex-col gap-2">
+            <div class="flex items-center justify-between pb-2 border-b border-light-surface-container">
+              <span class="font-title text-title-md text-light-on-surface">Notifications</span>
+              <button type="button" onclick="markAllRead()" class="font-label text-label-sm text-light-primary hover:underline">Mark all read</button>
+            </div>
+            <div class="flex items-start gap-2.5 p-2 rounded-sm bg-danger-container/30">
+              <span class="material-symbols-outlined text-[18px] text-danger mt-0.5">warning</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-sm text-light-on-surface">City Electric is overdue</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Overdue by 4 days · Est. $68.40</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-4 pb-24 flex flex-col gap-4 w-full">
+      <!-- Page Title & Action -->
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Budgets</h1>
+          <p class="font-body text-[12px] text-light-on-surface-variant">A gentle guide for your spending</p>
+        </div>
+        <button type="button" onclick="openBudgetModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+          <span>Set budgets</span>
+        </button>
+      </div>
+
+      <!-- Summary Cards -->
+      <section class="grid grid-cols-2 gap-3">
+        <article class="col-span-2 bg-success-container/60 border border-success-container rounded-md p-3.5 flex items-center justify-between">
+          <div>
+            <span class="font-label text-[12px] text-on-success-container block">Total monthly budget</span>
+            <span class="font-body text-[12px] text-on-success-container">A plan for your everyday essentials.</span>
+          </div>
+          <span id="total-budget-val" class="font-mono text-mono-lg font-semibold text-on-success-container tabular-nums">$2,000.00</span>
+        </article>
+
+        <article class="bg-light-surface-container border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-1">
+          <span class="font-label text-[12px] text-light-on-surface-variant">Spent so far</span>
+          <span class="font-mono text-mono-md font-semibold text-light-on-surface tabular-nums">$1,428.50</span>
+          <span id="spent-pct-text" class="font-body text-[12px] text-light-on-surface-variant">71% used</span>
+        </article>
+
+        <article class="bg-warning-container/60 border border-warning-container rounded-md p-3.5 flex flex-col gap-1">
+          <span class="font-label text-[12px] text-on-warning-container">Remaining</span>
+          <span id="remaining-budget-val" class="font-mono text-mono-md font-semibold text-on-warning-container tabular-nums">$571.50</span>
+          <span class="font-body text-[12px] text-on-warning-container">Breathing room</span>
+        </article>
+      </section>
+
+      <!-- Threshold Legend -->
+      <div class="bg-light-surface-variant/60 border border-light-outline-variant rounded-md px-3 py-2.5 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">info</span>
+        <p class="font-body text-[12px] text-light-on-surface-variant">Green: &lt;80% · Amber: 80–99% · Coral: 100%+</p>
+      </div>
+
+      <!-- Category Budget Cards -->
+      <section class="flex flex-col gap-3">
+        <!-- Housing -->
+        <article id="card-housing" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-sm bg-success-container text-on-success-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">home</span></span>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">Housing</h2>
+                <p class="font-mono text-[13px] text-light-on-surface tabular-nums">$745.00 <span id="limit-housing" class="font-body text-[12px] text-light-on-surface-variant">/ $1,000.00</span></p>
+              </div>
+            </div>
+            <button type="button" onclick="openBudgetModal(&#39;housing&#39;)" aria-label="Edit Housing limit" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-housing" class="h-full bg-success rounded-full w-[75%]"></div></div>
+          <div id="meta-housing" class="flex items-center justify-between font-body text-[12px] text-light-on-surface-variant tabular-nums"><span id="rem-housing">$255.00 remaining</span><span id="pct-housing">75%</span></div>
+        </article>
+
+        <!-- Food & groceries -->
+        <article id="card-food" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">restaurant</span></span>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">Food &amp; groceries</h2>
+                <p class="font-mono text-[13px] text-light-on-surface tabular-nums">$362.40 <span id="limit-food" class="font-body text-[12px] text-light-on-surface-variant">/ $420.00</span></p>
+              </div>
+            </div>
+            <button type="button" onclick="openBudgetModal(&#39;food&#39;)" aria-label="Edit Food &amp; groceries limit" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-food" class="h-full bg-warning rounded-full w-[86%]"></div></div>
+          <div id="meta-food" class="flex items-center justify-between font-body text-[12px] text-light-on-surface-variant tabular-nums"><span id="rem-food">$57.60 remaining</span><span id="pct-food">86%</span></div>
+        </article>
+
+        <!-- Entertainment -->
+        <article id="card-entertainment" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-sm bg-light-surface-variant text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">music_note</span></span>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">Entertainment</h2>
+                <p class="font-mono text-[13px] text-light-on-surface tabular-nums">$126.50 <span id="limit-entertainment" class="font-body text-[12px] text-light-on-surface-variant">/ $150.00</span></p>
+              </div>
+            </div>
+            <button type="button" onclick="openBudgetModal(&#39;entertainment&#39;)" aria-label="Edit Entertainment limit" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-entertainment" class="h-full bg-warning rounded-full w-[84%]"></div></div>
+          <div id="meta-entertainment" class="flex items-center justify-between font-body text-[12px] text-light-on-surface-variant tabular-nums"><span id="rem-entertainment">$23.50 remaining</span><span id="pct-entertainment">84%</span></div>
+        </article>
+
+        <!-- Transport -->
+        <article id="card-transport" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-sm bg-light-surface-container text-light-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">directions_bus</span></span>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">Transport</h2>
+                <p class="font-mono text-[13px] text-light-on-surface tabular-nums">$95.00 <span id="limit-transport" class="font-body text-[12px] text-light-on-surface-variant">/ $120.00</span></p>
+              </div>
+            </div>
+            <button type="button" onclick="openBudgetModal(&#39;transport&#39;)" aria-label="Edit Transport limit" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-transport" class="h-full bg-success rounded-full w-[79%]"></div></div>
+          <div id="meta-transport" class="flex items-center justify-between font-body text-[12px] text-light-on-surface-variant tabular-nums"><span id="rem-transport">$25.00 remaining</span><span id="pct-transport">79%</span></div>
+        </article>
+
+        <!-- Coffee & study -->
+        <article id="card-coffee" class="bg-light-surface-container-lowest border border-danger rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-sm bg-danger-container text-on-danger-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">local_cafe</span></span>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">Coffee &amp; study</h2>
+                <p class="font-mono text-[13px] text-light-on-surface tabular-nums">$88.00 <span id="limit-coffee" class="font-body text-[12px] text-light-on-surface-variant">/ $80.00</span></p>
+              </div>
+            </div>
+            <button type="button" onclick="openBudgetModal(&#39;coffee&#39;)" aria-label="Edit Coffee &amp; study limit" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-coffee" class="h-full bg-danger rounded-full w-full"></div></div>
+          <div id="meta-coffee" class="flex items-center justify-between font-body text-[12px] text-danger font-medium tabular-nums"><span id="rem-coffee">$8.00 over budget</span><span id="pct-coffee">110%</span></div>
+        </article>
+
+        <!-- Health -->
+        <article id="card-health" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-sm bg-success-container text-on-success-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">favorite</span></span>
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface">Health</h2>
+                <p class="font-mono text-[13px] text-light-on-surface tabular-nums">$68.00 <span id="limit-health" class="font-body text-[12px] text-light-on-surface-variant">/ $100.00</span></p>
+              </div>
+            </div>
+            <button type="button" onclick="openBudgetModal(&#39;health&#39;)" aria-label="Edit Health limit" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden"><div id="bar-health" class="h-full bg-success rounded-full w-[68%]"></div></div>
+          <div id="meta-health" class="flex items-center justify-between font-body text-[12px] text-light-on-surface-variant tabular-nums"><span id="rem-health">$32.00 remaining</span><span id="pct-health">68%</span></div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    
+  </div>
+
+  <!-- Slide-over Mobile Drawer -->
+  <div id="mobile-nav-drawer" hidden class="fixed inset-0 z-50 flex">
+    <div class="fixed inset-0 bg-light-on-surface/40" onclick="toggleMobileDrawer()"></div>
+    <aside class="relative w-64 max-w-[82vw] bg-light-surface-container-lowest h-full border-r border-light-outline-variant p-4 flex flex-col justify-between z-10">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-headline text-title-md text-light-primary font-bold">billbuddy.</span>
+          <button type="button" onclick="toggleMobileDrawer()" aria-label="Close menu" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <nav class="flex flex-col gap-1.5">
+          <a href="../dashboard-mobile/DashboardMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Overview</span></a>
+          <a href="../subscriptions-mobile/SubscriptionsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">autorenew</span><span>Subscriptions</span></a>
+          <a href="../bills-mobile/BillsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Bills</span></span><span class="px-1.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">1</span></a>
+          <a href="../expenses-mobile/ExpensesMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Expenses</span></a>
+          <a href="../budgets-mobile/BudgetsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-success-container text-on-success-container font-label text-label-lg font-semibold"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Budgets</span></a>
+          <a href="../categories-mobile/CategoriesMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">category</span><span>Categories</span></a>
+          <a href="../smart-import-mobile/SmartImportMobile.html" onclick="toggleMobileDrawer()" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">auto_awesome</span><span>Smart Import</span></span><span class="px-2 py-0.5 rounded-sm bg-light-surface-variant text-light-primary font-label text-label-sm">NEW</span></a>
+        </nav>
+      </div>
+      <div class="pt-3 border-t border-light-outline-variant/60">
+        <a href="../settings-mobile/SettingsMobile.html" onclick="toggleMobileDrawer()" class="flex items-center gap-3 px-2 py-2 rounded hover:bg-light-surface">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm">AM</div>
+          <div class="min-w-0 flex-1"><p class="font-label text-label-sm text-light-on-surface truncate">Alex Marin</p><p class="font-body text-body-sm text-light-on-surface-variant truncate">Profile &amp; Settings</p></div>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Set Monthly Budgets Modal -->
+  <div id="budget-modal" hidden class="fixed inset-0 bg-light-on-surface/40 flex items-center justify-center p-4 z-50">
+    <div class="w-full max-w-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4 shadow-lg">
+      <header class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-light-on-surface font-bold">Set monthly budgets</h2>
+        <button type="button" onclick="closeBudgetModal()" aria-label="Close dialog" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container inline-flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </header>
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1 p-3 rounded-md bg-success-container/30 border border-success-container">
+          <span class="font-label text-label-sm text-on-success-container">Total monthly budget (USD)</span>
+          <input id="input-total-budget" type="number" step="10" value="2000.00" class="w-full px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface">
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex flex-col gap-1"><span class="font-label text-[12px] text-light-on-surface">Housing</span><input id="input-housing" type="number" step="10" value="1000.00" class="w-full px-2.5 py-1.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-[12px] text-light-on-surface">Food</span><input id="input-food" type="number" step="10" value="420.00" class="w-full px-2.5 py-1.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-[12px] text-light-on-surface">Entertainment</span><input id="input-entertainment" type="number" step="10" value="150.00" class="w-full px-2.5 py-1.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-[12px] text-light-on-surface">Transport</span><input id="input-transport" type="number" step="10" value="120.00" class="w-full px-2.5 py-1.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-[12px] text-light-on-surface">Coffee</span><input id="input-coffee" type="number" step="5" value="80.00" class="w-full px-2.5 py-1.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md"></label>
+          <label class="flex flex-col gap-1"><span class="font-label text-[12px] text-light-on-surface">Health</span><input id="input-health" type="number" step="10" value="100.00" class="w-full px-2.5 py-1.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md"></label>
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-2">
+        <button type="button" onclick="closeBudgetModal()" class="px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="saveBudgets()" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Save budgets</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    var catSpent = { housing: 745.00, food: 362.40, entertainment: 126.50, transport: 95.00, coffee: 88.00, health: 68.00 };
+    var totalSpent = 1428.50;
+    function toggleMobileDrawer() { document.getElementById('mobile-nav-drawer').hidden = !document.getElementById('mobile-nav-drawer').hidden; }
+    function toggleNotifMenu() { document.getElementById('notif-menu').hidden = !document.getElementById('notif-menu').hidden; }
+    function markAllRead() { document.getElementById('notif-dot').hidden = true; document.getElementById('notif-menu').hidden = true; }
+    function openBudgetModal(focusKey) {
+      document.getElementById('budget-modal').hidden = false;
+      document.querySelectorAll('#budget-modal input[type="number"]').forEach(function (el) {
+        el.classList.remove('ring-2', 'ring-light-primary', 'border-light-primary');
+      });
+      if (focusKey) {
+        var inp = document.getElementById('input-' + focusKey);
+        if (inp) {
+          inp.classList.add('ring-2', 'ring-light-primary', 'border-light-primary');
+          inp.focus();
+          inp.select();
+        }
+      }
+    }
+    function closeBudgetModal() { document.getElementById('budget-modal').hidden = true; }
+    function fmtMoney(n) { return '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function saveBudgets() {
+      var totalCap = parseFloat(document.getElementById('input-total-budget').value) || 2000;
+      document.getElementById('total-budget-val').textContent = fmtMoney(totalCap);
+      document.getElementById('spent-pct-text').textContent = Math.round((totalSpent / totalCap) * 100) + '% used';
+      document.getElementById('remaining-budget-val').textContent = fmtMoney(Math.max(0, totalCap - totalSpent));
+      Object.keys(catSpent).forEach(function (key) {
+        var limit = parseFloat(document.getElementById('input-' + key).value) || 100;
+        var spent = catSpent[key];
+        var pct = Math.round((spent / limit) * 100);
+        var diff = limit - spent;
+        document.getElementById('limit-' + key).textContent = '/ ' + fmtMoney(limit);
+        document.getElementById('pct-' + key).textContent = pct + '%';
+        var bar = document.getElementById('bar-' + key);
+        var card = document.getElementById('card-' + key);
+        var meta = document.getElementById('meta-' + key);
+        var remEl = document.getElementById('rem-' + key);
+        bar.style.width = Math.min(100, pct) + '%';
+        if (pct >= 100) {
+          bar.className = 'h-full bg-danger rounded-full';
+          card.className = 'bg-light-surface-container-lowest border border-danger rounded-md p-3.5 flex flex-col gap-2.5';
+          meta.className = 'flex items-center justify-between font-body text-[12px] text-danger font-medium tabular-nums';
+          remEl.textContent = fmtMoney(Math.abs(diff)) + ' over budget';
+        } else if (pct >= 80) {
+          bar.className = 'h-full bg-warning rounded-full';
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5';
+          meta.className = 'flex items-center justify-between font-body text-[12px] text-light-on-surface-variant tabular-nums';
+          remEl.textContent = fmtMoney(diff) + ' remaining';
+        } else {
+          bar.className = 'h-full bg-success rounded-full';
+          card.className = 'bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 flex flex-col gap-2.5';
+          meta.className = 'flex items-center justify-between font-body text-[12px] text-light-on-surface-variant tabular-nums';
+          remEl.textContent = fmtMoney(diff) + ' remaining';
+        }
+      });
+      closeBudgetModal();
+      var saved = { total: totalCap };
+      Object.keys(catSpent).forEach(function (k) {
+        saved[k] = parseFloat(document.getElementById('input-' + k).value) || 100;
+      });
+      try { localStorage.setItem('billbuddy_budgets', JSON.stringify(saved)); } catch (e) {}
+    }
+    function applySyncedBudgets() {
+      try {
+        var saved = JSON.parse(localStorage.getItem('billbuddy_budgets') || '{}');
+        if (!saved || !saved.total) return;
+        document.getElementById('input-total-budget').value = saved.total;
+        Object.keys(catSpent).forEach(function (k) {
+          if (saved[k] !== undefined) document.getElementById('input-' + k).value = saved[k];
+        });
+        saveBudgets();
+      } catch (e) {}
+    }
+    applySyncedBudgets();
+    window.addEventListener('storage', applySyncedBudgets);
+    function toggleMonthDropdown() {
+      var menu = document.getElementById('month-dropdown-menu');
+      if (menu) menu.hidden = !menu.hidden;
+    }
+    function selectMonth(month) {
+      document.getElementById('selected-month-label').textContent = month;
+      document.getElementById('month-dropdown-menu').hidden = true;
+    }
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
