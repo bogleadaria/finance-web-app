@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import type { DashboardNotice } from '~~/utils/dashboard'
 const { user } = useAuth();
 const route = useRoute();
 const navOpen = ref(false);
+const notificationsOpen = useState('dashboard-notifications-open', () => false)
+const notificationItems = useState<DashboardNotice[]>('dashboard-notification-items', () => [])
 const search = ref("");
 const showSearch = ref(false);
 const links = [
@@ -87,7 +90,7 @@ function goToSearch() {
         <span></span><span></span><span></span>
       </button>
       <div class="bb-breadcrumb">
-        <strong>billbuddy.</strong>
+        <strong><span class="bb-topbar-brand-mark material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>billbuddy.</strong>
       </div>
       <div class="bb-topbar-tools">
         <div class="bb-search-wrap">
@@ -116,13 +119,25 @@ function goToSearch() {
             <p v-if="!filteredLinks.length">No matching pages</p>
           </div>
         </div>
-        <button
-          class="bb-notification"
-          aria-label="Notifications"
-          title="Notifications"
-        >
-          ♧<i />
-        </button>
+        <div class="bb-notification-wrap">
+          <button
+            class="bb-notification"
+            aria-label="Notifications"
+            title="Notifications"
+            :aria-expanded="notificationsOpen"
+            @click="notificationsOpen = !notificationsOpen"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span><i v-if="notificationItems.length" />
+          </button>
+          <div v-if="notificationsOpen" class="bb-notifications-menu" role="dialog" aria-label="Notifications">
+            <div class="bb-notifications-heading"><strong>Notifications</strong><span>{{ notificationItems.length }}</span></div>
+            <NuxtLink v-for="item in notificationItems" :key="item.id" :to="item.to" class="bb-notification-item" :class="`bb-notification-${item.tone}`" @click="notificationsOpen = false">
+              <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+              <span><strong>{{ item.title }}</strong><small>{{ item.detail }}</small></span>
+            </NuxtLink>
+            <p v-if="!notificationItems.length" class="bb-notifications-empty">You're all caught up.</p>
+          </div>
+        </div>
         <NuxtLink
           to="/settings"
           class="bb-top-avatar"

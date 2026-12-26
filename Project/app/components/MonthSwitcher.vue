@@ -11,6 +11,7 @@ const props = defineProps<{
   max: string;
   current: string;
   activeMonths?: string[];
+  compact?: boolean;
 }>();
 
 const MONTHS = [
@@ -34,6 +35,9 @@ const title = computed(() =>
     timeZone: "UTC",
   }),
 );
+const displayTitle = computed(() => props.compact
+  ? new Date(`${model.value}-01T00:00:00Z`).toLocaleString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
+  : title.value);
 const canPrev = computed(() => model.value > props.min);
 const canNext = computed(() => model.value < props.max);
 const active = computed(() => new Set(props.activeMonths ?? []));
@@ -74,7 +78,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="root"
-    class="relative flex items-center gap-2"
+    class="bb-month-switcher relative flex items-center gap-2"
     role="group"
     aria-label="Choose month"
   >
@@ -92,7 +96,10 @@ onBeforeUnmount(() => {
       aria-haspopup="dialog"
       @click="toggle"
     >
-      {{ title }} <span aria-hidden="true" class="text-white/50">▾</span>
+      <span v-if="props.compact" class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+      {{ displayTitle }}
+      <span v-if="props.compact" class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+      <span v-else aria-hidden="true" class="text-white/50">▾</span>
     </button>
     <button
       class="rounded border border-white/20 px-2.5 py-1 disabled:opacity-30"

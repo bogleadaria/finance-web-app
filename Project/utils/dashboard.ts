@@ -3,6 +3,14 @@ import { normalizeToMonthly } from './recurrence'
 
 /** Converts cents in a currency to RON. The default leaves the amount as is (everything already in RON). */
 export type ToRon = (cents: number, currency: string | undefined) => number
+export interface DashboardNotice {
+  id: string
+  title: string
+  detail: string
+  icon: string
+  tone: 'danger' | 'primary' | 'secondary'
+  to: string
+}
 const identity: ToRon = (cents) => cents
 
 /** "2026-11-10" -> "2026-11" */

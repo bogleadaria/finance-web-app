@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cashflowTrend, spendingByCategory, upcomingBills, upcomingSubscriptions, monthOf, activeSubscriptionCost, shiftMonth, browsableMonths, clampMonth } from '~~/utils/dashboard'
+import { cashflowTrend, spendingByCategory, upcomingBills, upcomingSubscriptions, monthOf, activeSubscriptionCost, shiftMonth, browsableMonths, clampMonth, type DashboardNotice } from '~~/utils/dashboard'
 import { buildMonthPlan } from '~~/utils/monthPlan'
 import { budgetProgress } from '~~/utils/budget'
 import { formatMoney } from '~~/utils/money'
@@ -44,6 +44,7 @@ const plan = computed(() => buildMonthPlan({
   bills: bills.value, subscriptions: subscriptions.value, toRon,
 }))
 const subCost = computed(() => activeSubscriptionCost(subscriptions.value, toRon))
+const monthExpenseCount = computed(() => expenses.value.filter((expense) => monthOf(expense.date) === month.value).length)
 const budgetCap = computed(() => monthlyBudgetCents.value ?? limits.value.reduce((sum, item) => sum + item.limitCents, 0))
 const budgetLeft = computed(() => Math.max(0, budgetCap.value - plan.value.spentCents))
 const budgetUsed = computed(() => budgetCap.value ? Math.min(100, Math.round(plan.value.spentCents / budgetCap.value * 100)) : 0)
@@ -52,6 +53,33 @@ const billDueCount = computed(() => bills.value.filter((b) => b.status === 'acti
 const overdueCount = computed(() => plan.value.comingItems.filter((i) => i.overdue).length)
 const upBills = computed(() => upcomingBills(bills.value, today))
 const upSubs = computed(() => upcomingSubscriptions(subscriptions.value))
+const notificationsOpen = useState('dashboard-notifications-open', () => false)
+const notificationItems = computed<DashboardNotice[]>(() => {
+  const items: DashboardNotice[] = []
+  for (const bill of upBills.value) {
+    const days = Math.round((Date.parse(`${bill.nextDueDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 864e5)
+    if (!bill.overdue && days > 7) continue
+    items.push({
+      id: `bill-${bill.id}`,
+      title: bill.overdue ? `${bill.name} is overdue` : `${bill.name} is due soon`,
+      detail: bill.overdue ? `Overdue by ${Math.abs(days)} day${Math.abs(days) === 1 ? '' : 's'} · Est. ${bill.expectedAmountCents ? money(bill.expectedAmountCents, bill.currency) : 'amount not set'}` : `Due in ${days === 0 ? 'today' : `${days} day${days === 1 ? '' : 's'}`} · Est. ${bill.expectedAmountCents ? money(bill.expectedAmountCents, bill.currency) : 'amount not set'}`,
+      icon: bill.overdue ? 'warning' : 'receipt_long',
+      tone: bill.overdue ? 'danger' : 'primary',
+      to: '/bills',
+    })
+  }
+  for (const sub of upSubs.value) {
+    const days = Math.round((Date.parse(`${sub.nextDueDate}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 864e5)
+    if (days < 0 || days > 7) continue
+    items.push({ id: `subscription-${sub.id}`, title: `${sub.name} renews soon`, detail: `Auto-pays ${sub.nextDueDate} · ${money(sub.amountCents, sub.currency)}`, icon: 'autorenew', tone: 'primary', to: '/subscriptions' })
+  }
+  if (pendingDetected.value.length) {
+    items.push({ id: 'detected-imports', title: `${pendingDetected.value.length} subscription${pendingDetected.value.length === 1 ? '' : 's'} detected`, detail: 'Ready to review in Smart Import', icon: 'auto_awesome', tone: 'secondary', to: '/import/review' })
+  }
+  return items.slice(0, 5)
+})
+const sharedNotifications = useState<DashboardNotice[]>('dashboard-notification-items', () => [])
+watch(notificationItems, (items) => { sharedNotifications.value = items }, { immediate: true })
 
 // A budget on its own is enough: the dashboard then shows the full budget with nothing spent yet
 const hasAnyData = computed(() => !!(monthlyBudgetCents.value || expenses.value.length || income.value.length || subscriptions.value.length || bills.value.length))
@@ -87,7 +115,13 @@ const donut = computed(() => {
   }).join(', ')})`
 })
 const trend = computed(() => cashflowTrend(expenses.value, income.value, month.value, 6))
-const trendMax = computed(() => Math.max(1, ...trend.value.flatMap((t) => [t.inCents, t.outCents])))
+const trendMax = computed(() => Math.max(1, ...trend.value.map((t) => t.outCents)))
+const trendChange = computed(() => {
+  const current = trend.value.at(-1)?.outCents ?? 0
+  const previous = trend.value.at(-2)?.outCents ?? 0
+  if (!previous) return null
+  return Math.round((current - previous) / previous * 1000) / 10
+})
 
 const limitAlerts = computed(() => {
   const spentBy = new Map(categoryTotals.value.map((c) => [c.categoryId, c.cents]))
@@ -119,6 +153,37 @@ async function confirmPaid(cents: number, date: string, currency: string) {
 <template>
   <div>
     <AppNav />
+    <header class="bb-dashboard-topbar">
+      <h1>Good to see you, {{ firstName }}.</h1>
+      <div class="bb-heading-actions">
+        <div class="bb-quick-add">
+          <button class="bb-primary-button" :aria-expanded="showQuickAdd" @click="showQuickAdd = !showQuickAdd">
+            <span class="material-symbols-outlined" aria-hidden="true">add</span> Quick add
+            <span class="material-symbols-outlined bb-quick-chevron" aria-hidden="true">expand_more</span>
+          </button>
+          <div v-if="showQuickAdd" class="bb-quick-menu">
+            <button @click="showAdd = true; showQuickAdd = false"><span class="material-symbols-outlined">shopping_bag</span>Add expense</button>
+            <NuxtLink to="/income" @click="showQuickAdd = false"><span class="material-symbols-outlined">payments</span>Add income</NuxtLink>
+            <NuxtLink to="/bills" @click="showQuickAdd = false"><span class="material-symbols-outlined">receipt_long</span>Add a bill</NuxtLink>
+            <NuxtLink to="/subscriptions" @click="showQuickAdd = false"><span class="material-symbols-outlined">autorenew</span>Add subscription</NuxtLink>
+          </div>
+        </div>
+        <div class="bb-dashboard-month"><MonthSwitcher v-model="month" :current="currentMonth" :min="range.min" :max="range.max" :active-months="activeMonths" /></div>
+        <div class="bb-dashboard-notification-wrap">
+          <button class="bb-dashboard-notification" type="button" aria-label="Notifications" title="Notifications" :aria-expanded="notificationsOpen" @click="notificationsOpen = !notificationsOpen">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span><i v-if="notificationItems.length" />
+          </button>
+          <div v-if="notificationsOpen" class="bb-notifications-menu" role="dialog" aria-label="Notifications">
+            <div class="bb-notifications-heading"><strong>Notifications</strong><span>{{ notificationItems.length }}</span></div>
+            <NuxtLink v-for="item in notificationItems" :key="item.id" :to="item.to" class="bb-notification-item" :class="`bb-notification-${item.tone}`" @click="notificationsOpen = false">
+              <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+              <span><strong>{{ item.title }}</strong><small>{{ item.detail }}</small></span>
+            </NuxtLink>
+            <p v-if="!notificationItems.length" class="bb-notifications-empty">You're all caught up.</p>
+          </div>
+        </div>
+      </div>
+    </header>
     <main class="bb-dashboard space-y-6">
       <p v-if="autoPayRun?.paymentsCreated" class="text-sm text-green-400" role="status">
         {{ autoPayRun.paymentsCreated }} subscription payment{{ autoPayRun.paymentsCreated === 1 ? ' was' : 's were' }} recorded automatically.
@@ -133,25 +198,25 @@ async function confirmPaid(cents: number, date: string, currency: string) {
       <p v-if="loading" class="text-white/60">Loading your month...</p>
 
       <template v-else>
-        <div class="bb-page-heading">
-          <div>
-            <h1>Good to see you, {{ firstName }}.</h1>
-          </div>
-          <div class="bb-heading-actions">
-            <div class="bb-quick-add">
-              <button class="bb-primary-button" :aria-expanded="showQuickAdd" @click="showQuickAdd = !showQuickAdd">＋ Quick add <span>⌄</span></button>
-              <div v-if="showQuickAdd" class="bb-quick-menu">
-                <button @click="showAdd = true; showQuickAdd = false">Add expense</button>
-                <NuxtLink to="/income" @click="showQuickAdd = false">Add income</NuxtLink>
-                <NuxtLink to="/bills" @click="showQuickAdd = false">Add a bill</NuxtLink>
-                <NuxtLink to="/subscriptions" @click="showQuickAdd = false">Add subscription</NuxtLink>
-              </div>
+        <div class="bb-dashboard-mobile-heading">
+          <h1>Good to see you, {{ firstName }}.</h1>
+          <div class="bb-quick-add">
+            <button class="bb-primary-button" :aria-expanded="showQuickAdd" @click="showQuickAdd = !showQuickAdd">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span> Quick add
+            </button>
+            <div v-if="showQuickAdd" class="bb-quick-menu">
+              <button @click="showAdd = true; showQuickAdd = false">Add expense</button>
+              <NuxtLink to="/income" @click="showQuickAdd = false">Add income</NuxtLink>
+              <NuxtLink to="/bills" @click="showQuickAdd = false">Add a bill</NuxtLink>
+              <NuxtLink to="/subscriptions" @click="showQuickAdd = false">Add subscription</NuxtLink>
             </div>
-            <MonthSwitcher v-model="month" :current="currentMonth" :min="range.min" :max="range.max" :active-months="activeMonths" />
+          </div>
+          <div class="bb-dashboard-mobile-month">
+            <MonthSwitcher v-model="month" :current="currentMonth" :min="range.min" :max="range.max" :active-months="activeMonths" compact />
           </div>
         </div>
 
-        <NuxtLink v-if="pendingDetected.length" to="/import/review" class="bb-detected-banner"><span class="bb-banner-icon">✧</span><span><strong>A few subscriptions might be hiding in plain sight.</strong><small>We found {{ pendingDetected.length }} recurring payments. Take a quick look and make them official.</small></span><b>Review subscriptions&nbsp; ↗</b></NuxtLink>
+        <NuxtLink v-if="pendingDetected.length" to="/import/review" class="bb-detected-banner"><span class="bb-banner-icon material-symbols-outlined" aria-hidden="true">auto_awesome</span><span><strong>{{ pendingDetected.length }} recurring subscription{{ pendingDetected.length === 1 ? '' : 's' }} detected</strong><small>We found recurring payments in your statement. Review them and make them official.</small></span><b>Review detected</b></NuxtLink>
 
         <div v-if="!hasAnyData" class="bb-empty-card">
           <span class="bb-empty-icon">✦</span><h2>Let's get your money in one place</h2>
@@ -163,24 +228,22 @@ async function confirmPaid(cents: number, date: string, currency: string) {
           <p v-if="monthIsEmpty && latestActivity && latestActivity !== month" class="bb-info-note">Nothing recorded in this month. Your latest activity is in <button @click="month = latestActivity">{{ new Date(`${latestActivity}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }}</button>.</p>
 
           <section class="bb-stat-grid" aria-label="Monthly summary">
-            <NuxtLink to="/expenses" class="bb-stat-card"><span class="bb-stat-icon bb-stat-mint">▣</span><p>Spent this month</p><strong>{{ money(plan.spentCents) }}</strong><small><span class="bb-positive">↙</span> {{ plan.incomeCents ? `${Math.round(plan.spentCents / plan.incomeCents * 100)}%` : 'Looking steady' }} of money in</small></NuxtLink>
-            <NuxtLink to="/budget" class="bb-stat-card"><span class="bb-stat-icon bb-stat-lavender">♧</span><p>Budget remaining</p><strong>{{ money(budgetLeft) }}</strong><small><span class="bb-progress-track"><i :style="{ width: `${budgetUsed}%` }" /></span> {{ budgetUsed }}% of {{ money(budgetCap) }} used</small></NuxtLink>
-            <NuxtLink to="/subscriptions" class="bb-stat-card"><span class="bb-stat-icon bb-stat-peach">↻</span><p>Subscriptions</p><strong>{{ money(subCost.monthlyCents) }}<em> / mo</em></strong><small>{{ subCost.count }} active <span class="bb-dot">·</span> {{ money(subCost.yearlyCents) }} / year</small></NuxtLink>
-            <NuxtLink to="/bills" class="bb-stat-card"><span class="bb-stat-icon bb-stat-blue">▤</span><p>Bills this month</p><strong>{{ money(plan.spentBySource.bill + plan.comingBillsCents) }}</strong><small><span class="bb-dot">●</span> {{ billPaidCount }} paid <span class="bb-dot">·</span> {{ billDueCount }} still due</small></NuxtLink>
+            <NuxtLink to="/expenses" class="bb-stat-card"><span class="bb-stat-icon bb-stat-mint material-symbols-outlined" aria-hidden="true">payments</span><p>Spending this month</p><strong>{{ money(plan.spentCents) }}</strong><small>Across {{ monthExpenseCount }} expenses</small></NuxtLink>
+            <NuxtLink to="/budget" class="bb-stat-card"><span class="bb-stat-icon bb-stat-lavender material-symbols-outlined" aria-hidden="true">savings</span><p>Remaining budget</p><strong>{{ money(budgetLeft) }}</strong><small>{{ budgetUsed }}% of {{ money(budgetCap) }} limit used</small></NuxtLink>
+            <NuxtLink to="/subscriptions" class="bb-stat-card"><span class="bb-stat-icon bb-stat-peach material-symbols-outlined" aria-hidden="true">autorenew</span><p>Active subscriptions</p><strong>{{ money(subCost.monthlyCents) }}<em>/mo</em></strong><small>{{ money(subCost.yearlyCents) }}/yr · {{ subCost.count }} active</small></NuxtLink>
+            <NuxtLink to="/bills" class="bb-stat-card"><span class="bb-stat-icon bb-stat-blue material-symbols-outlined" aria-hidden="true">receipt_long</span><p>Bills this month</p><strong>{{ money(plan.spentBySource.bill + plan.comingBillsCents) }}</strong><small>Paid so far · {{ money(plan.comingBillsCents) }} still due</small></NuxtLink>
           </section>
 
           <section class="bb-overview-grid">
             <article class="bb-panel bb-chart-panel">
-              <div class="bb-panel-heading"><div><h2>Spending over time</h2><p>A little perspective on your monthly spending.</p></div><span class="bb-chart-legend"><i /> Total spending</span></div>
-              <div class="bb-chart-total"><strong>{{ money(plan.spentCents) }}</strong><span>↗ Looking good this month</span></div>
+              <div class="bb-panel-heading"><div><h2>Monthly spending trend</h2><p>Last 6 months compared to {{ money(budgetCap) }} budget</p></div><span class="bb-trend-change">{{ trendChange === null ? '—' : `${trendChange > 0 ? '+' : ''}${trendChange}%` }}<small v-if="trend.length > 1">vs {{ monthLabel(trend[trend.length - 2]!.month) }}</small></span></div>
               <div class="bb-bar-chart" role="img" :aria-label="`Spending by month for ${trend.map(t => `${monthLabel(t.month)} ${money(t.outCents)}`).join(', ')}`">
-                <div class="bb-chart-gridlines"><span>{{ money(trendMax) }}</span><span>{{ money(Math.round(trendMax * .75)) }}</span><span>{{ money(Math.round(trendMax * .5)) }}</span><span>{{ money(Math.round(trendMax * .25)) }}</span><span>€0</span></div>
                 <div v-for="t in trend" :key="t.month" class="bb-bar-column"><button :disabled="t.month < range.min" :aria-label="`${monthLabel(t.month)} ${money(t.outCents)}. Show month`" :class="{ 'bb-bar-current': t.month === month }" :style="{ height: `${Math.max(4, t.outCents / trendMax * 100)}%` }" @click="month = t.month" /><small>{{ monthLabel(t.month) }}</small></div>
               </div>
             </article>
 
             <article class="bb-panel bb-category-panel">
-              <div class="bb-panel-heading"><div><h2>Where your money goes</h2><p>Every little bit has its place.</p></div><span class="bb-period-label">{{ new Date(`${month}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' }) }}</span></div>
+              <div class="bb-panel-heading"><div><h2>Spending by category</h2><p>{{ new Date(`${month}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }} breakdown</p></div></div>
               <div class="bb-donut-layout">
                 <div v-if="categoryTotals.length" class="bb-donut" :style="{ background: donut }" role="img" :aria-label="`Spent by category: ${categoryTotals.map(c => c.name + ' ' + money(c.cents)).join(', ')}`"><div><strong>{{ money(plan.spentCents) }}</strong><small>Total spent</small></div></div>
                 <div v-else class="bb-donut bb-donut-empty"><div><strong>{{ money(0) }}</strong><small>Total spent</small></div></div>
@@ -191,16 +254,16 @@ async function confirmPaid(cents: number, date: string, currency: string) {
 
           <section class="bb-lower-grid">
             <article class="bb-panel">
-              <div class="bb-panel-heading"><div><h2>Upcoming bills</h2><p>A quick check-in before the due date.</p></div><NuxtLink to="/bills" class="bb-text-link">View all ↗</NuxtLink></div>
+              <div class="bb-panel-heading"><div><h2>Upcoming bills</h2><p>Paid manually · Overdue items highlighted</p></div><NuxtLink to="/bills" class="bb-text-link">View all</NuxtLink></div>
               <div v-if="overdueCount" class="bb-overdue-note">{{ overdueCount }} bill{{ overdueCount === 1 ? '' : 's' }} need{{ overdueCount === 1 ? 's' : '' }} a little attention. Let’s get it sorted.</div>
               <p v-if="!upBills.length" class="bb-muted-row">No active bills.</p>
-              <ul class="bb-upcoming-list"><li v-for="b in upBills.slice(0, 4)" :key="b.id" :class="{ 'bb-overdue-row': b.overdue }"><span class="bb-row-symbol">{{ b.overdue ? 'ϟ' : '⌂' }}</span><span class="bb-row-copy"><strong>{{ b.name }}</strong><small :class="{ 'bb-overdue-text': b.overdue }">{{ b.overdue ? 'Overdue' : 'Due' }} · {{ b.nextDueDate.slice(8, 10) }} {{ new Date(`${b.nextDueDate}T00:00:00Z`).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' }) }}</small></span><strong class="bb-row-amount">{{ b.expectedAmountCents ? money(b.expectedAmountCents, b.currency) : '—' }}</strong><button class="bb-pay-button" @click="toPay = b">Mark as paid</button></li></ul>
+              <ul class="bb-upcoming-list"><li v-for="b in upBills.slice(0, 4)" :key="b.id" :class="{ 'bb-overdue-row': b.overdue }"><span class="bb-row-symbol material-symbols-outlined" aria-hidden="true">{{ b.overdue ? 'bolt' : 'wifi' }}</span><span class="bb-row-copy"><strong>{{ b.name }}</strong><small :class="{ 'bb-overdue-text': b.overdue }">{{ b.overdue ? 'Overdue' : 'Due' }} · {{ b.nextDueDate.slice(8, 10) }} {{ new Date(`${b.nextDueDate}T00:00:00Z`).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' }) }}</small></span><strong class="bb-row-amount">{{ b.expectedAmountCents ? money(b.expectedAmountCents, b.currency) : '—' }}</strong><button class="bb-pay-button" @click="toPay = b">Mark as paid</button></li></ul>
               <p class="bb-panel-footnote">Bills are marked as paid by you.</p>
             </article>
             <article class="bb-panel">
-              <div class="bb-panel-heading"><div><h2>Upcoming subscriptions</h2><p>Your regulars, right on schedule.</p></div><NuxtLink to="/subscriptions" class="bb-text-link">View all ↗</NuxtLink></div>
+              <div class="bb-panel-heading"><div><h2>Upcoming subscriptions</h2><p>Charged automatically on due date</p></div><NuxtLink to="/subscriptions" class="bb-text-link">View all</NuxtLink></div>
               <p v-if="!upSubs.length" class="bb-muted-row">No active subscriptions.</p>
-              <ul class="bb-upcoming-list"><li v-for="s in upSubs.slice(0, 4)" :key="s.id"><span class="bb-row-symbol bb-sub-symbol">≋</span><span class="bb-row-copy"><strong>{{ s.name }}</strong><small>{{ s.nextDueDate.slice(8, 10) }} {{ new Date(`${s.nextDueDate}T00:00:00Z`).toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' }) }} · {{ s.cycle }}</small></span><strong class="bb-row-amount">{{ money(s.amountCents, s.currency) }}</strong><span class="bb-auto-label">Auto-recorded</span></li></ul>
+              <ul class="bb-upcoming-list"><li v-for="s in upSubs.slice(0, 4)" :key="s.id"><span class="bb-row-symbol bb-sub-symbol material-symbols-outlined" aria-hidden="true">music_note</span><span class="bb-row-copy"><strong>{{ s.name }}</strong><small>Auto-pays {{ new Date(`${s.nextDueDate}T00:00:00Z`).toLocaleString('en-GB', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) }}</small></span><strong class="bb-row-amount">{{ money(s.amountCents, s.currency) }}</strong></li></ul>
               <p class="bb-panel-footnote">Payments are recorded automatically on the due date.</p>
             </article>
           </section>
