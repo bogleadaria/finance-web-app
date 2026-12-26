@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block");
 
 @tailwind base;
 @tailwind components;
@@ -1413,9 +1414,14 @@ body:has(.bb-app-nav) main:not(.bb-dashboard) { max-width: 1200px !important; }
 .bb-sidebar { padding: 24px 24px 16px; }
 .bb-brand { gap: 9px; padding: 0 8px 32px; }
 .bb-brand-mark { width: 36px; height: 36px; border-radius: 10px; }
+.material-symbols-outlined { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20; }
+.bb-brand-mark .material-symbols-outlined { color: #fff; font-size: 20px; }
 .bb-brand strong { color: #005541; font: 700 20px/1 var(--font-display); letter-spacing: -.04em; }
 .bb-nav-links { gap: 2px; }
 .bb-nav-link { min-height: 40px; font-size: 14px; }
+.bb-nav-icon { width: 20px; font-size: 20px; }
+.bb-nav-separated { position: relative; margin-top: 14px; }
+.bb-nav-separated::before { position: absolute; top: -9px; right: 0; left: 0; border-top: 1px solid #bec9c3; content: ""; }
 .bb-nav-active, .bb-nav-active:hover { background: #d3f4e2; color: #0b3d26; }
 .bb-account { padding: 14px 0 2px; }
 .bb-account-copy strong { font-size: 12px; }

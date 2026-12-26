@@ -39,7 +39,9 @@ export default defineNuxtConfig({
             "Keep track of your spending, bills, subscriptions and budgets with BillBuddy.",
         },
       ],
-      link: [],
+      link: [
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=2" },
+      ],
     },
   },
 

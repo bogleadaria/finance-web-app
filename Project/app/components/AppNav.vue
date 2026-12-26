@@ -5,13 +5,13 @@ const navOpen = ref(false);
 const search = ref("");
 const showSearch = ref(false);
 const links = [
-  { label: "Overview", to: "/", icon: "▦" },
-  { label: "Subscriptions", to: "/subscriptions", icon: "↻" },
-  { label: "Bills", to: "/bills", icon: "▤" },
-  { label: "Expenses", to: "/expenses", icon: "▣" },
-  { label: "Budgets", to: "/budget", icon: "▮" },
-  { label: "Categories", to: "/categories", icon: "♧" },
-  { label: "Smart Import", to: "/import", icon: "✳", badge: "NEW" },
+  { label: "Overview", to: "/", icon: "dashboard" },
+  { label: "Subscriptions", to: "/subscriptions", icon: "autorenew" },
+  { label: "Bills", to: "/bills", icon: "receipt_long" },
+  { label: "Expenses", to: "/expenses", icon: "account_balance_wallet" },
+  { label: "Budgets", to: "/budget", icon: "bar_chart" },
+  { label: "Categories", to: "/categories", icon: "category" },
+  { label: "Smart Import", to: "/import", icon: "auto_awesome", badge: "NEW", separatorBefore: true },
 ];
 const filteredLinks = computed(() =>
   links.filter((item) =>
@@ -45,7 +45,7 @@ function goToSearch() {
     />
     <aside class="bb-sidebar" :class="{ 'bb-sidebar-open': navOpen }">
       <NuxtLink to="/" class="bb-brand" @click="navOpen = false">
-        <span class="bb-brand-mark">b.</span>
+        <span class="bb-brand-mark"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span></span>
         <span><strong>billbuddy.</strong></span>
       </NuxtLink>
       <nav aria-label="Main navigation" class="bb-nav-links">
@@ -58,10 +58,11 @@ function goToSearch() {
             'bb-nav-active':
               route.path === item.to ||
               (item.to === '/import' && route.path.startsWith('/import')),
+            'bb-nav-separated': item.separatorBefore,
           }"
           @click="navOpen = false"
         >
-          <span class="bb-nav-icon" aria-hidden="true">{{ item.icon }}</span
+          <span class="bb-nav-icon material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span
           ><span>{{ item.label }}</span
           ><span v-if="item.badge" class="bb-badge">{{ item.badge }}</span>
           <span v-if="item.to === '/bills'" class="bb-count">1</span>
@@ -73,7 +74,7 @@ function goToSearch() {
         ><span class="bb-account-copy"
           ><strong>{{ user?.displayName || "Your account" }}</strong
           ><small>Profile &amp; Settings</small></span
-        ><span class="bb-chevron">⚙</span>
+        ><span class="bb-chevron material-symbols-outlined" aria-hidden="true">settings</span>
       </NuxtLink>
     </aside>
 
