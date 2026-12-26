@@ -1,25 +1,25 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --page: #f3f5f6;
+  --page: #f5f8f6;
   --surface: #ffffff;
   --ink: #17231e;
   --muted: #788680;
-  --line: #e1e7e4;
-  --green: #006246;
-  --green-dark: #074c39;
-  --green-soft: #dff3e8;
-  --mint: #dcefe4;
-  --lavender: #f0edfc;
-  --peach: #fbefe4;
+  --line: #bec9c3;
+  --green: #005541;
+  --green-dark: #003f31;
+  --green-soft: #d3f4e2;
+  --mint: #dae5df;
+  --lavender: #e9eee9;
+  --peach: #fbe9df;
   --blue-soft: #e7f2fa;
   --red: #b94a45;
-  --font-display: "Manrope", "DM Sans", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 }
 
 html {
@@ -65,8 +65,8 @@ a {
 body:has(.bb-app-nav) main {
   width: auto !important;
   max-width: none !important;
-  margin: 0 0 0 252px !important;
-  padding: 32px clamp(24px, 4vw, 56px) 48px !important;
+  margin: 0 0 0 240px !important;
+  padding: 32px clamp(24px, 2.5vw, 40px) 48px !important;
   color: var(--ink);
 }
 body:has(.bb-app-nav) main:not(.bb-dashboard) {
@@ -204,10 +204,10 @@ body:has(.bb-app-nav) main .tabular-nums {
   position: fixed;
   z-index: 40;
   inset: 0 auto 0 0;
-  width: 252px;
+  width: 240px;
   display: flex;
   flex-direction: column;
-  padding: 22px 15px 16px;
+  padding: 24px 24px 16px;
   background: #fff;
   border-right: 1px solid var(--line);
   color: var(--ink);
@@ -290,15 +290,15 @@ body:has(.bb-app-nav) main .tabular-nums {
 }
 .bb-nav-links {
   display: grid;
-  gap: 4px;
+  gap: 2px;
 }
 .bb-nav-link {
   display: flex;
-  min-height: 39px;
+  min-height: 40px;
   align-items: center;
   gap: 11px;
-  padding: 0 10px;
-  border-radius: 10px;
+  padding: 0 12px;
+  border-radius: 8px;
   color: #647169;
   font-size: 12px;
   text-decoration: none;
@@ -545,7 +545,7 @@ body:has(.bb-app-nav) main .tabular-nums {
 }
 
 .bb-dashboard {
-  max-width: 1440px !important;
+  max-width: 1200px !important;
 }
 .bb-page-heading {
   display: flex;
@@ -690,16 +690,16 @@ body:has(.bb-app-nav) main .tabular-nums {
 .bb-panel,
 .bb-empty-card {
   border: 1px solid var(--line);
-  border-radius: 17px;
+  border-radius: 12px;
   background: var(--surface);
   box-shadow: 0 2px 6px #24372d05;
 }
 .bb-stat-card {
   position: relative;
   display: flex;
-  min-height: 140px;
+  min-height: 136px;
   flex-direction: column;
-  padding: 17px 17px 14px;
+  padding: 20px 24px 16px;
   text-decoration: none;
   transition:
     transform 0.18s ease,
@@ -795,7 +795,7 @@ body:has(.bb-app-nav) main .tabular-nums {
 }
 .bb-panel {
   min-width: 0;
-  padding: 19px;
+  padding: 24px;
 }
 .bb-panel-heading {
   display: flex;
@@ -1405,4 +1405,60 @@ body:has(.bb-app-nav) main .tabular-nums {
   .bb-page-stats .bb-stat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .bb-content-page .bb-page-heading > .bb-primary-button { width: 100%; justify-content: center; }
   .bb-expense-table { min-width: 700px; }
+}
+
+/* Final BillBuddy design-system alignment. */
+body:has(.bb-app-nav) { background: #f5f8f6; }
+body:has(.bb-app-nav) main:not(.bb-dashboard) { max-width: 1200px !important; }
+.bb-sidebar { padding: 24px 24px 16px; }
+.bb-brand { gap: 9px; padding: 0 8px 32px; }
+.bb-brand-mark { width: 36px; height: 36px; border-radius: 10px; }
+.bb-brand strong { color: #005541; font: 700 20px/1 var(--font-display); letter-spacing: -.04em; }
+.bb-nav-links { gap: 2px; }
+.bb-nav-link { min-height: 40px; font-size: 14px; }
+.bb-nav-active, .bb-nav-active:hover { background: #d3f4e2; color: #0b3d26; }
+.bb-account { padding: 14px 0 2px; }
+.bb-account-copy strong { font-size: 12px; }
+.bb-account-copy small { font-size: 10px; }
+.bb-page-heading h1 { font-size: 28px !important; line-height: 1.2 !important; letter-spacing: -.035em; }
+.bb-subtitle { font-size: 13px; }
+.bb-stat-card, .bb-panel, .bb-empty-card, .bb-data-panel, .bb-filter-panel { border-radius: 12px; box-shadow: none; }
+.bb-stat-card { min-height: 136px; padding: 20px 24px 16px; }
+.bb-stat-card p { color: #3f4944; font-size: 12px; }
+.bb-stat-card > strong, .bb-chart-total strong, .bb-donut strong { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+.bb-stat-card > strong { font-size: clamp(18px, 1.7vw, 25px); font-weight: 600; }
+.bb-stat-card > small { font-size: 10px; }
+.bb-stat-icon { width: auto; height: auto; top: 20px; right: 20px; border-radius: 0; background: transparent; font-size: 16px; }
+.bb-panel { padding: 24px; }
+.bb-panel-heading h2 { font-size: 16px !important; letter-spacing: -.02em; }
+.bb-panel-heading p { font-size: 11px; }
+.bb-data-panel { padding: 24px 24px 6px; }
+.bb-data-table th { font-size: 10px; }
+.bb-data-table td { font-size: 12px; }
+.bb-data-table td strong { font-size: 13px; }
+.bb-data-table .bb-table-amount { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.bb-row-copy strong, .bb-row-amount { font-size: 12px; }
+.bb-row-copy small { font-size: 10px; }
+.bb-pay-button, .bb-auto-label { font-size: 10px; }
+.bb-overview-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); }
+.bb-overview-grid > .bb-category-panel { order: 0; }
+.bb-overview-grid > .bb-chart-panel { order: 1; }
+.bb-overview-grid .bb-bar-chart { height: 170px; }
+.bb-chart-total strong { font-size: 22px; }
+.bb-budget-list li > div, .bb-budget-list li > div strong { font-size: 11px; }
+.bb-primary-button, .bb-secondary-button { min-height: 40px; border-radius: 9px; font-size: 12px; }
+.bb-badge { background: #dae5df; color: #005541; font-size: 9px; }
+.bb-count { background: #fde7b0; color: #4a2e00; }
+@media (max-width: 900px) {
+  .bb-sidebar { width: 240px; padding: 24px; }
+  .bb-overview-grid { grid-template-columns: 1fr; }
+  .bb-overview-grid > .bb-category-panel, .bb-overview-grid > .bb-chart-panel { order: initial; }
+}
+@media (max-width: 560px) {
+  .bb-stat-card { min-height: 110px; padding: 14px; }
+  .bb-stat-card p { margin-bottom: 10px; font-size: 11px; }
+  .bb-stat-card > strong { font-size: 17px; }
+  .bb-stat-card > small { font-size: 9px; }
+  .bb-panel { padding: 16px; }
+  .bb-page-heading h1 { font-size: 23px !important; }
 }

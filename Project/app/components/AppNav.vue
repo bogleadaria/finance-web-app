@@ -5,14 +5,13 @@ const navOpen = ref(false);
 const search = ref("");
 const showSearch = ref(false);
 const links = [
-  { label: "Overview", to: "/", icon: "⌂" },
+  { label: "Overview", to: "/", icon: "▦" },
   { label: "Subscriptions", to: "/subscriptions", icon: "↻" },
   { label: "Bills", to: "/bills", icon: "▤" },
-  { label: "Expenses", to: "/expenses", icon: "↗" },
-  { label: "Budgets", to: "/budget", icon: "◷" },
-  { label: "Categories", to: "/categories", icon: "◉" },
+  { label: "Expenses", to: "/expenses", icon: "▣" },
+  { label: "Budgets", to: "/budget", icon: "▮" },
+  { label: "Categories", to: "/categories", icon: "♧" },
   { label: "Smart Import", to: "/import", icon: "✳", badge: "NEW" },
-  { label: "Income", to: "/income", icon: "＋" },
 ];
 const filteredLinks = computed(() =>
   links.filter((item) =>
@@ -47,16 +46,8 @@ function goToSearch() {
     <aside class="bb-sidebar" :class="{ 'bb-sidebar-open': navOpen }">
       <NuxtLink to="/" class="bb-brand" @click="navOpen = false">
         <span class="bb-brand-mark">b.</span>
-        <span><strong>billbuddy</strong><small>PERSONAL FINANCE</small></span>
+        <span><strong>billbuddy.</strong></span>
       </NuxtLink>
-      <div class="bb-workspace">
-        <span class="bb-avatar">{{ initials.slice(0, 1) }}</span
-        ><span
-          ><strong>Personal workspace</strong
-          ><small>Let’s make money simple</small></span
-        ><span class="bb-chevron">⌄</span>
-      </div>
-      <p class="bb-nav-label">WORKSPACE</p>
       <nav aria-label="Main navigation" class="bb-nav-links">
         <NuxtLink
           v-for="item in links"
@@ -77,20 +68,12 @@ function goToSearch() {
         </NuxtLink>
       </nav>
       <div class="bb-sidebar-spacer" />
-      <section class="bb-peace-card">
-        <span class="bb-peace-spark">✦</span>
-        <strong>Small steps.<br />Big peace of mind.</strong>
-        <p>Your future self will thank you for keeping track.</p>
-        <NuxtLink to="/budget" @click="navOpen = false"
-          >Check your budgets <span>↗</span></NuxtLink
-        >
-      </section>
       <NuxtLink to="/settings" class="bb-account" @click="navOpen = false">
         <span class="bb-avatar bb-account-avatar">{{ initials }}</span
         ><span class="bb-account-copy"
           ><strong>{{ user?.displayName || "Your account" }}</strong
-          ><small>Personal account</small></span
-        ><span class="bb-chevron">···</span>
+          ><small>Profile &amp; Settings</small></span
+        ><span class="bb-chevron">⚙</span>
       </NuxtLink>
     </aside>
 
