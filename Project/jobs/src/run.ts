@@ -11,7 +11,7 @@ import { sendDueReminders, sendPendingWelcomeEmails } from '../../utils/notifyJo
 /**
  * The daily jobs, for projects on the free Firebase plan (no Cloud Functions). Runs on GitHub Actions.
  * Needs a service account: FIREBASE_SERVICE_ACCOUNT (the JSON) or FIREBASE_SERVICE_ACCOUNT_FILE (a path).
- * Optional: RESEND_API_KEY, MAIL_FROM, APP_URL (without a key, emails are only stored in the in-app outbox).
+ * Optional: GMAIL_USER + GMAIL_APP_PASSWORD (or RESEND_API_KEY), MAIL_FROM, APP_URL (without a key, emails are only stored in the in-app outbox).
  * Every step is safe to repeat, so the workflow can run as often as needed.
  */
 async function main() {

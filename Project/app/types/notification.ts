@@ -18,7 +18,7 @@ export interface EmailLog {
   html: string;
   /** 'sent' = delivered to the provider, 'outbox' = no provider configured (development), 'failed' = provider error. */
   status: "sent" | "outbox" | "failed";
-  provider: "resend" | "outbox";
+  provider: "resend" | "gmail" | "outbox";
   providerId?: string;
   error?: string;
   createdAt: IsoDateTime;

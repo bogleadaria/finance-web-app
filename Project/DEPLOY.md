@@ -39,7 +39,9 @@ app, and the emails.
    Keep the downloaded file private, never commit it.
 2. **GitHub repository → Settings → Secrets and variables → Actions:**
    - Secret `FIREBASE_SERVICE_ACCOUNT`: paste the whole JSON file.
-   - Secret `RESEND_API_KEY` (optional): from resend.com. Without it, emails are only saved in the app (Settings → "Emails we sent you").
+   - Variable `GMAIL_USER` (optional): `contact.billbuddy1@gmail.com`.
+   - Secret `GMAIL_APP_PASSWORD` (optional): a Google app password for that account (https://myaccount.google.com/apppasswords, needs 2-Step Verification). When both Gmail settings are set, emails are sent through Gmail.
+   - Secret `RESEND_API_KEY` (optional, only used when the Gmail settings are empty): from resend.com. Without it, emails are only saved in the app (Settings → "Emails we sent you").
    - Variable `APP_URL` (optional): `https://YOUR-PROJECT.web.app`, used in the email links.
    - Variable `MAIL_FROM` (optional): the sender. Resend's `onboarding@resend.dev` only delivers to your own address until you verify a domain.
 3. **Push the workflow to GitHub.** `.github/workflows/daily-jobs.yml` and the `Project/jobs/` folder must be committed and pushed

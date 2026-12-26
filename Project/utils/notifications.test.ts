@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { dueReminders, notificationId, reminderHorizon } from "./reminders";
 import { escapeHtml, reminderEmail, welcomeEmail } from "./emailTemplates";
-import { mailerFromEnv, outboxMailer, resendMailer } from "./mailer";
+import { gmailMailer, mailerFromEnv, outboxMailer, resendMailer } from "./mailer";
 import type { Bill, Subscription } from "../app/types";
 
 const bill = (
@@ -148,6 +148,28 @@ describe("mailer", () => {
   it("uses the outbox without an API key", () => {
     expect(mailerFromEnv({})).toBe(outboxMailer);
     expect(mailerFromEnv({ RESEND_API_KEY: "  " })).toBe(outboxMailer);
+  });
+  it("uses Gmail when the Gmail settings are present, even if a Resend key exists", () => {
+    const m = mailerFromEnv({
+      GMAIL_USER: "a@gmail.com",
+      GMAIL_APP_PASSWORD: "abcd efgh ijkl mnop",
+      RESEND_API_KEY: "re_1",
+    });
+    expect(m.provider).toBe("gmail");
+  });
+  it("sends through the Gmail transport with the sender and content", async () => {
+    const sendMail = vi.fn().mockResolvedValue({ messageId: "<m1>" });
+    const r = await gmailMailer("a@gmail.com", "pw", "BillBuddy <a@gmail.com>", {
+      sendMail,
+    }).send({ to: "u@x.ro", subject: "S", text: "T", html: "<p>H</p>" });
+    expect(r).toEqual({ provider: "gmail", status: "sent", providerId: "<m1>" });
+    expect(sendMail).toHaveBeenCalledWith({
+      from: "BillBuddy <a@gmail.com>",
+      to: "u@x.ro",
+      subject: "S",
+      text: "T",
+      html: "<p>H</p>",
+    });
   });
   it("calls the Resend API with the key, sender and content", async () => {
     const fetchImpl = vi.fn(

@@ -20,6 +20,7 @@
   "dependencies": {
     "crossws": "^0.4.5",
     "firebase": "^13.0.0",
+    "nodemailer": "^11.4.0",
     "nuxt": "^4.4.7",
     "vue": "^3.5.35",
     "vue-router": "^5.1.0"
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@nuxt/test-utils": "^4.0.3",
     "@nuxtjs/tailwindcss": "^6.12.0",
+    "@types/nodemailer": "^8.0.2",
     "concurrently": "^10.0.6",
     "firebase-admin": "^13.10.0",
     "firebase-tools": "^15.40.0",

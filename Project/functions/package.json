@@ -2,13 +2,16 @@
   "name": "functions",
   "private": true,
   "main": "lib/index.js",
-  "engines": { "node": "22" },
+  "engines": {
+    "node": "22"
+  },
   "scripts": {
     "build": "tsup"
   },
   "dependencies": {
     "firebase-admin": "^13.0.0",
-    "firebase-functions": "^6.0.0"
+    "firebase-functions": "^6.0.0",
+    "nodemailer": "^11.4.0"
   },
   "devDependencies": {
     "tsup": "^8.0.0",

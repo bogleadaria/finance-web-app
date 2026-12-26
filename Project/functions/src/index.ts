@@ -19,8 +19,9 @@ setGlobalOptions({ region: process.env.FUNCTIONS_REGION?.trim() || 'us-central1'
 
 /**
  * Email settings come from functions/.env.local (not committed):
- *   RESEND_API_KEY=re_...                 without it, emails only go to the in-app outbox (Settings page)
- *   MAIL_FROM=BillBuddy <you@yourdomain>  Resend's test sender works without a domain, but only to your own address
+ *   GMAIL_USER=contact.billbuddy1@gmail.com and GMAIL_APP_PASSWORD=...   send through Gmail (takes priority)
+ *   RESEND_API_KEY=re_...                 alternative to Gmail; without either, emails only go to the in-app outbox (Settings page)
+ *   MAIL_FROM=BillBuddy <you@yourdomain>  with Gmail the sender is always the Gmail account; Resend's test sender only reaches your own address
  *   APP_URL=http://localhost:3000         used for the links in emails
  */
 const mailer = () => mailerFromEnv(process.env)

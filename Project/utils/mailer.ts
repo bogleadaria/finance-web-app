@@ -1,3 +1,4 @@
+import nodemailer from "nodemailer";
 export interface OutgoingEmail {
   to: string;
   subject: string;
@@ -5,13 +6,15 @@ export interface OutgoingEmail {
   html: string;
 }
 export interface SendResult {
-  provider: "resend" | "outbox";
+  provider: "resend" | "gmail" | "outbox";
   status: "sent" | "outbox";
   providerId?: string;
 }
 
 /** Anything that can deliver an email. Throws when delivery failed. */
 export interface Mailer {
+  /** Which provider this mailer uses, recorded in the email log when sending fails. */
+  provider?: SendResult["provider"];
   send(email: OutgoingEmail): Promise<SendResult>;
 }
 
@@ -22,6 +25,7 @@ export function resendMailer(
   fetchImpl: typeof fetch = fetch,
 ): Mailer {
   return {
+    provider: "resend",
     async send(email) {
       const res = await fetchImpl("https://api.resend.com/emails", {
         method: "POST",
@@ -50,19 +54,65 @@ export function resendMailer(
   };
 }
 
+/** The part of a nodemailer transport that is used, so tests can pass a fake. */
+export interface SmtpTransport {
+  sendMail(message: {
+    from: string;
+    to: string;
+    subject: string;
+    text: string;
+    html: string;
+  }): Promise<{ messageId?: string }>;
+}
+/** Gmail over SMTP. `appPassword` is a Google app password (needs 2-Step Verification), not the account password. */
+export function gmailMailer(
+  user: string,
+  appPassword: string,
+  from: string,
+  transport: SmtpTransport = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: { user, pass: appPassword },
+  }),
+): Mailer {
+  return {
+    provider: "gmail",
+    async send(email) {
+      const info = await transport.sendMail({
+        from,
+        to: email.to,
+        subject: email.subject,
+        text: email.text,
+        html: email.html,
+      });
+      return { provider: "gmail", status: "sent", providerId: info.messageId };
+    },
+  };
+}
 /** Development: nothing leaves the machine. The email is only stored in the user's email log (and printed). */
 export const outboxMailer: Mailer = {
+  provider: "outbox",
   async send(email) {
     console.log(`[outbox] to=${email.to} subject="${email.subject}"`);
     return { provider: "outbox", status: "outbox" };
   },
 };
 
-/** Real emails when an API key is configured, the outbox otherwise. */
+/** Gmail when GMAIL_USER and GMAIL_APP_PASSWORD are set, else Resend when RESEND_API_KEY is set, else the outbox. */
 export function mailerFromEnv(
   env: Record<string, string | undefined>,
   fetchImpl?: typeof fetch,
 ): Mailer {
+  const gmailUser = env.GMAIL_USER?.trim();
+  // Google shows app passwords with spaces ("abcd efgh ijkl mnop"); they are not part of the password.
+  const gmailPass = env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+  if (gmailUser && gmailPass)
+    return gmailMailer(
+      gmailUser,
+      gmailPass,
+      env.MAIL_FROM?.trim() || `BillBuddy <${gmailUser}>`,
+    );
   const key = env.RESEND_API_KEY?.trim();
   return key
     ? resendMailer(

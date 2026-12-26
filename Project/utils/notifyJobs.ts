@@ -43,7 +43,7 @@ async function deliver(
     const log: EmailLog = {
       ...base,
       status: "failed",
-      provider: "resend",
+      provider: mailer.provider ?? "outbox",
       error: String((e as Error).message ?? e).slice(0, 300),
     };
     await ref.set(log);
