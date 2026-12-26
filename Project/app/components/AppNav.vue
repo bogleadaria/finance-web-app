@@ -5,6 +5,9 @@ const route = useRoute();
 const navOpen = ref(false);
 const notificationsOpen = useState('dashboard-notifications-open', () => false)
 const notificationItems = useState<DashboardNotice[]>('dashboard-notification-items', () => [])
+const { bills } = useBills()
+const today = new Date().toISOString().slice(0, 10)
+const overdueBillCount = computed(() => bills.value.filter((bill) => bill.status === 'active' && bill.nextDueDate < today).length)
 const search = ref("");
 const showSearch = ref(false);
 const links = [
@@ -68,7 +71,7 @@ function goToSearch() {
           <span class="bb-nav-icon material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span
           ><span>{{ item.label }}</span
           ><span v-if="item.badge" class="bb-badge">{{ item.badge }}</span>
-          <span v-if="item.to === '/bills'" class="bb-count">1</span>
+          <span v-if="item.to === '/bills' && overdueBillCount" class="bb-count">{{ overdueBillCount }}</span>
         </NuxtLink>
       </nav>
       <div class="bb-sidebar-spacer" />
