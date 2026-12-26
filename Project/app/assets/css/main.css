@@ -1567,6 +1567,7 @@ body:has(.bb-app-nav) .bb-dashboard-topbar > h1 { font-size: 22px !important; li
 .bb-dashboard-month .bb-month-switcher > button.text-sm { display: none; }
 .bb-dashboard-mobile-heading { display: none; }
 .bb-dashboard { padding-top: 96px !important; }
+body:has(.bb-app-nav) main.bb-dashboard { padding-top: 96px !important; }
 .bb-dashboard .bb-detected-banner { min-height: 76px; border-color: #bec9c3; border-radius: 12px; background: #dae5df; }
 .bb-dashboard .bb-banner-icon { border-radius: 8px; background: #005541; color: #fff; font-size: 20px; }
 .bb-dashboard .bb-detected-banner strong { color: #1a1c1a; font-size: 15px; }
@@ -1584,6 +1585,8 @@ body:has(.bb-app-nav) .bb-dashboard-topbar > h1 { font-size: 22px !important; li
 .bb-dashboard .bb-donut { width: 148px; }
 .bb-dashboard .bb-donut > div { width: 66%; height: 66%; }
 .bb-dashboard .bb-donut strong { font-size: 15px; }
+.bb-dashboard .bb-donut strong { font-size: 14px; }
+.bb-dashboard .bb-donut small { font-size: 9px; }
 .bb-dashboard .bb-category-legend { gap: 9px; }
 .bb-dashboard .bb-category-legend li { grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; font-size: 12px; }
 .bb-dashboard .bb-category-legend li > span { width: 10px; height: 10px; }
@@ -1614,6 +1617,19 @@ body:has(.bb-app-nav) .bb-dashboard-topbar > h1 { font-size: 22px !important; li
 .bb-dashboard .bb-activity-list li { padding: 12px 0; }
 .bb-dashboard .bb-activity-mark { width: 36px; height: 36px; border-radius: 9px; }
 .bb-dashboard .bb-quick-menu .material-symbols-outlined { margin-right: 7px; color: #005541; font-size: 18px; vertical-align: -4px; }
+.bb-dashboard .bb-quick-menu button, .bb-dashboard .bb-quick-menu a { display: flex; min-height: 38px; align-items: center; gap: 9px; padding: 8px 10px; }
+.bb-dashboard .bb-quick-menu .material-symbols-outlined { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; font-size: 16px; line-height: 16px; vertical-align: middle; }
+.bb-quick-menu button, .bb-quick-menu a { display: flex; min-height: 38px; align-items: center; gap: 9px; padding: 8px 10px; line-height: 1.25; }
+.bb-quick-menu .material-symbols-outlined { display: block; width: 16px; height: 16px; flex: 0 0 16px; margin: 0; font-size: 16px; line-height: 16px; vertical-align: middle; }
+.bb-dashboard-month .bb-month-switcher > div[role="dialog"] { right: 0; left: auto; }
+.bb-month-switcher > div[role="dialog"] { box-sizing: border-box; width: min(288px, calc(100vw - 24px)); padding: 12px; border-color: #bec9c3; border-radius: 12px; background: #fff; color: #1a1c1a; box-shadow: 0 14px 36px #17231e20; }
+.bb-dashboard .bb-bar-chart { height: 176px; gap: 14px; padding: 8px 0 0; }
+.bb-dashboard .bb-bar-column { min-height: 0; height: 100%; justify-content: flex-start; gap: 8px; }
+.bb-dashboard .bb-bar-column::before { display: none; }
+.bb-dashboard .bb-bar-track { position: relative; width: 100%; min-height: 0; flex: 1; overflow: hidden; border-radius: 8px; background: #f4f3f1; }
+.bb-dashboard .bb-bar-column button { position: absolute; right: 4px; bottom: 4px; left: 4px; width: auto; max-width: none; min-height: 4px; margin: 0; border: 0; border-radius: 6px; background: #dae5df; }
+.bb-dashboard .bb-bar-column button.bb-bar-current { background: #005541; }
+.bb-dashboard .bb-bar-column small { position: static; flex: 0 0 auto; color: #3f4944; font-size: 11px; line-height: 16px; }
 .bb-notifications-menu { position: absolute; z-index: 60; top: calc(100% + 8px); right: 0; width: 340px; max-width: calc(100vw - 24px); padding: 12px; border: 1px solid #bec9c3; border-radius: 12px; background: #fff; box-shadow: 0 14px 36px #17231e20; }
 .bb-notifications-heading { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 10px; border-bottom: 1px solid #e6ebe7; color: #1a1c1a; font-size: 14px; }
 .bb-notifications-heading > span { display: grid; min-width: 22px; height: 22px; place-items: center; padding: 0 5px; border-radius: 99px; background: #dae5df; color: #005541; font: 500 11px "JetBrains Mono", monospace; }
@@ -1633,6 +1649,7 @@ body:has(.bb-app-nav) .bb-dashboard-topbar > h1 { font-size: 22px !important; li
   .bb-dashboard-topbar { display: none; }
   body:has(.bb-dashboard) .bb-dashboard.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 16px; }
   .bb-dashboard { padding-top: 18px !important; }
+  body:has(.bb-app-nav) main.bb-dashboard { padding-top: 18px !important; }
   .bb-dashboard-mobile-heading { display: flex; position: relative; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
   .bb-dashboard-mobile-heading h1 { margin: 0; color: #1a1c1a; font: 600 21px/1.3 var(--font-display); letter-spacing: -.03em; }
   .bb-dashboard-mobile-heading .bb-primary-button { min-height: 36px; padding: 0 12px; white-space: nowrap; }
@@ -1643,7 +1660,7 @@ body:has(.bb-app-nav) .bb-dashboard-topbar > h1 { font-size: 22px !important; li
   .bb-dashboard-mobile-month .bb-month-switcher > button[aria-haspopup="dialog"] { display: inline-flex; min-width: 116px; height: 34px; align-items: center; justify-content: center; gap: 5px; padding: 0 9px; border: 1px solid #bec9c3; border-radius: 999px; background: #f4f3f1; color: #1a1c1a; font-size: 11px; white-space: nowrap; }
   .bb-dashboard-mobile-month .bb-month-switcher > button[aria-haspopup="dialog"] > .material-symbols-outlined { font-size: 15px; color: #3f4944; }
   .bb-dashboard-mobile-month .bb-month-switcher > button[aria-haspopup="dialog"] > .material-symbols-outlined:last-child { font-size: 16px; }
-  .bb-dashboard-mobile-month .bb-month-switcher > div[role="dialog"] { right: 0; left: auto; }
+  .bb-dashboard-mobile-month .bb-month-switcher > div[role="dialog"] { position: fixed; top: 54px; right: 8px; left: auto; }
   body:has(.bb-dashboard) .bb-top-avatar { display: none; }
   .bb-dashboard .bb-detected-banner { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 14px; }
   .bb-dashboard .bb-detected-banner > span:nth-child(2) { gap: 4px; }
@@ -1661,9 +1678,9 @@ body:has(.bb-app-nav) .bb-dashboard-topbar > h1 { font-size: 22px !important; li
   .bb-dashboard .bb-category-panel, .bb-dashboard .bb-chart-panel { min-height: 0; }
   .bb-dashboard .bb-donut-layout { flex-direction: column; align-items: stretch; gap: 18px; }
   .bb-dashboard .bb-donut { width: 120px; align-self: center; }
+  .bb-dashboard .bb-donut strong { font-size: 13px; }
   .bb-dashboard .bb-category-legend { gap: 10px; }
-  .bb-dashboard .bb-bar-chart { height: 145px; gap: 8px; }
-  .bb-dashboard .bb-bar-column::before { bottom: 22px; }
+  .bb-dashboard .bb-bar-chart { height: 160px; gap: 8px; }
   .bb-dashboard .bb-lower-grid { gap: 16px; }
   .bb-dashboard .bb-lower-grid .bb-panel, .bb-dashboard .bb-bottom-grid .bb-panel { min-height: 0; }
 }

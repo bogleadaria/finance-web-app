@@ -114,8 +114,12 @@ const donut = computed(() => {
     return `${c.color} ${from}% ${acc}%`
   }).join(', ')})`
 })
+const donutTotal = computed(() => new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(plan.value.spentCents / 100))
 const trend = computed(() => cashflowTrend(expenses.value, income.value, month.value, 6))
 const trendMax = computed(() => Math.max(1, ...trend.value.map((t) => t.outCents)))
+const trendSubtitle = computed(() => budgetCap.value
+  ? `Last 6 months compared to ${money(budgetCap.value)} budget`
+  : 'Monthly spending over the last 6 months')
 const trendChange = computed(() => {
   const current = trend.value.at(-1)?.outCents ?? 0
   const previous = trend.value.at(-2)?.outCents ?? 0
@@ -236,17 +240,22 @@ async function confirmPaid(cents: number, date: string, currency: string) {
 
           <section class="bb-overview-grid">
             <article class="bb-panel bb-chart-panel">
-              <div class="bb-panel-heading"><div><h2>Monthly spending trend</h2><p>Last 6 months compared to {{ money(budgetCap) }} budget</p></div><span class="bb-trend-change">{{ trendChange === null ? '—' : `${trendChange > 0 ? '+' : ''}${trendChange}%` }}<small v-if="trend.length > 1">vs {{ monthLabel(trend[trend.length - 2]!.month) }}</small></span></div>
+              <div class="bb-panel-heading"><div><h2>Monthly spending trend</h2><p>{{ trendSubtitle }}</p></div><span class="bb-trend-change">{{ trendChange === null ? '—' : `${trendChange > 0 ? '+' : ''}${trendChange}%` }}<small v-if="trend.length > 1">vs {{ monthLabel(trend[trend.length - 2]!.month) }}</small></span></div>
               <div class="bb-bar-chart" role="img" :aria-label="`Spending by month for ${trend.map(t => `${monthLabel(t.month)} ${money(t.outCents)}`).join(', ')}`">
-                <div v-for="t in trend" :key="t.month" class="bb-bar-column"><button :disabled="t.month < range.min" :aria-label="`${monthLabel(t.month)} ${money(t.outCents)}. Show month`" :class="{ 'bb-bar-current': t.month === month }" :style="{ height: `${Math.max(4, t.outCents / trendMax * 100)}%` }" @click="month = t.month" /><small>{{ monthLabel(t.month) }}</small></div>
+                <div v-for="t in trend" :key="t.month" class="bb-bar-column">
+                  <div class="bb-bar-track">
+                    <button :disabled="t.month < range.min" :aria-label="`${monthLabel(t.month)} ${money(t.outCents)}. Show month`" :class="{ 'bb-bar-current': t.month === month }" :style="{ height: `${Math.max(4, t.outCents / trendMax * 88)}%` }" @click="month = t.month" />
+                  </div>
+                  <small>{{ monthLabel(t.month) }}</small>
+                </div>
               </div>
             </article>
 
             <article class="bb-panel bb-category-panel">
               <div class="bb-panel-heading"><div><h2>Spending by category</h2><p>{{ new Date(`${month}-01T00:00:00Z`).toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) }} breakdown</p></div></div>
               <div class="bb-donut-layout">
-                <div v-if="categoryTotals.length" class="bb-donut" :style="{ background: donut }" role="img" :aria-label="`Spent by category: ${categoryTotals.map(c => c.name + ' ' + money(c.cents)).join(', ')}`"><div><strong>{{ money(plan.spentCents) }}</strong><small>Total spent</small></div></div>
-                <div v-else class="bb-donut bb-donut-empty"><div><strong>{{ money(0) }}</strong><small>Total spent</small></div></div>
+                <div v-if="categoryTotals.length" class="bb-donut" :style="{ background: donut }" role="img" :aria-label="`Spent by category: ${categoryTotals.map(c => c.name + ' ' + money(c.cents)).join(', ')}`"><div><strong>{{ donutTotal }}</strong><small>RON spent</small></div></div>
+                <div v-else class="bb-donut bb-donut-empty"><div><strong>0</strong><small>RON spent</small></div></div>
                 <ul class="bb-category-legend"><li v-for="c in categoryTotals.slice(0, 5)" :key="c.categoryId"><span :style="{ background: c.color }" />{{ c.name }}<strong>{{ money(c.cents) }}</strong></li><li v-if="!categoryTotals.length" class="bb-muted-row">No spending recorded yet.</li></ul>
               </div>
             </article>
