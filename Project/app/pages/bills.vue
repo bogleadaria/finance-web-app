@@ -3,6 +3,7 @@ import { formatMoney } from '~~/utils/money'
 import type { BillInput, BillWithId } from '~~/services/billService'
 
 const { bills, loading, error, create, update, cancel, reactivate, remove, markAsPaid } = useBills()
+const { expenses } = useExpenses()
 
 const editing = ref<BillWithId | null>(null)
 const showForm = ref(false)
@@ -18,6 +19,12 @@ const categoryName = (id: string) => byId(id)?.name ?? id
 const isOverdue = (b: BillWithId) => b.nextDueDate < today
 const active = computed(() => bills.value.filter((b) => b.status === 'active'))
 const cancelled = computed(() => bills.value.filter((b) => b.status === 'cancelled'))
+const paidThisMonth = computed(() => {
+  const month = today.slice(0, 7)
+  return expenses.value.filter((e) => e.source === 'bill' && e.date.startsWith(month)).length
+})
+const overdue = computed(() => active.value.filter(isOverdue))
+const stillDue = computed(() => active.value.length - overdue.value.length)
 
 function openAdd() { editing.value = null; showForm.value = true }
 function openEdit(b: BillWithId) { editing.value = b; showForm.value = true }
@@ -51,43 +58,45 @@ async function confirmDelete() {
 <template>
   <div>
     <AppNav />
-    <main class="mx-auto max-w-3xl space-y-6 p-6">
-      <div class="flex items-center justify-between">
+    <main class="bb-content-page bb-bills-page space-y-6">
+      <div class="bb-page-heading">
         <div>
-          <h1 class="text-2xl font-semibold">Bills</h1>
-          <p class="text-sm text-white/60">{{ active.length }} active. You mark each bill as paid and enter the amount.</p>
+          <p class="bb-eyebrow">YOUR MONTHLY ROUTINE</p>
+          <h1>Bills</h1>
+          <p class="bb-subtitle">Keep the essentials in view and know what still needs attention.</p>
         </div>
-        <button class="rounded bg-blue-600 px-4 py-2 font-medium" @click="openAdd">Add bill</button>
+        <button class="bb-primary-button" @click="openAdd">＋ Add bill</button>
       </div>
+
+      <section class="bb-stat-grid bb-page-stats" aria-label="Bill summary">
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-mint">✓</span><p>Paid this month</p><strong>{{ paidThisMonth }}</strong><small>Recorded payments</small></article>
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-lavender">◷</span><p>Still due</p><strong>{{ stillDue }}</strong><small>Upcoming or scheduled</small></article>
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-peach">!</span><p>Overdue</p><strong>{{ overdue.length }}</strong><small>Need a little attention</small></article>
+      </section>
 
       <p v-if="error || actionError" class="text-sm text-red-400" role="alert">{{ error || actionError }}</p>
       <p v-if="notice" class="text-sm text-green-400" role="status">{{ notice }}</p>
       <p v-if="loading" class="text-white/60">Loading...</p>
-      <p v-else-if="!bills.length" class="rounded border border-dashed border-white/20 p-8 text-center text-white/60">
-        No bills yet. Add rent, electricity, phone or insurance.
-      </p>
 
-      <ul class="space-y-2">
-        <li v-for="b in active" :key="b.id"
-          class="flex items-center justify-between rounded-lg border p-4"
-          :class="isOverdue(b) ? 'border-red-500/60 bg-red-500/10' : 'border-white/10 bg-white/5'">
-          <div>
-            <p class="font-medium">
-              {{ b.name }} <span class="text-xs text-white/50">{{ categoryName(b.categoryId) }}</span>
-              <span v-if="isOverdue(b)" class="ml-2 rounded bg-red-600 px-2 py-0.5 text-xs">Overdue</span>
-            </p>
-            <p class="text-sm text-white/60">
-              <template v-if="b.expectedAmountCents">about {{ money(b.expectedAmountCents, b.currency) }} · </template>{{ b.cycle }} · due {{ b.nextDueDate }}
-            </p>
-          </div>
-          <div class="flex gap-2 text-sm">
-            <button class="rounded bg-green-600 px-3 py-1 font-medium" @click="toPay = b">Mark as paid</button>
-            <button class="rounded border border-white/20 px-3 py-1" @click="openEdit(b)">Edit</button>
-            <button class="rounded border border-white/20 px-3 py-1" @click="attempt(() => cancel(b.id))">Cancel</button>
-            <button class="rounded border border-red-500/50 px-3 py-1 text-red-400" @click="toDelete = b">Delete</button>
-          </div>
-        </li>
-      </ul>
+      <section class="bb-data-panel" aria-label="All bills">
+        <div class="bb-panel-heading"><div><h2>All bills</h2><p>{{ active.length }} active bills</p></div><span class="bb-period-label">Monthly overview</span></div>
+        <div class="bb-table-scroll">
+          <table class="bb-data-table">
+            <thead><tr><th>Bill</th><th>Category</th><th>Due date</th><th>Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              <tr v-for="b in active" :key="b.id" :class="{ 'bb-table-overdue': isOverdue(b) }">
+                <td><strong>{{ b.name }}</strong><small>{{ b.cycle }}</small></td>
+                <td>{{ categoryName(b.categoryId) }}</td>
+                <td>{{ b.nextDueDate }}</td>
+                <td class="bb-table-amount">{{ b.expectedAmountCents ? money(b.expectedAmountCents, b.currency) : '—' }}</td>
+                <td><span class="bb-status-pill" :class="isOverdue(b) ? 'bb-status-overdue' : 'bb-status-due'">{{ isOverdue(b) ? 'Overdue' : 'Still due' }}</span></td>
+                <td><div class="bb-row-actions"><button class="bb-row-primary" @click="toPay = b">Mark paid</button><button @click="openEdit(b)">Edit</button><button @click="attempt(() => cancel(b.id))">Cancel</button><button class="bb-row-danger" @click="toDelete = b">Delete</button></div></td>
+              </tr>
+              <tr v-if="!active.length"><td colspan="6" class="bb-table-empty">No active bills yet. Add rent, electricity, phone or insurance.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section v-if="cancelled.length" class="space-y-2">
         <h2 class="text-sm uppercase tracking-wide text-white/50">Cancelled</h2>

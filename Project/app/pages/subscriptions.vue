@@ -19,6 +19,8 @@ const active = computed(() => subscriptions.value.filter((s) => s.status === 'ac
 const cancelled = computed(() => subscriptions.value.filter((s) => s.status === 'cancelled'))
 const { toRon, pending, failed: ratesFailed, reason: ratesReason } = useRonConverter(computed(() => active.value.map((s) => s.currency)))
 const monthlyTotal = computed(() => active.value.reduce((sum, s) => sum + toRon(normalizeToMonthly(s), s.currency), 0))
+const yearlyTotal = computed(() => monthlyTotal.value * 12)
+const nextRenewal = computed(() => [...active.value].sort((a, b) => a.nextDueDate.localeCompare(b.nextDueDate))[0])
 
 function openAdd() { editing.value = null; showForm.value = true }
 function openEdit(s: SubscriptionWithId) { editing.value = s; showForm.value = true }
@@ -57,40 +59,44 @@ async function runAutoPay() {
 <template>
   <div>
     <AppNav />
-    <main class="mx-auto max-w-3xl space-y-6 p-6">
-      <div class="flex items-center justify-between">
+    <main class="bb-content-page bb-subscriptions-page space-y-6">
+      <div class="bb-page-heading">
         <div>
-          <h1 class="text-2xl font-semibold">Subscriptions</h1>
-          <p class="text-sm text-white/60">{{ active.length }} active, {{ pending ? '...' : money(monthlyTotal) }} per month (in RON). Recorded automatically on the due date (when you open the app, and by the daily job if it is set up).</p>
+          <p class="bb-eyebrow">RECURRING PAYMENTS</p>
+          <h1>Subscriptions</h1>
+          <p class="bb-subtitle">Your regular payments, all together and right on schedule.</p>
         </div>
-        <button class="rounded bg-blue-600 px-4 py-2 font-medium" @click="openAdd">Add subscription</button>
+        <button class="bb-primary-button" @click="openAdd">＋ Add subscription</button>
       </div>
+
+      <section class="bb-stat-grid bb-page-stats" aria-label="Subscription summary">
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-mint">↻</span><p>Monthly total</p><strong>{{ pending ? '…' : money(monthlyTotal) }}</strong><small>Converted to RON</small></article>
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-lavender">↗</span><p>Yearly projection</p><strong>{{ pending ? '…' : money(yearlyTotal) }}</strong><small>At the current schedule</small></article>
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-peach">◉</span><p>Active</p><strong>{{ active.length }}</strong><small>{{ cancelled.length }} cancelled</small></article>
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-blue">◷</span><p>Next renewal</p><strong>{{ nextRenewal ? money(nextRenewal.amountCents, nextRenewal.currency) : '—' }}</strong><small>{{ nextRenewal ? `${nextRenewal.name} · ${nextRenewal.nextDueDate}` : 'Nothing scheduled' }}</small></article>
+      </section>
 
       <p v-if="ratesFailed" class="text-sm text-red-400" role="alert">Could not load BNR exchange rates. The monthly total leaves out foreign-currency subscriptions. <span class="text-white/60">{{ ratesReason }}</span></p>
       <p v-if="error || actionError" class="text-sm text-red-400" role="alert">{{ error || actionError }}</p>
       <p v-if="loading" class="text-white/60">Loading...</p>
-      <p v-else-if="!subscriptions.length" class="rounded border border-dashed border-white/20 p-8 text-center text-white/60">
-        No subscriptions yet. Add Netflix, Spotify or anything that renews by itself.
-      </p>
 
-      <ul class="space-y-2">
-        <li v-for="s in active" :key="s.id" class="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 p-4">
-          <div>
-            <p class="font-medium">{{ s.name }} <span class="text-xs text-white/50">{{ categoryName(s.categoryId) }}</span></p>
-            <p class="text-sm text-white/60">
-              {{ money(s.amountCents, s.currency) }} / {{ s.cycle }} · next payment {{ s.nextDueDate }}
-            </p>
-            <p class="text-xs text-green-400">
-              Paid automatically<template v-if="s.lastAutoPaidAt"> · last on {{ s.lastAutoPaidAt.slice(0, 10) }}</template>
-            </p>
-          </div>
-          <div class="flex gap-2 text-sm">
-            <button class="rounded border border-white/20 px-3 py-1" @click="openEdit(s)">Edit</button>
-            <button class="rounded border border-white/20 px-3 py-1" @click="attempt(() => cancel(s.id))">Cancel</button>
-            <button class="rounded border border-red-500/50 px-3 py-1 text-red-400" @click="toDelete = s">Delete</button>
-          </div>
-        </li>
-      </ul>
+      <section class="bb-data-panel" aria-label="Active subscriptions">
+        <div class="bb-panel-heading"><div><h2>Active subscriptions</h2><p>Payments are recorded automatically on the due date.</p></div><span class="bb-period-label">{{ active.length }} active</span></div>
+        <div class="bb-table-scroll">
+          <table class="bb-data-table">
+            <thead><tr><th>Service</th><th>Category</th><th>Cycle</th><th>Next renewal</th><th>Status</th><th>Amount</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              <tr v-for="s in active" :key="s.id">
+                <td><strong>{{ s.name }}</strong><small>Paid automatically<template v-if="s.lastAutoPaidAt"> · last {{ s.lastAutoPaidAt.slice(0, 10) }}</template></small></td>
+                <td>{{ categoryName(s.categoryId) }}</td><td>{{ s.cycle }}</td><td>{{ s.nextDueDate }}</td>
+                <td><span class="bb-status-pill bb-status-active">Active</span></td><td class="bb-table-amount">{{ money(s.amountCents, s.currency) }}</td>
+                <td><div class="bb-row-actions"><button @click="openEdit(s)">Edit</button><button @click="attempt(() => cancel(s.id))">Cancel</button><button class="bb-row-danger" @click="toDelete = s">Delete</button></div></td>
+              </tr>
+              <tr v-if="!active.length"><td colspan="7" class="bb-table-empty">No subscriptions yet. Add a recurring payment to keep it in view.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section v-if="cancelled.length" class="space-y-2">
         <h2 class="text-sm uppercase tracking-wide text-white/50">Cancelled</h2>

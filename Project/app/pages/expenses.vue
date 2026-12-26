@@ -24,6 +24,7 @@ const filter = computed<ExpenseFilter>(() => ({
 }))
 const filtered = computed(() => filterExpenses(expenses.value, filter.value))
 const total = computed(() => filtered.value.reduce((s, e) => s + e.amountCents, 0))
+const average = computed(() => filtered.value.length ? Math.round(total.value / filtered.value.length) : 0)
 const hasFilter = computed(() => Object.values(f).some((v) => v !== ''))
 // Quick month filter: sets the date range to one month
 const monthPick = ref('')
@@ -60,16 +61,23 @@ async function confirmDelete() {
 <template>
   <div>
     <AppNav />
-    <main class="mx-auto max-w-4xl space-y-5 p-6">
-      <div class="flex items-center justify-between">
+    <main class="bb-content-page bb-expenses-page space-y-5">
+      <div class="bb-page-heading">
         <div>
-          <h1 class="text-2xl font-semibold">Expenses</h1>
-          <p class="text-sm text-white/60">{{ filtered.length }} shown, {{ money(total) }} in total (RON). Bills and subscriptions add their payments here.</p>
+          <p class="bb-eyebrow">EVERYDAY SPENDING</p>
+          <h1>Expenses</h1>
+          <p class="bb-subtitle">A clear timeline of every little thing going out.</p>
         </div>
-        <button class="rounded bg-blue-600 px-4 py-2 font-medium" @click="openAdd">Add expense</button>
+        <button class="bb-primary-button" @click="openAdd">＋ Add expense</button>
       </div>
 
-      <section class="grid grid-cols-2 gap-3 rounded-lg border border-white/10 bg-white/5 p-4 text-sm md:grid-cols-5" aria-label="Filters">
+      <section class="bb-stat-grid bb-page-stats" aria-label="Expense summary">
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-mint">↘</span><p>Total expenses</p><strong>{{ money(total) }}</strong><small>Current filtered view · RON</small></article>
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-lavender">▤</span><p>Transactions</p><strong>{{ filtered.length }}</strong><small>{{ hasFilter ? 'Matching filters' : 'All recorded expenses' }}</small></article>
+        <article class="bb-stat-card"><span class="bb-stat-icon bb-stat-peach">◷</span><p>Average expense</p><strong>{{ money(average) }}</strong><small>Per transaction</small></article>
+      </section>
+
+      <section class="bb-filter-panel grid grid-cols-2 gap-3 rounded-lg border border-white/10 bg-white/5 p-4 text-sm md:grid-cols-5" aria-label="Filters">
         <label>Month <input v-model="monthPick" type="month" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
         <label>From <input v-model="f.from" type="date" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
         <label>To <input v-model="f.to" type="date" class="mt-1 w-full rounded bg-white/10 px-2 py-1" /></label>
@@ -98,35 +106,26 @@ async function confirmDelete() {
 
       <p v-if="error || actionError" class="text-sm text-red-400" role="alert">{{ error || actionError }}</p>
       <p v-if="loading" class="text-white/60">Loading...</p>
-      <p v-else-if="!expenses.length" class="rounded border border-dashed border-white/20 p-8 text-center text-white/60">
-        No expenses yet. Add one, or mark a bill as paid.
-      </p>
-      <p v-else-if="!filtered.length" class="text-white/60">No expenses match these filters.</p>
 
-      <ul class="space-y-2">
-        <li v-for="e in filtered" :key="e.id" class="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 p-3">
-          <div class="flex items-center gap-3">
-            <span class="h-3 w-3 shrink-0 rounded-full" :style="{ background: byId(e.categoryId)?.color ?? '#a3a3a3' }" />
-            <div>
-              <p class="font-medium">{{ e.description || byId(e.categoryId)?.name || e.categoryId }}</p>
-              <p class="text-xs text-white/60">
-                {{ e.date }} · {{ byId(e.categoryId)?.name ?? 'Deleted category' }} ·
-                <span class="rounded bg-white/10 px-1.5 py-0.5">{{ SOURCE_LABEL[e.source] }}</span>
-              </p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="text-right">
-              <p class="font-semibold">{{ money(e.amountCents) }}</p>
-              <p v-if="e.currency" class="text-xs text-white/60">
-                {{ money(e.originalAmountCents ?? 0, e.currency) }} × {{ e.fxRate }} (BNR {{ e.fxDate }})
-              </p>
-            </div>
-            <button class="rounded border border-white/20 px-3 py-1 text-sm" @click="openEdit(e)">Edit</button>
-            <button class="rounded border border-red-500/50 px-3 py-1 text-sm text-red-400" @click="toDelete = e">Delete</button>
-          </div>
-        </li>
-      </ul>
+      <section class="bb-data-panel" aria-label="Expense ledger">
+        <div class="bb-panel-heading"><div><h2>Recent expenses</h2><p>{{ filtered.length }} entries in this view</p></div><span class="bb-period-label">Sorted by date</span></div>
+        <div class="bb-table-scroll">
+          <table class="bb-data-table bb-expense-table">
+            <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Source</th><th>Amount</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              <tr v-for="e in filtered" :key="e.id">
+                <td>{{ e.date }}</td>
+                <td><strong>{{ e.description || byId(e.categoryId)?.name || e.categoryId }}</strong><small v-if="e.currency">{{ money(e.originalAmountCents ?? 0, e.currency) }} × {{ e.fxRate }} · BNR {{ e.fxDate }}</small></td>
+                <td><span class="bb-category-cell"><i :style="{ background: byId(e.categoryId)?.color ?? '#a3a3a3' }" />{{ byId(e.categoryId)?.name ?? 'Deleted category' }}</span></td>
+                <td><span class="bb-source-pill">{{ SOURCE_LABEL[e.source] }}</span></td>
+                <td class="bb-table-amount">{{ money(e.amountCents) }}</td>
+                <td><div class="bb-row-actions"><button @click="openEdit(e)">Edit</button><button class="bb-row-danger" @click="toDelete = e">Delete</button></div></td>
+              </tr>
+              <tr v-if="!filtered.length"><td colspan="6" class="bb-table-empty">No expenses match these filters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
     <ExpenseForm v-if="showForm" :expense="editing" @save="save" @close="showForm = false" />
