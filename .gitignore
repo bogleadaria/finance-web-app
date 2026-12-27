@@ -25,4 +25,4 @@ env
 !.env.example
 
 # Design
-design
+design.firebase/
